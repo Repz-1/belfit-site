@@ -1232,9 +1232,10 @@ const DECALAGE_SW_V2 = 232;
   if (ent && pl) {
     const soucis = [];
     // 16/11 : la tuile n'existe plus qu'avec un programme ({prog && ...}).
+    // 29/11 : « Autre seance » retiree, la tuile seule est enveloppee par {prog && (<div …>)}.
     const plat = ent.replace(/\s+/g, ' ');
     if (!/programmeActif\.value \? allerVers\('planifier'/.test(plat) &&
-        !/\{prog && \( <button.{0,120}?allerVers\('planifier'/.test(plat))
+        !/\{prog && \( (?:<div class="ath2-tuiles"> )?<button.{0,140}?allerVers\('planifier'/.test(plat))
       soucis.push('la carte « Mon programme » ne mene plus a la planification : la suppression redevient inaccessible');
     if (!/abandonnerProgramme\(\)/.test(pl))
       soucis.push('le bouton d\'abandon a disparu de la planification');
