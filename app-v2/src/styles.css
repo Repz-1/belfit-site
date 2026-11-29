@@ -622,7 +622,7 @@ button{cursor:pointer}
 /* Etat actif : chaque onglet prend sa couleur — le noir/jaune/rouge
    du B BELFIT, et le vert sauge pour Premium. */
 .bn-item--journal.bn-item--actif   { color: var(--txt-1-fonce); }
-.bn-item--entrainer.bn-item--actif { color: var(--txt-accent-nav); }  /* or fonce, lisible sur fond clair */
+.bn-item--entrainer.bn-item--actif { color: #1F5FD1; }  /* 29/11 : onglet Entrainement coach = bleu de la page */  /* or fonce, lisible sur fond clair */
 .bn-item--stats.bn-item--actif     { color: var(--txt-alerte); }
 .bn-item--premium.bn-item--actif   { color: #3D7E5C; }  /* vert sauge de la page Premium */
 

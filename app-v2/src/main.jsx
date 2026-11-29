@@ -54,7 +54,7 @@ import { weightLog } from './store/stats.js';
 
 import { PremiumPage, estPremium } from './components/PremiumPage.jsx';
 import { CoachPage } from './components/CoachPage.jsx';
-import { CoachEntrainement, BasculeCoach, espaceJour } from './components/CoachEntrainement.jsx';
+import { CoachEntrainement } from './components/CoachEntrainement.jsx';
 import { Besoins, besoinsRequis, besoinsOuverts } from './components/Besoins.jsx';
 import { origineCalc, planCoachActif, programme, dossierCoach } from './components/BelfitPlus.jsx';
 import { finAcces } from './store/coach.js';
@@ -118,8 +118,7 @@ export function OngletJournal() {
   const [modale, setModale] = useState(false);
   // Le rappel de recalcul (carte Calories) demande l'ouverture par signal :
   // le composant ne possede pas l'etat de la modale, main.jsx si.
-  const esp = espaceJour.value;
-  useEffect(() => { if (esp !== 'ent') animerGoutte(); return arreterGoutte; }, [esp]);
+  useEffect(() => { animerGoutte(); return arreterGoutte; }, []);
 
   // Colonne unique, ordre de lecture descendant :
   // logo -> calories -> actions rapides -> idees recettes -> repas.
@@ -128,9 +127,8 @@ export function OngletJournal() {
     <div class="pg-journal">
       <div class="colonne">
         <Entete />
-        {/* 21/11 Raci : Alimentation / Entrainement tout en haut d'Aujourd'hui. */}
-        <BasculeCoach />
-        {espaceJour.value === 'ent' ? <CoachEntrainement /> : (<>
+        {/* 29/11 Raci : plus de bascule Alimentation / Entrainement ici :
+            l'entrainement coach a son propre onglet (ex-S'entrainer). */}
         <CarteOffreAlimentation />
         <DayDashboard />
         {/* La pilule vit dans la carte Calories ; ici, uniquement le
@@ -175,12 +173,11 @@ export function OngletJournal() {
             L'unique acces est desormais la carte de BelFit+. */}
         {/* 22/10 Raci : la barre de saisie libre, tout en bas, masquee. */}
         {BARRE_REPAS_VISIBLE && <CoachBar />}
-        </>)}
       </div>
 
-      {espaceJour.value !== 'ent' && <div class="fab-rangee">
+      <div class="fab-rangee">
         <WaterTracker />
-      </div>}
+      </div>
 
       {modale && !lectureSeule.value && !encodageFerme.value && <AddMealModal montre={true} fermer={() => setModale(false)} />}
       {/* Ouvert depuis Mon programme, le calculateur y ramene : sa
@@ -189,6 +186,20 @@ export function OngletJournal() {
           atterrissait sur le Journal, trois ecrans plus loin que d'ou
           l'on venait. */}
       {ouvrirMesPlats.value && !lectureSeule.value && !encodageFerme.value && <MesPlats fermer={() => { ouvrirMesPlats.value = false; }} />}
+    </div>
+  );
+}
+
+/** 29/11 Raci (choix A) : l'onglet Entrainement = le programme envoye par le
+ *  coach (floute « non disponible » sans programme). Il remplace la page
+ *  S'entrainer gratuite, qui n'est plus montee (OngletEntrainer garde). */
+export function OngletEntrainementCoach() {
+  return (
+    <div class="pg-journal pg-ent-coach">
+      <div class="colonne">
+        <Entete />
+        <CoachEntrainement />
+      </div>
     </div>
   );
 }
@@ -441,8 +452,8 @@ export function App() {
   }
 
   const onglet = ongletActif.value;
-  // 28/11 Raci : Stats en 2e position, avant S'entrainer (meme ordre que la barre du bas).
-  const ordre = ['journal', 'stats', 'entrainer', 'premium'];
+  // 29/11 Raci : Alimentation, Entrainement, Stats, Coach (meme ordre que la barre du bas).
+  const ordre = ['journal', 'entrainer', 'stats', 'premium'];
   const idx = Math.max(0, ordre.indexOf(onglet === 'courses' ? (origineCourses.value || 'journal') : onglet));
 
   // ============================================================
@@ -767,7 +778,7 @@ export function App() {
     </>
   ), document.body) : null;
 
-  const PAGES = { journal: OngletJournal, entrainer: OngletEntrainer, stats: Stats, premium: CoachPage };
+  const PAGES = { journal: OngletJournal, entrainer: OngletEntrainementCoach, stats: Stats, premium: CoachPage };
 
   // Les reglages couvrent l'application entiere : ils s'ouvrent
   // depuis l'en-tete, present sur les quatre onglets, et se ferment
