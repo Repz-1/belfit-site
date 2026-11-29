@@ -325,3 +325,18 @@
 .ce-a-infos p { margin: 0; }
 .ce-a-infos p + p { margin-top: 6px; }
 .ce-a-infos-der { font-size: 13.5px; color: #3B5B95; font-weight: 600; }
+
+/* 29/11 Raci : ligne de saisie [poids][reps][✓] ; rond blanc, ✓ bleu,
+   vert une fois la serie confirmee. Cases un peu plus etroites. */
+.ce-a-rang { display: flex; align-items: center; gap: 8px; }
+.ce-a-rang .ce-a-cases { flex: 1; min-width: 0; gap: 8px; }
+.ce-a-rang .ce-a-case { padding: 10px 6px; }
+.ce-a-rang .ce-a-pm button { width: 32px; height: 32px; border-radius: 9px; font-size: 18px; }
+.ce-a-rang .ce-a-pm .ce-a-gros { font-size: 19px; }
+.ce-a-rang .ce-a-pm input { font-size: 20px; }
+.ce-a-ok { flex: none; width: 52px; height: 52px; border-radius: 50%; background: #fff; border: 2px solid #B5D4F4; color: #1F5FD1; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; transition: border-color .2s, color .2s, transform .15s; }
+.ce-a-ok svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ce-a-ok:active { transform: scale(.94); }
+.ce-a-ok.fait { border-color: #7CC6A0; color: #1C7C3A; }
+.ce-a-encours:empty { display: none; }
+.ce-a-rang .ce-a-aide { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
