@@ -15,7 +15,7 @@ import { PREMIUM_OUVERT } from '../acces-libre.js';
 import { APP_ANDROID } from '../services/app-android.js';
 import '../styles/reglages.css';
 import { sexe } from '../store/perso.js';
-import { etatNotifs, activerNotifs, desactiverNotifs, inviterNotifs } from '../services/notifications.js';
+import { etatNotifs, activerNotifs, desactiverNotifs, inviterNotifs, echecNotifs } from '../services/notifications.js';
 
 // ============================================================
 // REGLAGES — portage v2 de parametres.html.
@@ -409,7 +409,10 @@ export function Reglages() {
             </span>
             <b>{t('set_notifs_appel')}</b>
             <p>{t('set_notifs_appel_txt')}</p>
-            <button type="button" class="rg-notif-go" onClick={() => activerNotifs()}>{t('set_notifs_activer')}</button>
+            <button type="button" class="rg-notif-go" disabled={etatNotifs.value === 'attente'} onClick={() => activerNotifs()}>
+              {etatNotifs.value === 'attente' ? t('set_notifs_attente') : t('set_notifs_activer')}
+            </button>
+            {echecNotifs.value && <p class="rg-notif-echec" role="alert">{t('set_notifs_echec')}</p>}
           </div>
         )}
 
