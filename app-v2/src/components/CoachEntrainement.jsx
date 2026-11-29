@@ -240,7 +240,6 @@ function CaseCharge({ type, v, ouvert, basculer, maj }) {
     // Comme la maquette A : − / + autour du total (± 1,25 kg par cote), et les
     // disques detailles au toucher du lien « disques ».
     const tot = totalBarre(v.disques);
-    const cote = v.disques.reduce((a, d) => a + d, 0);
     const plus = () => maj({ disques: [...v.disques, 1.25].sort((a, b) => b - a) });
     const moins = () => { if (!v.disques.length) return; const l = v.disques.slice(); l.pop(); maj({ disques: l }); };
     return (
@@ -252,7 +251,8 @@ function CaseCharge({ type, v, ouvert, basculer, maj }) {
           <b class={'ce-a-gros' + (kgTexte(tot).length >= 4 ? ' long' : '')}>{kgTexte(tot)}<small> kg</small></b>
           <button type="button" aria-label="+" onClick={plus}>+</button>
         </div>
-        <span class="ce-a-aide">{cote ? t('ce_par_cote', { kg: kgTexte(cote) }) : t('ce_barre_seule')} · <button type="button" class="ce-a-lien" aria-expanded={ouvert} onClick={basculer}>{t('ce_disques_lien')}</button></span>
+        {/* 29/11 Raci : page dechargee -> plus de « X kg/cote » ni « Barre seule », seulement le lien. */}
+        <span class="ce-a-aide"><button type="button" class="ce-a-lien" aria-expanded={ouvert} onClick={basculer}>{t('ce_disques_lien')}</button></span>
       </div>
     );
   }
