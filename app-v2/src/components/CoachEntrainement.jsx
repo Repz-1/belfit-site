@@ -416,7 +416,7 @@ export function CoachEntrainement() {
   return (
     <div class="ce-page">
       <p class="ce-h">{t('ce_titre')}</p>
-      <p class="ce-sous">{t('ce_recu', { q: depuisTxt(ent.livreLe) })}</p>
+      {/* 29/11 Raci : sous-titre « Programme reçu … » retiré. */}
       {etatQ.aRemplir && (
         <div class="ce-bandeau-quest" role="status">
           <p>{t('ce_quest_bandeau')}</p>
