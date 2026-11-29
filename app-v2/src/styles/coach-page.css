@@ -477,3 +477,22 @@
 .pg-coach .cp-offre.cp-recu .cp-prix{font-size:32px;font-weight:900;color:#111}
 .pg-coach .cp-offre.cp-recu .cp-prix.cp-prix--promo{color:#1F6B42}
 .pg-coach .cp-code-ent { display: block; margin-top: 4px; color: #123C86; font-weight: 600; }
+
+/* 29/11 : questionnaire entrainement — photos facultatives. */
+.pg-qc .qc-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.pg-qc .qc-photo { position: relative; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: #F4F3F0; border: 1.5px dashed #CFCBC2; }
+.pg-qc .qc-photo.on { border: 1.5px solid #1C5334; }
+.pg-qc .qc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pg-qc .qc-photo-vide { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 100%; color: #55685D; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.pg-qc .qc-photo-vide input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.pg-qc .qc-photo-retirer { position: absolute; left: 6px; right: 6px; bottom: 6px; border: 0; border-radius: 8px; padding: 5px; font-size: 12px; font-weight: 600; background: rgba(22,19,15,.72); color: #fff; }
+.pg-qc .qc-photos .qc-aide { grid-column: 1 / -1; }
+
+/* 29/11 : programme d'entrainement (80 €) et pack (130 €) sous l'offre alimentaire. */
+.pg-coach .cp-offre-ent { margin-top: 10px; }
+.pg-coach .cp-offre-ent .cp-offre-ligne { align-items: center; gap: 12px; }
+.pg-coach .cp-offre-ent .cp-offre-ligne span:first-child { display: flex; flex-direction: column; gap: 2px; }
+.pg-coach .cp-offre-ent .cp-offre-ligne small { font-size: 12.5px; color: #6b6459; font-weight: 500; }
+.pg-coach .cp-offre-ent .cp-prix.cp-prix--petit { font-size: 24px; font-weight: 900; color: #111; white-space: nowrap; }
+.pg-coach .cp-offre-ent .cp-bt { margin: 8px 0 14px; }
+.pg-coach .cp-bt--bleu { background: #1F5FD1; color: #fff; border: none; }

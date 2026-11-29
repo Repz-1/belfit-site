@@ -395,6 +395,9 @@
     }
 
     .offer-grid.single { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+    /* 29/11 : coaching alimentaire 80 €, programme d'entrainement 80 €, pack 130 €. */
+    .offer-grid.trio { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+    @media (min-width: 960px) { .offer-grid.trio { grid-template-columns: repeat(3, 1fr); max-width: none; } }
     .offer-update {
       margin: 0 0 1.25rem;
       padding: 0.85rem 1rem;
@@ -773,7 +776,7 @@
           </p>
         </div>
 
-        <div class="offer-grid single">
+        <div class="offer-grid trio">
           <article class="offer-card featured">
             <h3>Coaching personnalisé, 1 mois</h3>
             <div class="price">
@@ -790,6 +793,32 @@
             </ul>
             <a class="btn btn-accent" href="/v2/">Commencer, 80&nbsp;€</a>
           </article>
+<article class="offer-card">
+<h3>Programme d’entraînement</h3>
+<div class="price">
+<span class="price-amount">80&nbsp;€</span>
+<span class="price-note">paiement unique</span>
+</div>
+<ul>
+<li>Questionnaire entraînement dans l’application</li>
+<li>Programme sur mesure écrit par votre coach</li>
+<li>Séances, charges et répétitions suivies dans l’app</li>
+</ul>
+<a class="btn btn-secondary" href="/v2/?onglet=premium">Choisir, 80&nbsp;€</a>
+</article>
+<article class="offer-card">
+<h3>Pack alimentation + entraînement</h3>
+<div class="price">
+<span class="price-amount">130&nbsp;€</span>
+<span class="price-note">paiement unique</span>
+</div>
+<ul>
+<li>Plan nutrition personnalisé, ajustements inclus pendant le mois</li>
+<li>Programme d’entraînement sur mesure</li>
+<li>Les deux questionnaires dans l’application</li>
+</ul>
+<a class="btn btn-secondary" href="/v2/?onglet=premium">Choisir, 130&nbsp;€</a>
+</article>
         </div>
       </div>
     </section>

@@ -26,9 +26,19 @@ const REGION = "europe-west1";
 // Identique a app-v2/src/store/coach.js et functions/index.js (JOURS_ACCES).
 const JOURS_ACCES = 44;
 // Montants fixes COTE SERVEUR : le navigateur n'envoie que le produit.
+// 29/11 Raci : programme d'entrainement seul 80 EUR ; pack alimentation +
+// entrainement 130 EUR (« le prix c'est le meme 80, si ensemble 130 »).
+//  - plan         : coaching alimentaire (inchange).
+//  - entrainement : ouvre le questionnaire entrainement (questEntOuvert), rien d'autre.
+//  - pack         : tout ce que fait « plan » + le questionnaire entrainement.
+// Les codes de reduction ne valent que pour « plan ».
 const PRODUITS = {
   plan: {montant: "80.00", description: "BelFit - Mois de coaching alimentaire"},
+  entrainement: {montant: "80.00", description: "BelFit - Programme d'entrainement"},
+  pack: {montant: "130.00", description: "BelFit - Pack alimentation + entrainement"},
 };
+/** Produit demande par le navigateur, sur liste blanche (defaut : plan). */
+function produitDe(x) { return x === "entrainement" || x === "pack" ? x : "plan"; }
 // 20/11 : la page Mollie et le libelle du paiement suivent la langue de
 // l'app. Liste blanche : toute autre valeur retombe sur le francais.
 const LOCALES = {fr: "fr_BE", nl: "nl_BE", en: "en_US"};
@@ -37,6 +47,16 @@ const DESCRIPTIONS = {
     fr: "BelFit - Mois de coaching alimentaire",
     nl: "BelFit - Maand voedingscoaching",
     en: "BelFit - Month of nutrition coaching",
+  },
+  entrainement: {
+    fr: "BelFit - Programme d'entrainement",
+    nl: "BelFit - Trainingsschema",
+    en: "BelFit - Training programme",
+  },
+  pack: {
+    fr: "BelFit - Pack alimentation + entrainement",
+    nl: "BelFit - Pakket voeding + training",
+    en: "BelFit - Nutrition + training pack",
   },
 };
 function langueDe(x) {
@@ -105,7 +125,10 @@ function entetes(req, res) {
 // (retour du client). Retourne {statut, activee}.
 async function traiterPaiement(p) {
   const uid = p.metadata && p.metadata.uid;
-  const type = p.metadata && p.metadata.type === "maj" ? "maj" : "plan";
+  const mt = p.metadata && p.metadata.type;
+  const type = mt === "maj" ? "maj" : produitDe(mt);
+  // « entrainement » seul : ni plan alimentaire, ni acces nutrition, ni IA illimitee.
+  const nutrition = type !== "entrainement";
   const refCmd = db().collection("commandes").doc(p.id);
   // On n'active que si la commande a ete creee par le serveur (donc par un
   // compte autorise) ; en mode test, pour un e-mail de la liste.
@@ -147,9 +170,18 @@ async function traiterPaiement(p) {
     }
     return {nouveau, deja};
   });
-  if (r.nouveau) {
+  if (r.nouveau && !nutrition) {
+    // 29/11 : programme d'entrainement seul (80 EUR) -> questionnaire entrainement ouvert.
+    const le = new Date().toISOString();
     await db().collection("users").doc(uid).set({
-      commandeCoach: {type, payeLe: p.paidAt || new Date().toISOString(),
+      questEntOuvert: {le, par: "mollie", commande: p.id, montant: p.amount.value + " EUR"},
+    }, {merge: true});
+    await notifications.envoyer(uid, "questionnaire").catch((e) => console.error("Notif questionnaire (entrainement) :", e));
+    console.log("Commande Mollie payee (entrainement) :", uid, p.id);
+  }
+  if (r.nouveau && nutrition) {
+    await db().collection("users").doc(uid).set({
+      commandeCoach: {type: type === "pack" ? "plan" : type, ...(type === "pack" ? {pack: true} : {}), payeLe: p.paidAt || new Date().toISOString(),
         montant: p.amount.value + " EUR", commande: p.id, source: "mollie",
         ...(cmd0.exists && cmd0.data().entrainementOffert ? {entrainementOffert: true} : {})},
     }, {merge: true});
@@ -162,13 +194,14 @@ async function traiterPaiement(p) {
     console.log("Commande Mollie payee :", uid, type, p.id);
     // 28/11 Raci : code « + coaching entrainement offert » -> le questionnaire
     // entrainement s'ouvre tout seul, comme apres un virement de 50 EUR recu.
-    if (cmd0.exists && cmd0.data().entrainementOffert) {
+    // 29/11 : pack 130 EUR -> meme ouverture du questionnaire entrainement.
+    if (type === "pack" || (cmd0.exists && cmd0.data().entrainementOffert)) {
       const le = new Date().toISOString();
       await db().collection("users").doc(uid).set({
-        questEntOuvert: {le, par: "code", code: nomCode || null},
+        questEntOuvert: type === "pack" ? {le, par: "mollie", commande: p.id, pack: true} : {le, par: "code", code: nomCode || null},
       }, {merge: true});
       await notifications.envoyer(uid, "questionnaire").catch((e) => console.error("Notif questionnaire (code) :", e));
-      console.log("Coaching entrainement offert par code :", uid, nomCode);
+      console.log(type === "pack" ? "Pack : questionnaire entrainement ouvert :" : "Coaching entrainement offert par code :", uid, nomCode || p.id);
     }
   }
   // Acces nutrition (blocage) : meme date que l'IA illimitee. Idempotent
@@ -176,7 +209,7 @@ async function traiterPaiement(p) {
   // paiement deja active, et on laisse l'erreur remonter (strict) pour que
   // Mollie rappelle le webhook si l'ecriture a echoue.
   if (uid && p.status === "paid" && (r.nouveau || r.deja)) {
-    await accesNutrition.accorderAcces(db(), uid, {depuisMs: Date.parse(p.paidAt) || Date.now(), strict: true});
+    if (nutrition) await accesNutrition.accorderAcces(db(), uid, {depuisMs: Date.parse(p.paidAt) || Date.now(), strict: true});
     // 01/11 Raci : e-mail a contact@belfit.be, une seule fois par commande (ne jette jamais).
     await alertes._interne.alertePaiement(p, {uid, email: cmd0.exists ? cmd0.data().email : null});
   }
@@ -230,7 +263,8 @@ exports.creerPaiementMollie = onRequest(
         if (!j) { res.status(401).json({ok: false, motif: "auth"}); return; }
         const uid = j.uid; const email = j.email;
         if (!paiementPermis(j.email, j.verifie)) { res.status(403).json({ok: false, motif: "test"}); return; }
-        const type = "plan";   // 01/11 : un seul produit (80 EUR), meme pour un client qui revient
+        // 29/11 : plan (80), entrainement (80) ou pack (130). Montant fixe ici, jamais lu du navigateur.
+        const type = produitDe((req.body || {}).type);
         const p = PRODUITS[type];
         const lg = langueDe((req.body || {}).langue);
         let montant = p.montant;
@@ -238,7 +272,7 @@ exports.creerPaiementMollie = onRequest(
         // Code de reduction : revalide ICI (rien du navigateur n'est cru), reserve, puis le
         // montant est recalcule depuis le pourcentage enregistre au serveur.
         const saisi = (req.body || {}).code;
-        if (saisi != null && String(saisi).trim() !== "") {
+        if (type === "plan" && saisi != null && String(saisi).trim() !== "") {
           const refus = (motif) => { res.status(reduction.STATUT_HTTP[motif] || 403).json({ok: false, motif, message: reduction.MESSAGES[motif]}); };
           leCode = reduction.normaliserCode(saisi);
           const cles = reduction.clesEssais(uid, ipDe(req));

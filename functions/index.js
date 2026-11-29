@@ -1857,7 +1857,9 @@ exports.espaceCoach = onRequest(
         // envoye un questionnaire (avant : questionnaire seulement, 60 max).
         // orderBy exclut les comptes sans le champ : 3 requetes, union par uid.
         const limite = Math.max(50, Math.min(5000, parseInt(corps.limite, 10) || 300));
-        const champs = ["questionnaireCoach.envoyeLe", "commandeCoach.payeLe", "programme.livreLe", "entrainementCoach.livreLe"];
+        const champs = ["questionnaireCoach.envoyeLe", "commandeCoach.payeLe", "programme.livreLe", "entrainementCoach.livreLe",
+          // 29/11 : clients du coaching entrainement seul (questionnaire ouvert ou recu, paiement en ligne 80 EUR).
+          "questEntOuvert.le", "questionnaireEntrainement.envoyeLe"];
         const snaps = await Promise.all(champs.map((c) => db.collection("users").orderBy(c, "desc").limit(limite).get()));
         const parUid = new Map();
         snaps.forEach((sn) => sn.docs.forEach((d) => { if (!parUid.has(d.id)) parUid.set(d.id, d.data()); }));
@@ -1870,7 +1872,8 @@ exports.espaceCoach = onRequest(
           const r = await admin.auth().getUsers(lot);
           r.users.forEach((u) => { emails[u.uid] = u.email || null; });
         }
-        const recent = (x) => Math.max(0, ...[x.envoyeLe, x.payeLe, x.livreLe, x.entrainement && x.entrainement.livreLe].map((v) => Date.parse(v) || 0));
+        const recent = (x) => Math.max(0, ...[x.envoyeLe, x.payeLe, x.livreLe, x.entrainement && x.entrainement.livreLe,
+          x.questEntOuvert, x.questEnt && x.questEnt.envoyeLe].map((v) => Date.parse(v) || 0));
         // 21/11 : client supprime par le coach (supprimerClient) = absent de la
         // liste, jusqu'a une activite plus recente (nouveau programme, paiement
         // ou questionnaire) : il reapparait alors normalement.
@@ -2049,6 +2052,16 @@ exports.espaceCoach = onRequest(
           } catch (e) { console.error("Envoi entrainement :", e); }
         }
         res.json({ok: true, client: {uid: client.uid, email: client.email || null}, mailEnvoye, notif, livreLe: n.entrainement.livreLe});
+        return;
+      }
+
+      // 29/11 : photos du questionnaire entrainement (document a part,
+      // questionnairePhotos/{uid}, lu a la demande par le coach).
+      if (action === "photosEntrainement") {
+        const uid = String(corps.uid || "");
+        if (!uid || uid.length > 128 || uid.includes("/")) { res.status(400).json({ok: false, motif: "uid"}); return; }
+        const sp = await db.collection("questionnairePhotos").doc(uid).get();
+        res.json({ok: true, photos: sp.exists ? (sp.data().photos || {}) : {}});
         return;
       }
 

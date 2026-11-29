@@ -277,6 +277,10 @@ body.ent input:focus,body.ent textarea:focus{border-color:rgba(31,95,209,.4);box
 .ent-q-sec{margin:14px 0 4px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8A8279}
 .ent-q-ligne{display:flex;justify-content:space-between;gap:12px;margin:0;padding:6px 0;border-top:1px solid var(--filet);font-size:13.5px;color:#57514A}
 .ent-q-ligne b{color:#16130F;text-align:right;font-weight:600;white-space:pre-wrap}
+/* 29/11 : photos du questionnaire entrainement (lues a la demande). */
+.ent-photos{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.ent-photos img{width:100%;border-radius:10px;display:block}
+.ent-photos span{font-size:11px;color:#57514A}
 .ent-carnet-note{display:block;width:100%;margin-top:3px;font-size:12.5px;color:#1F5FD1;font-style:italic}
 .ent-carnet-note::before,.ent-carnet-note::after{content:'"'}
 .ent-muscle{margin:16px 0 0;padding:6px 12px;border-radius:10px;background:#1F5FD1;color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
@@ -2005,7 +2009,7 @@ function dessinerQuestEnt() {
     return b;
   };
   if (!ouvert && !q) {
-    box.append(el('p', 'vide', 'Pas encore ouvert. Ouvre-le quand tu as reçu le virement de 50 €.'), ouvrirBt('Virement reçu – ouvrir le questionnaire'), msg);
+    box.append(el('p', 'vide', 'Pas encore ouvert. Un paiement en ligne (80 € ou pack 130 €) l\'ouvre tout seul ; pour un virement, ouvre-le quand tu l\'as reçu.'), ouvrirBt('Virement reçu – ouvrir le questionnaire'), msg);
     return;
   }
   if (!recu) {
@@ -2022,6 +2026,27 @@ function dessinerQuestEnt() {
     box.append(el('p', 'ent-q-sec', sec));
     l.forEach((v) => { const r = el('p', 'ent-q-ligne'); r.append(el('span', '', v.question), el('b', '', texteRep(v))); box.append(r); });
   });
+  // 29/11 : photos facultatives (face / profil / dos, programme), chargees a la demande.
+  const aPhotos = ['photos', 'photoProgramme'].some((k) => q.reponses && q.reponses[k] && (q.reponses[k].valeurs || []).length);
+  if (aPhotos) {
+    const bp = el('button', 'second', 'Voir les photos');
+    const zone = el('div', 'ent-photos');
+    bp.addEventListener('click', () => {
+      bp.disabled = true; bp.textContent = 'Chargement…';
+      appel('photosEntrainement', { uid: d.uid }).then((x) => {
+        zone.innerHTML = '';
+        const ph = (x && x.photos) || {};
+        const noms = { face: 'Face', profil: 'Profil', dos: 'Dos', programme: 'Programme' };
+        ['face', 'profil', 'dos', 'programme'].filter((k) => ph[k]).forEach((k) => {
+          const f = el('div', ''); const im = document.createElement('img'); im.src = ph[k]; im.alt = noms[k];
+          f.append(im, el('span', '', noms[k])); zone.append(f);
+        });
+        if (!zone.childNodes.length) zone.append(el('p', 'aide', 'Aucune photo trouvée.'));
+        bp.remove();
+      }).catch(() => { bp.disabled = false; bp.textContent = 'Voir les photos'; });
+    });
+    box.append(bp, zone);
+  }
   if (recu) box.append(ouvrirBt('Rouvrir le questionnaire (nouveau mois)'));
   box.append(msg);
 }

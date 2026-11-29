@@ -16,6 +16,7 @@ import { tq } from '../i18n/questionnaire.js';
 import { PREMIER_PLAN, MISE_A_JOUR, CONSENTEMENTS, LIENS_LEGAUX, repondue, lisible, dateLisible, alerteSante, allergieGrave, optionsDe , optionsAliments } from '../data/questionnaire-coach.js';
 import { NOMS_ALIMENTS } from '../data/aliments.js';
 import { QUESTIONNAIRE_ENTRAINEMENT, CONSENTEMENTS_ENTRAINEMENT, alerteSanteEntrainement } from '../data/questionnaire-entrainement.js';
+import { photosQuestionnaire, reduirePhoto, poserPhoto, chargerPhotos } from '../services/photos-questionnaire.js';
 
 // 23/11 : meme moteur pour le coaching ENTRAINEMENT (type 'entrainement') :
 // ses questions, ses accords, son alerte sante et ses textes. Brouillon distant
@@ -103,6 +104,7 @@ export function effacerBrouillon(type) {
 const choisis = (n) => n + ' ' + tq(n > 1 ? 'choisis' : 'choisi');
 function lisibleAff(q, r0) {
   const r = r0 || {};
+  if (q.type === 'photos') { const n = (r.valeurs || []).length; return n ? n + ' ' + tq(n > 1 ? 'photos' : 'photo') : '—'; }
   if (q.type === 'plusieurs') return (r.valeurs || []).map(x => x === 'Autre' ? (r.autre || tq('Autre')) : tq(x)).join(', ') || '—';
   if (q.type === 'aliments') {
     const vs = r.valeurs || [];
@@ -244,6 +246,44 @@ function ChoixAliments({ q, r, toutes, maj }) {
   );
 }
 
+// Photos (questionnaire entrainement, 29/11) : un emplacement par vue.
+// La reponse ne garde que la liste des emplacements remplis ; l'image vit
+// dans questionnairePhotos/{uid} (services/photos-questionnaire.js).
+function ChampPhotos({ q, r, maj }) {
+  const [etat, setEtat] = useState('');
+  const photos = photosQuestionnaire.value;
+  const majListe = (k, on) => {
+    const vs = new Set((r.valeurs || []).filter(x => (q.emplacements || []).some(([e]) => e === x)));
+    if (on) vs.add(k); else vs.delete(k);
+    maj({ ...r, valeurs: [...vs] });
+  };
+  const choisir = (k, f) => {
+    if (!f) return;
+    setEtat(tq('Envoi de la photo…'));
+    reduirePhoto(f).then(d => poserPhoto(k, d)).then(ok => { majListe(k, true); setEtat(ok ? '' : tq('Photo gardée sur ce téléphone')); })
+      .catch(() => setEtat(tq('Photo illisible ou trop grande. Essaie une autre.')));
+  };
+  return (
+    <div class="qc-photos">
+      {(q.emplacements || []).map(([k, lib]) => (
+        <div class={'qc-photo' + (photos[k] ? ' on' : '')}>
+          {photos[k]
+            ? <>
+                <img src={photos[k]} alt={tq(lib)} />
+                <button type="button" class="qc-photo-retirer" onClick={() => { poserPhoto(k, null); majListe(k, false); }}>{tq('Retirer')}</button>
+              </>
+            : <label class="qc-photo-vide">
+                <Icone nom="camera" taille={22} />
+                <span>{tq(lib)}</span>
+                <input type="file" accept="image/*" onChange={e => choisir(k, e.currentTarget.files && e.currentTarget.files[0])} />
+              </label>}
+        </div>
+      ))}
+      {etat && <p class="qc-aide">{etat}</p>}
+    </div>
+  );
+}
+
 function Question({ q, rep, toutes, maj, erreur }) {
   const r = rep || {};
   const opts = optionsDe(q, toutes);
@@ -292,6 +332,7 @@ function Question({ q, rep, toutes, maj, erreur }) {
         <input class="qc-champ" placeholder={tq('Précise…')} value={r.autre || ''} onInput={e => maj({ ...r, autre: e.currentTarget.value })} />
       )}
       {q.type === 'aliments' && <ChoixAliments q={q} r={r} toutes={toutes} maj={maj} />}
+      {q.type === 'photos' && <ChampPhotos q={q} r={r} maj={maj} />}
       {q.type === 'nombre' && (q.saisie ? <Saisie q={q} r={r} maj={maj} /> : <Compteur q={q} r={r} maj={maj} />)}
       {q.type === 'roulette' && <Roulette q={q} r={r} maj={maj} />}
       {q.type === 'echelle' && (
@@ -326,6 +367,7 @@ export function QuestionnaireCoach({ type, onFermer, onTermine, precedentes = nu
   const sections = sectionsDe(type);
   const CONSENTS = accordsDe(type);
   const b = lireBrouillon(type);
+  useEffect(() => { if (ENT(type)) chargerPhotos(); }, []);
   // Pas de brouillon en cours + reponses precedentes : on part du recapitulatif pre-rempli.
   const [anciennes] = useState(() => (b ? null : ENT(type) ? precedentes : reponsesPrecedentes((utilisateur.peek() || {}).uid)));
   const [rep, setRep] = useState(() => {

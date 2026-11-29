@@ -246,6 +246,15 @@ const Q = {
   'Tu as signalé un point de santé. Montre ton plan à ton médecin avant de le commencer.': ['You reported a health issue. Show your plan to your doctor before starting it.', 'Je meldde een gezondheidspunt. Toon je plan aan je arts voor je eraan begint.'],
   'Envoyer à mon coach': ['Send to my coach', 'Naar mijn coach sturen'], "Tu recevras ton plan dans l'app et par e-mail.": ['You will receive your plan in the app and by e-mail.', 'Je ontvangt je plan in de app en via e-mail.'],
   'Autres': ['Others', 'Andere'], '6h30': ['6:30', '6.30 u'], '23h': ['11 pm', '23 u'],
+  // ---- 29/11 : photos du questionnaire entrainement
+  'Photos face, profil et dos (facultatif)': ['Front, side and back photos (optional)', "Foto's van voren, opzij en achteren (optioneel)"],
+  'Elles aident ton coach à juger ta posture et tes points forts. Elles ne sont vues que par lui.': ['They help your coach assess your posture and strengths. Only your coach sees them.', 'Ze helpen je coach je houding en sterke punten te beoordelen. Alleen je coach ziet ze.'],
+  'Ou une photo de ton programme (facultatif)': ['Or a photo of your programme (optional)', 'Of een foto van je schema (optioneel)'],
+  'Face': ['Front', 'Voorkant'], 'Profil': ['Side', 'Zijkant'], 'Dos': ['Back', 'Rug'], 'Mon programme': ['My programme', 'Mijn schema'],
+  'Retirer': ['Remove', 'Verwijderen'], 'Envoi de la photo…': ['Uploading photo…', 'Foto wordt verzonden…'],
+  'Photo gardée sur ce téléphone': ['Photo kept on this phone', 'Foto bewaard op deze telefoon'],
+  'Photo illisible ou trop grande. Essaie une autre.': ['Photo unreadable or too large. Try another one.', 'Foto onleesbaar of te groot. Probeer een andere.'],
+  'photo': ['photo', 'foto'], 'photos': ['photos', "foto's"],
 };
 
 // Cles comparees sans espaces insecables (le francais en met devant ? et :).

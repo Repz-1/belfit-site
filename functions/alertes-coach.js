@@ -67,13 +67,15 @@ async function identite(uid, {email, reponses} = {}) {
 }
 
 /** 1) Paiement confirme par Mollie (appele par traiterPaiement). Ne jette jamais. */
+// 29/11 : produit precise dans le sujet (plan alimentaire par defaut).
+const PRODUIT_LIB = {entrainement: " (programme d'entraînement)", pack: " (pack alimentation + entraînement)"};
 async function alertePaiement(p, {uid, email} = {}, deps = {}) {
   try {
     const id = await identite(uid, {email});
     const montant = p.amount && p.amount.value ? String(p.amount.value).replace(".", ",") + " €" : "";
     return await alerterUneFois("paiement_" + p.id, {
-      sujet: `Nouveau paiement ${montant} – questionnaire en attente`,
-      lignes: [["Client", id.nom], ["E-mail", id.email], ["Montant", montant], ["Commande Mollie", p.id],
+      sujet: `Nouveau paiement ${montant}${PRODUIT_LIB[p.metadata && p.metadata.type] || ""} – questionnaire en attente`,
+      lignes: [["Client", id.nom], ["E-mail", id.email], ["Montant", montant], ["Produit", (PRODUIT_LIB[p.metadata && p.metadata.type] || " (plan alimentaire)").trim().replace(/^\(|\)$/g, "")], ["Commande Mollie", p.id],
         ["Payé le", p.paidAt || new Date().toISOString()]],
     }, deps);
   } catch (e) { console.error("alertePaiement :", e.message); return false; }

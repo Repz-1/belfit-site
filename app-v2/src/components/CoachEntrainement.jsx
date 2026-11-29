@@ -19,6 +19,8 @@ import { DISQUES, totalBarre, texteDisques, pasCharge, kgTexte, repsParSerie, re
 import { t } from '../i18n/index.js';
 import { PhotoExo } from './PhotoExo.jsx';
 import { createPortal } from 'preact/compat';
+import { APP_ANDROID } from '../services/app-android.js';
+import { ongletActif } from './BottomNav.jsx';
 
 /** 21/11 Raci : le mouvement s'explique mieux en boucle. Les deux photos
  *  (depart / arrivee) s'enchainent toutes seules, comme une petite video. */
@@ -221,6 +223,9 @@ function Indisponible({ ouvrir }) {
           </span>
           <p class="ce-voile-t">{t('ce_indispo_t')}</p>
           <p class="ce-voile-txt">{t('ce_indispo_txt')}</p>
+          {/* 29/11 Raci : prix sur le site web seulement, jamais dans l'app Android (Google Play). */}
+          {!APP_ANDROID && <p class="ce-voile-txt ce-prix-ent">{t('ce_prix_ent')}</p>}
+          {!APP_ANDROID && <button type="button" class="ce-quest-bt" onClick={() => { ongletActif.value = 'premium'; }}>{t('ce_voir_offre')}</button>}
         </div>
         )}
       </div>
