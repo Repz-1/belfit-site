@@ -445,8 +445,28 @@ export function CoachEntrainement() {
         const avantPlein = avant && (x.type === 'barre' ? avant.disques.length : avant.kg > 0);
         const rs = repsParSerie(x.reps, e.series.length);
         const fini = e.series.every((y) => y.fait) && !e.edit;
+        // 29/11 Raci : toutes les series cochees -> l'exercice entier se replie
+        // sur une ligne (nom, ✓ series, charges x reps). La toucher le rouvre.
+        if (fini) {
+          const resume = e.series.map((y) => {
+            const k = x.type === 'corps' ? 0 : kgSerie(x.type, y);
+            return (k > 0 ? kgTexte(k) + ' kg' : '') + (k > 0 && y.reps > 0 ? ' × ' : '') + (y.reps > 0 ? y.reps : '');
+          }).filter(Boolean).join(' · ');
+          return (
+            <button type="button" class="ce-carte ce-a ce-a--plie" key={x.id} aria-expanded="false" onClick={() => activer(x.id, e.series.length - 1)}>
+              <span class="ce-a-plie-coche" aria-hidden="true">✓</span>
+              <span class="ce-a-plie-txt">
+                <b>{x.nom}</b>
+                <span>{t('ce_exo_plie', { n: e.series.length })}{resume ? ' · ' + resume : ''}</span>
+              </span>
+              <span class="ce-a-plie-fl" aria-hidden="true">▾</span>
+            </button>
+          );
+        }
+        const toutFait = e.series.every((y) => y.fait);
         return (
           <section class="ce-carte ce-a" key={x.id}>
+            {toutFait && <button type="button" class="ce-a-replier" onClick={() => setSaisie((s) => ({ ...s, [x.id]: { ...s[x.id], edit: false } }))}>{t('ce_replier')} ▴</button>}
             {/* 23/11 Raci (version A) : tableau des series + saisie de la serie en cours. */}
             <header class="ce-a-tete">
               <b class="ce-a-nom">{x.nom}</b>
