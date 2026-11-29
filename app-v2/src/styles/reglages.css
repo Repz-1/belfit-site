@@ -209,3 +209,5 @@
 .pg-reglages .rg-notif-appel p { margin: 6px 4px 16px; font-size: 14.5px; line-height: 1.45; color: #5C4A2A; }
 .pg-reglages .rg-notif-go { width: 100%; border: 0; border-radius: 99px; padding: 15px; background: #151515; color: #FAC408; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
 .pg-reglages .rg-notif-go:active { transform: scale(.98); }
+.pg-reglages .rg-notif-go:disabled { opacity: .75; }
+.pg-reglages .rg-notif-echec { margin: 10px 0 0; font-size: 13.5px; color: #A32D2D; font-weight: 600; }

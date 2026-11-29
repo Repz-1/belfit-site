@@ -23,7 +23,9 @@ const coupeesExpres = signal((() => { try { return localStorage.getItem(CLE) ===
 /** 29/11 Raci : point qui clignote sur la roue des Parametres, puis grande
  *  carte en tete des Parametres, tant que les notifications ne sont pas
  *  activees (et que le client ne les a pas coupees lui-meme). */
-export const inviterNotifs = computed(() => etatNotifs.value === 'off' && !coupeesExpres.value);
+export const inviterNotifs = computed(() => (etatNotifs.value === 'off' || etatNotifs.value === 'attente') && !coupeesExpres.value);
+/** Vrai si la derniere activation a echoue (message sous le bouton). */
+export const echecNotifs = signal(false);
 
 function possible() {
   return typeof window !== 'undefined' && 'Notification' in window && 'serviceWorker' in navigator && 'PushManager' in window;
@@ -43,8 +45,22 @@ function cleJeton(j) {
   return 'j' + (h >>> 0).toString(36) + j.length.toString(36);
 }
 
+/** 29/11 (bug Raci : « Activer » ne suffisait pas, il fallait toucher la
+ *  bascule) : juste apres register(), le service worker est encore en
+ *  installation et Firebase refuse le jeton. On attend qu'il soit actif. */
+function swActif(reg) {
+  if (reg.active) return Promise.resolve();
+  const sw = reg.installing || reg.waiting;
+  if (!sw) return Promise.resolve();
+  return new Promise((ok) => {
+    const fin = setTimeout(ok, 10000);
+    sw.addEventListener('statechange', () => { if (sw.state === 'activated') { clearTimeout(fin); ok(); } });
+  });
+}
+
 async function jeton() {
   const reg = await navigator.serviceWorker.register('/v2/push-sw.js', { scope: PORTEE });
+  await swActif(reg);
   const { getMessaging, getToken, isSupported } = await import('firebase/messaging');
   if (!(await isSupported())) throw new Error('indispo');
   return getToken(getMessaging(app), { serviceWorkerRegistration: reg });
@@ -63,6 +79,7 @@ async function enregistrer(j) {
 export async function activerNotifs() {
   if (!possible()) { etatNotifs.value = 'indispo'; return 'indispo'; }
   etatNotifs.value = 'attente';
+  echecNotifs.value = false;
   try {
     const p = await Notification.requestPermission();
     if (p !== 'granted') { etatNotifs.value = p === 'denied' ? 'bloque' : 'off'; return etatNotifs.value; }
@@ -73,6 +90,7 @@ export async function activerNotifs() {
   } catch (e) {
     console.warn('Notifications :', e);
     etatNotifs.value = e && e.message === 'indispo' ? 'indispo' : 'off';
+    echecNotifs.value = etatNotifs.value === 'off';
   }
   return etatNotifs.value;
 }
