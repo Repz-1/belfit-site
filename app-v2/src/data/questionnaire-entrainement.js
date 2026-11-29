@@ -1,15 +1,25 @@
 // Questionnaire du COACHING ENTRAINEMENT (23/11, valide par Raci).
 // Meme moteur que le questionnaire alimentation (QuestionnaireCoach, type
-// 'entrainement'). Ouvert par le coach apres reception du virement (50 EUR) :
-// aucune mention de paiement dans l'app (regle Google Play).
+// 'entrainement'). Ouvert par le coach (virement), par un code « entrainement
+// offert », ou par un paiement en ligne (programme 80 EUR / pack 130 EUR, site
+// web seulement) : aucune mention de paiement dans l'app Android (Google Play).
 // 7 parties : Toi, Objectif, Experience, Disponibilites, Lieu et materiel,
-// Sante, Preferences. Photos : pas encore (stockage prive a prevoir).
+// Sante, Preferences.
+// 29/11 : photos facultatives (face / profil / dos, photo du programme actuel),
+// rangees a part dans questionnairePhotos/{uid} (services/photos-questionnaire.js),
+// lues par le coach via le serveur. AJOUTS PROPOSES : questions marquees
+// `ajout: true` ; AJOUTS_PROPOSES = false les retire toutes, rien d'autre n'en depend.
+export const AJOUTS_PROPOSES = true;
+
+/** Emplacements photo. */
+export const PHOTOS_CORPS = [['face', 'Face'], ['profil', 'Profil'], ['dos', 'Dos']];
+export const PHOTOS_PROGRAMME = [['programme', 'Mon programme']];
 
 const val = (r, id) => (r[id] || {}).valeur;
 const vals = (r, id) => (r[id] || {}).valeurs || [];
 const oui = (id) => (r) => val(r, id) === 'Oui';
 
-export const QUESTIONNAIRE_ENTRAINEMENT = [
+const SECTIONS = [
   { id: 'toi', icone: 'user', nom: 'Toi', questions: [
     { id: 'age', label: 'Âge', type: 'nombre', saisie: true, unite: 'ans', min: 16, max: 90 },
     { id: 'sexe', label: 'Sexe', type: 'tuiles', options: [['Femme', 'gender-female'], ['Homme', 'gender-male']] },
@@ -25,11 +35,14 @@ export const QUESTIONNAIRE_ENTRAINEMENT = [
     { id: 'echeance', label: 'Tu as une échéance ?', type: 'un', options: ['Pas de date', 'Dans 3 mois', 'Dans 6 mois', 'Date précise'] },
     { id: 'echeanceDate', label: 'Quelle date ?', type: 'date', si: (r) => val(r, 'echeance') === 'Date précise' },
     { id: 'debut', label: 'Quand veux-tu commencer ?', type: 'date' },
+    { id: 'photos', label: 'Photos face, profil et dos (facultatif)', type: 'photos', emplacements: PHOTOS_CORPS, facultatif: true, ajout: true,
+      info: 'Elles aident ton coach à juger ta posture et tes points forts. Elles ne sont vues que par lui.' },
   ]},
   { id: 'experience', icone: 'list-check', nom: 'Ton expérience', questions: [
     { id: 'anciennete', label: 'Depuis combien de temps t\'entraînes-tu sans interruption ?', type: 'un',
       options: ['Moins de 6 mois', '6 mois à 1 an', '1 à 3 ans', 'Plus de 3 ans'] },
     { id: 'programmeActuel', label: 'Ton programme actuel (jours, exercices, séries)', type: 'long', facultatif: true },
+    { id: 'photoProgramme', label: 'Ou une photo de ton programme (facultatif)', type: 'photos', emplacements: PHOTOS_PROGRAMME, facultatif: true, ajout: true },
     { id: 'charges', label: 'Tes charges sur les mouvements de base (ex. développé couché 70 kg × 8, squat ou presse, soulevé de terre, tirage, développé épaules)', type: 'long', facultatif: true },
     { id: 'echec', label: 'Tu vas jusqu\'à l\'échec (plus aucune répétition possible) ?', type: 'un', options: ['Jamais', 'Parfois', 'À chaque série'] },
   ]},
@@ -68,9 +81,14 @@ export const QUESTIONNAIRE_ENTRAINEMENT = [
   ]},
 ];
 
+/** Sections affichees (sans les ajouts si AJOUTS_PROPOSES = false). */
+export const QUESTIONNAIRE_ENTRAINEMENT = SECTIONS.map((s) => ({
+  ...s, questions: s.questions.filter((q) => AJOUTS_PROPOSES || !q.ajout),
+}));
+
 export const CONSENTEMENTS_ENTRAINEMENT = [
   { id: 'e1', requis: true, liens: [['Confidentialité', 'confidentialite']],
-    texte: "J'accepte que mes réponses, y compris de santé, soient utilisées par BELFIT et mon coach pour construire mon programme." },
+    texte: "J'accepte que mes réponses, y compris de santé, et mes photos éventuelles soient utilisées par BELFIT et mon coach pour construire mon programme." },
   { id: 'e2', requis: true,
     texte: "Je comprends que ce n'est pas un avis médical. Je signale toute douleur, blessure ou contre-indication, et j'arrête un exercice qui fait mal." },
   { id: 'e3', requis: true, liens: [['CGV', 'cgv']],

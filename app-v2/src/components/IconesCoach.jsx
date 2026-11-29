@@ -1,6 +1,8 @@
 // Icones du questionnaire coach (trait fin, 24 px), dessinees ici :
 // l'app n'embarque pas de police d'icones.
 const P = {
+  // 29/11 : photos du questionnaire entrainement.
+  camera: 'M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 100-7 3.5 3.5 0 000 7z',
   user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5',
   target: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8zM12 13a1 1 0 100-2 1 1 0 000 2z',
   'ruler-measure': 'M3 7h18v10H3zM7 7v4M11 7v3M15 7v4M19 7v3',

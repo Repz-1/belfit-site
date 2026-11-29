@@ -72,6 +72,19 @@ service cloud.firestore {
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
 
+    // 29/11 : photos du questionnaire entrainement (face, profil, dos,
+    // programme actuel), reduites par l'app. Lues et ecrites par leur
+    // proprietaire seulement ; le coach les lit via le serveur (espaceCoach).
+    // Au plus 4 photos d'environ 240 000 caracteres chacune.
+    match /questionnairePhotos/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+                            && request.resource.data.keys().hasOnly(['photos', 'majLe'])
+                            && request.resource.data.photos is map
+                            && request.resource.data.photos.keys().hasOnly(['face', 'profil', 'dos', 'programme'])
+                            && request.resource.data.photos.values().size() <= 4;
+    }
+
     // Table des pseudonymes : totalement fermée au client.
     // Elle relie un pseudo à un compte ; la rendre lisible permettrait
     // d'énumérer les utilisateurs. Seules les Cloud Functions y accèdent.

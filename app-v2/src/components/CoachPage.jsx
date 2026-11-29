@@ -53,6 +53,11 @@ const MAIL = 'contact@belfit.be';
 // Interrupteur (26/09, demande de Raci) : questionnaire en relecture,
 // masque en ligne tant qu'il n'est pas valide. true = commandes ouvertes.
 export const COMMANDES_OUVERTES = true;
+// 29/11 Raci : programme d'entrainement seul 80 €, pack alimentation + entrainement 130 €.
+// Affichage seulement : le serveur (functions/mollie.js) fixe le montant. Jamais dans l'app Android.
+const PRIX = { plan: 80, entrainement: 80, pack: 130 };
+// Apres un paiement : 'entrainement' n'ouvre pas le questionnaire alimentaire.
+const typeNutrition = (type) => (type === 'entrainement' ? null : 'plan');
 // 68.00 -> « 68 », 53.60 -> « 53,60 » (affichage du prix donne par le serveur)
 const prixCourt = (m) => { const n = Number(m); return Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ','); };
 // 24/10 : le serveur (mollieEtat) peut ouvrir le paiement a UN compte autorise
@@ -78,7 +83,9 @@ function lireRetour() {
   try {
     const u = new URLSearchParams(location.search);
     if (u.get('coach') !== 'questionnaire') return null;
-    const type = 'plan';   // 01/11 : un seul produit (80 €)
+    // 29/11 : plan (80 €), entrainement (80 €) ou pack (130 €) ; tout le reste = plan.
+    const ty = u.get('type');
+    const type = ty === 'entrainement' || ty === 'pack' ? ty : 'plan';
     history.replaceState(null, '', location.pathname);
     return type;
   } catch (e) { return null; }
@@ -133,10 +140,17 @@ function RetourPaiement({ retour }) {
     <div class="cp-carte" role="status" data-retour={e}>
       <p class="cp-nom">{titre}</p>
       <p class="cp-txt">{txt}</p>
-      {e === 'attente' && retour.fini && <button class="cp-bt cp-bt--or" onClick={() => reverifierRetour((type) => { marquerPaye(type); chargerProgramme(); })}>{t('cp_reverifier')}</button>}
+      {e === 'attente' && retour.fini && <button class="cp-bt cp-bt--or" onClick={() => reverifierRetour(apresPaiement)}>{t('cp_reverifier')}</button>}
       {(e === 'echec' || (e === 'attente' && retour.fini)) && <button class="cp-bt cp-bt--gris" onClick={fermerRetour}>{t('cp_fermer')}</button>}
     </div>
   );
+}
+
+// Paiement confirme par le serveur : le plan alimentaire est marque paye
+// (plan ou pack) ; le questionnaire entrainement, lui, est ouvert par le serveur.
+function apresPaiement(type) {
+  if (typeNutrition(type)) marquerPaye('plan');
+  chargerProgramme();
 }
 
 export function CoachPage() {
@@ -148,7 +162,7 @@ export function CoachPage() {
   const [tca, setTca] = useState(null);          // suivi pour un trouble alimentaire : 'oui' | 'non'
   const [consent, setConsent] = useState(false);
   const [consent2, setConsent2] = useState(false);
-  const [remplir, setRemplir] = useState(() => { const r = retourPaiement.peek(); return r && r.etat === 'paye' ? r.type : null; });  // questionnaire ouvert
+  const [remplir, setRemplir] = useState(() => { const r = retourPaiement.peek(); return r && r.etat === 'paye' ? typeNutrition(r.type) : null; });  // questionnaire ouvert
   const [vueChoisie, setVueChoisie] = useState(vueMemorisee);
   const choisirVue = (v) => { setVueChoisie(v); try { localStorage.setItem(CLE_VUE, v); } catch (e) { /* rien */ } };
   // 24/10 : le serveur dit si CE compte peut payer ; au retour de la page
@@ -156,10 +170,15 @@ export function CoachPage() {
   const uidCourant = utilisateur.value ? utilisateur.value.uid : null;
   useEffect(() => { verifierAcces(); }, [uidCourant]);
   useEffect(() => {
-    if ((uidCourant || authPrete.value) && retourPaiement.peek()) verifierRetour((type) => { marquerPaye(type); chargerProgramme(); });
+    if ((uidCourant || authPrete.value) && retourPaiement.peek()) verifierRetour(apresPaiement);
   }, [uidCourant, authPrete.value]);
   const retour = retourPaiement.value;
-  useEffect(() => { if (retour && retour.etat === 'paye') setRemplir(retour.type); }, [retour && retour.etat]);
+  useEffect(() => {
+    if (!retour || retour.etat !== 'paye') return;
+    // 29/11 : programme d'entrainement seul -> page Entrainement (carte « questionnaire »).
+    if (retour.type === 'entrainement') { fermerRetour(); ongletActif.value = 'entrainer'; return; }
+    setRemplir('plan');
+  }, [retour && retour.etat]);
   // Clients invites par lien (02/10) : memes verifications qu'a l'achat
   // (18 ans, trouble alimentaire, retractation), avant le questionnaire.
   const cmdInv = dossierCoach.value.commande;
@@ -206,7 +225,9 @@ export function CoachPage() {
   const viaOffert = !!achat && achat.startsWith('offert:');
   const sansPaiement = viaInv || viaOffert;
   const typeAchat = sansPaiement ? achat.slice(achat.indexOf(':') + 1) : achat;
-  const bloque = typeAchat === 'plan' && (adulte === 'non' || tca === 'oui');
+  // 29/11 : memes questions (18 ans, trouble alimentaire) pour les 3 produits.
+  const avecElim = ['plan', 'entrainement', 'pack'].includes(typeAchat);
+  const bloque = avecElim && (adulte === 'non' || tca === 'oui');
   const eligible = (adulte === 'oui' && tca === 'non');
   const accepterInv = () => {
     const a = { code: cmdInv.commande, le: new Date().toISOString(), adulte: typeAchat === 'plan' ? true : null,
@@ -377,20 +398,32 @@ export function CoachPage() {
             : <p class="cp-recu-code"><button class="cp-code-lien" onClick={() => setCodeOuvert(true)}>{t('cp_code_lien')}</button></p>)}
         </div>
       )}
+      {/* 29/11 Raci : programme d'entrainement seul 80 €, pack alimentation + entrainement 130 €. */}
+      {!occupe && !pr && (
+        <div class="cp-carte cp-recu cp-offre cp-offre-ent" data-tarifs="entrainement">
+          <div class="cp-recu-l cp-offre-ligne"><span><b>{t('cp_prod_ent')}</b><small>{t('cp_prod_ent_sous')}</small></span><span class="cp-prix cp-prix--petit">{PRIX.entrainement} €</span></div>
+          {commandesOuvertes() && paiementOuvert.value && <button class="cp-bt cp-bt--bleu" onClick={() => ouvrirAchat('entrainement')}>{t('cp_prod_choisir')}</button>}
+          <div class="cp-recu-l cp-offre-ligne"><span><b>{t('cp_prod_pack')}</b><small>{t('cp_prod_pack_sous')}</small></span><span class="cp-prix cp-prix--petit">{PRIX.pack} €</span></div>
+          {commandesOuvertes() && paiementOuvert.value && <button class="cp-bt cp-bt--vert" onClick={() => ouvrirAchat('pack')}>{t('cp_prod_choisir')}</button>}
+          {!paiementOuvert.value && <p class="cp-recu-m">{t('cp_prod_contact')}</p>}
+        </div>
+      )}
       </>)}
 
       {achat && (!APP_ANDROID || sansPaiement) && createPortal(
         <div class="pg-coach cp-portail"><div class="cp-voile" onClick={(e) => { if (e.target === e.currentTarget) setAchat(null); }}>
           <div class="cp-modale" role="dialog" aria-modal="true">
             {paiementOuvert.value && modeTest.value && !sansPaiement && <p class="qc-alerte">{t('cp_mode_test')}</p>}
-            {viaOffert ? <p class="cp-nom">{t('cp_premier_offert')}</p> : APP_ANDROID ? <p class="cp-nom">{t('cp_invitation')}</p> : <p class="cp-nom">{t(pr ? 'cp_nouveau_mois' : 'cp_premier_mois') + ' · ' + (red && !viaInv ? t('cp_au_lieu', { prix: prixCourt(red.montant) }) : '80 €')}</p>}
+            {viaOffert ? <p class="cp-nom">{t('cp_premier_offert')}</p> : APP_ANDROID ? <p class="cp-nom">{t('cp_invitation')}</p> : <p class="cp-nom">{typeAchat === 'entrainement' || typeAchat === 'pack'
+              ? t(typeAchat === 'pack' ? 'cp_prod_pack' : 'cp_prod_ent') + ' · ' + PRIX[typeAchat] + ' €'
+              : t(pr ? 'cp_nouveau_mois' : 'cp_premier_mois') + ' · ' + (red && !viaInv ? t('cp_au_lieu', { prix: prixCourt(red.montant) }) : '80 €')}</p>}
             {viaOffert
               ? <p class="cp-txt">{t('cp_offert_txt')}</p>
               : !APP_ANDROID && <p class="cp-txt">{t(viaInv ? 'cp_virement_txt' : 'cp_securise_txt')}</p>}
             {/* 02/10 : avantage IA annonce explicitement avant le paiement. Pas pour un plan offert. */}
-            {!APP_ANDROID && !viaOffert && <p class="cp-txt cp-inclus">{t(viaInv ? 'cp_inclus_ia_virement' : 'cp_inclus_ia_paiement')}</p>}
+            {!APP_ANDROID && !viaOffert && typeAchat !== 'entrainement' && <p class="cp-txt cp-inclus">{t(viaInv ? 'cp_inclus_ia_virement' : 'cp_inclus_ia_paiement')}</p>}
             {!APP_ANDROID && typeAchat === 'plan' && !sansPaiement && pr && paiementOuvert.value && <div class="cp-code-modale">{blocCode('cp-code-champ-modale')}</div>}
-            {typeAchat === 'plan' && (
+            {avecElim && (
               <div class="cp-elim">
                 <p class="cp-q">{t('cp_q_adulte')}</p>
                 <Choix val={adulte} set={setAdulte} />
@@ -398,10 +431,10 @@ export function CoachPage() {
                 <Choix val={tca} set={setTca} />
               </div>
             )}
-            {typeAchat === 'plan' && adulte === 'non' && (
+            {avecElim && adulte === 'non' && (
               <p class="qc-alerte">{t('cp_mineur')}</p>
             )}
-            {typeAchat === 'plan' && adulte !== 'non' && tca === 'oui' && (
+            {avecElim && adulte !== 'non' && tca === 'oui' && (
               <p class="qc-alerte">{t('cp_tca')}</p>
             )}
             {!bloque && eligible && (

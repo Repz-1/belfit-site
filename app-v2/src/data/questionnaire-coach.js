@@ -224,7 +224,7 @@ export function repondue(q, rep, toutesRep) {
       return opts.filter((o) => vs.includes(o)).length >= min;
     });
   }
-  const vide = q.type === 'plusieurs' ? !(r.valeurs || []).length : r.valeur === undefined || r.valeur === null || String(r.valeur).trim() === '';
+  const vide = (q.type === 'plusieurs' || q.type === 'photos') ? !(r.valeurs || []).length : r.valeur === undefined || r.valeur === null || String(r.valeur).trim() === '';
   if (q.facultatif && vide) return true;
   if (q.type === 'nombre') {
     const n = parseFloat(String(r.valeur ?? '').replace(',', '.'));
@@ -244,6 +244,7 @@ export function repondue(q, rep, toutesRep) {
 /** Texte lisible d'une reponse (recapitulatif, e-mail au coach). */
 export function lisible(q, rep) {
   const r = rep || {};
+  if (q.type === 'photos') { const n = (r.valeurs || []).length; return n ? n + ' photo' + (n > 1 ? 's' : '') + ' (' + r.valeurs.join(', ') + ')' : '—'; }
   if (q.type === 'plusieurs') return (r.valeurs || []).map(x => x === 'Autre' ? (r.autre || 'Autre') : x).join(', ') || '—';
   if (q.type === 'aliments') {
     const vs = r.valeurs || [];
