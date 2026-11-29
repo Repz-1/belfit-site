@@ -21,8 +21,8 @@
     "path": "./belfit-upload.jks",
     "alias": "upload"
   },
-  "appVersionName": "1.0.0",
-  "appVersionCode": 1,
+  "appVersionName": "1.0.2",
+  "appVersionCode": 3,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://www.belfit.be/v2/manifest.json",
@@ -41,5 +41,5 @@
   "fullScopeUrl": "https://www.belfit.be/v2/",
   "minSdkVersion": 24,
   "orientationLock": true,
-  "appVersion": "1.0.0"
+  "appVersion": "1.0.2"
 }

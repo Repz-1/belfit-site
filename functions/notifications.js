@@ -22,6 +22,8 @@ const MODELES = {
   entrainement: {titre: "Ton programme d'entraînement est là", texte: "Tes séances t'attendent. On s'y met ?", image: "entrainement", url: "/v2/?onglet=entrainer"},
   questionnaire: {titre: "Ton questionnaire t'attend", texte: "Quelques minutes, et ton programme te ressemble.", image: "questionnaire", url: "/v2/?onglet=entrainer"},
   message: {titre: "Un petit mot de Raci", texte: "", image: "message", url: "/v2/"},
+  // 29/11 : rappel quotidien optionnel (Reglages, heure choisie par le client).
+  rappel: {titre: "Ta journée BelFit", texte: "Un petit moment pour noter tes repas et voir ta séance du jour ?", image: "plan", url: "/v2/"},
 };
 const MORTS = new Set(["messaging/registration-token-not-registered", "messaging/invalid-registration-token", "messaging/invalid-argument"]);
 

@@ -15,7 +15,7 @@ import { PREMIUM_OUVERT } from '../acces-libre.js';
 import { APP_ANDROID } from '../services/app-android.js';
 import '../styles/reglages.css';
 import { sexe } from '../store/perso.js';
-import { etatNotifs, activerNotifs, desactiverNotifs, inviterNotifs, echecNotifs } from '../services/notifications.js';
+import { etatNotifs, activerNotifs, desactiverNotifs, inviterNotifs, echecNotifs, rappelQuotidien, reglerRappel, chargerRappel, HEURES_RAPPEL } from '../services/notifications.js';
 
 // ============================================================
 // REGLAGES — portage v2 de parametres.html.
@@ -365,6 +365,8 @@ export function Reglages() {
     const c = document.querySelector('.pg-reglages');
     if (c && c.parentElement) c.parentElement.scrollTop = 0;
   }, [vue]);
+  // 29/11 : choix du rappel quotidien lu sur le compte (autre telephone).
+  useEffect(() => { if (etatNotifs.peek() === 'on') chargerRappel(); }, [utilisateur.value && utilisateur.value.uid]);
   const u = utilisateur.value;
   const prem = estPremium.value;
   const [lg, setLg] = useState(langueApp.value);
@@ -465,6 +467,35 @@ export function Reglages() {
               </button>
             )}
           </div>
+          {/* 29/11 : rappel quotidien optionnel, seulement une fois les
+              notifications actives (aucune demande de permission ici). */}
+          {etatNotifs.value === 'on' && (
+            <div class="rg-rangee rg-rangee--inerte">
+              <span class="rg-txt">
+                <span class="rg-nom">{t('set_rappel')}</span>
+                <span class="rg-sous">{t('set_rappel_sub')}</span>
+              </span>
+              <button type="button" role="switch" aria-checked={rappelQuotidien.value.actif} aria-label={t('set_rappel')}
+                class={'rg-bascule' + (rappelQuotidien.value.actif ? ' on' : '')}
+                onClick={() => reglerRappel({ actif: !rappelQuotidien.value.actif })}>
+                <i aria-hidden="true" />
+              </button>
+            </div>
+          )}
+          {etatNotifs.value === 'on' && rappelQuotidien.value.actif && (
+            <div class="rg-rangee rg-rangee--inerte">
+              <span class="rg-txt">
+                <span class="rg-nom">{t('set_rappel_heure')}</span>
+              </span>
+              <span class="rg-seg">
+                {HEURES_RAPPEL.map((h) => (
+                  <button key={h} class={rappelQuotidien.value.heure === h ? 'on' : ''}
+                    aria-pressed={rappelQuotidien.value.heure === h}
+                    onClick={() => reglerRappel({ heure: h })}>{h} h</button>
+                ))}
+              </span>
+            </div>
+          )}
         </div>}
 
         <p class="rg-section">{t('set_sec_aide')}</p>
