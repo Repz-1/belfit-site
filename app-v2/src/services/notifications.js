@@ -7,25 +7,30 @@
 // Messaging donne un jeton qu'on range dans users/{uid}.pushJetons.
 // Le serveur (functions/notifications.js) envoie a ces jetons.
 //
-// Le choix est memorise sur le telephone : a chaque ouverture, si les
-// notifications sont actives, le jeton est rafraichi en silence (il
-// peut changer) — jamais de demande de permission sans geste du client.
+// Le choix est memorise sur le telephone, PAR COMPTE (29/11, bug Raci :
+// en changeant de compte, l'invitation ne revenait pas et le nouveau
+// compte n'avait aucun jeton). A chaque ouverture, si les notifications
+// sont actives pour ce compte, le jeton est rafraichi en silence — jamais
+// de demande de permission sans geste du client.
 // ============================================================
-import { signal, computed } from '@preact/signals';
+import { signal, computed, effect } from '@preact/signals';
 import { app, utilisateur } from './firebase.js';
 
-const CLE = 'belfit_notifs';
 const PORTEE = '/v2/push/';
+/** Choix du compte connecte : '1' active, '0' coupees expres, absent sinon. */
+const cle = () => { const u = utilisateur.peek(); return 'belfit_notifs_' + (u && u.uid ? u.uid : 'anonyme'); };
+const lire = () => { try { return localStorage.getItem(cle()); } catch (e) { return null; } };
+const ecrire = (v) => { try { localStorage.setItem(cle(), v); } catch (e) {} };
 /** 'indispo' | 'off' | 'on' | 'bloque' | 'attente' */
-export const etatNotifs = signal(etatInitial());
+export const etatNotifs = signal('off');
 /** Le client a lui-meme coupe les notifications : on ne l'invite plus. */
-const coupeesExpres = signal((() => { try { return localStorage.getItem(CLE) === '0'; } catch (e) { return false; } })());
+const coupeesExpres = signal(false);
+/** Vrai si la derniere activation a echoue (message sous le bouton). */
+export const echecNotifs = signal(false);
 /** 29/11 Raci : point qui clignote sur la roue des Parametres, puis grande
  *  carte en tete des Parametres, tant que les notifications ne sont pas
  *  activees (et que le client ne les a pas coupees lui-meme). */
 export const inviterNotifs = computed(() => (etatNotifs.value === 'off' || etatNotifs.value === 'attente') && !coupeesExpres.value);
-/** Vrai si la derniere activation a echoue (message sous le bouton). */
-export const echecNotifs = signal(false);
 
 function possible() {
   return typeof window !== 'undefined' && 'Notification' in window && 'serviceWorker' in navigator && 'PushManager' in window;
@@ -33,10 +38,15 @@ function possible() {
 function etatInitial() {
   if (!possible()) return 'indispo';
   if (Notification.permission === 'denied') return 'bloque';
-  let voulu = false;
-  try { voulu = localStorage.getItem(CLE) === '1'; } catch (e) {}
-  return voulu && Notification.permission === 'granted' ? 'on' : 'off';
+  return lire() === '1' && Notification.permission === 'granted' ? 'on' : 'off';
 }
+// A chaque changement de compte : etat et invitation de CE compte.
+effect(() => {
+  utilisateur.value;
+  etatNotifs.value = etatInitial();
+  coupeesExpres.value = lire() === '0';
+  echecNotifs.value = false;
+});
 
 /** Cle courte et stable d'un jeton (champ Firestore). */
 function cleJeton(j) {
@@ -85,7 +95,8 @@ export async function activerNotifs() {
     if (p !== 'granted') { etatNotifs.value = p === 'denied' ? 'bloque' : 'off'; return etatNotifs.value; }
     const j = await jeton();
     await enregistrer(j);
-    try { localStorage.setItem(CLE, '1'); } catch (e) {}
+    ecrire('1');
+    coupeesExpres.value = false;
     etatNotifs.value = 'on';
   } catch (e) {
     console.warn('Notifications :', e);
@@ -96,7 +107,7 @@ export async function activerNotifs() {
 }
 
 export async function desactiverNotifs() {
-  try { localStorage.setItem(CLE, '0'); } catch (e) {}
+  ecrire('0');
   coupeesExpres.value = true;
   etatNotifs.value = 'off';
   try {
@@ -117,7 +128,6 @@ export async function desactiverNotifs() {
 
 /** A l'ouverture : jeton rafraichi en silence si le client les a activees. */
 export function rafraichirNotifs() {
-  if (etatInitial() !== 'on') return;
-  const essai = () => { if (utilisateur.peek()) jeton().then(enregistrer).catch(() => {}); };
+  const essai = () => { if (utilisateur.peek() && etatInitial() === 'on') jeton().then(enregistrer).catch(() => {}); };
   setTimeout(essai, 6000);
 }
