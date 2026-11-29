@@ -245,7 +245,8 @@ function CaseCharge({ type, v, ouvert, basculer, maj }) {
     const moins = () => { if (!v.disques.length) return; const l = v.disques.slice(); l.pop(); maj({ disques: l }); };
     return (
       <div class={'ce-a-case' + (ouvert ? ' ouvert' : '')}>
-        <span class="ce-a-lib">{t('ce_charge')}</span>
+        {/* 29/11 Raci : plus le mot « Charge » (la place reste, pour l'alignement). */}
+        <span class="ce-a-lib" aria-hidden="true">&nbsp;</span>
         <div class="ce-a-pm">
           <button type="button" aria-label="−" onClick={moins}>−</button>
           <b class="ce-a-gros">{kgTexte(tot)} kg</b>
@@ -258,7 +259,9 @@ function CaseCharge({ type, v, ouvert, basculer, maj }) {
   const pas = pasCharge(type, v.kg);
   return (
     <div class="ce-a-case">
-      <span class="ce-a-lib">{t(type === 'halteres' ? 'ce_haltere' : type === 'kettlebell' ? 'ce_kettlebell' : 'ce_poids')}</span>
+      {/* 29/11 Raci : plus de libelle « Poids » ; on garde seulement « d'un haltere »
+          / « d'un kettlebell », qui dit quoi peser. */}
+      <span class="ce-a-lib" aria-hidden={type !== 'halteres' && type !== 'kettlebell'}>{type === 'halteres' ? t('ce_haltere') : type === 'kettlebell' ? t('ce_kettlebell') : '\u00a0'}</span>
       <div class="ce-a-pm">
         <button type="button" aria-label="−" onClick={() => maj({ kg: Math.max(0, Math.round((v.kg - pas) * 100) / 100) })}>−</button>
         <input type="number" inputMode="decimal" min="0" max="500" step="0.5" value={v.kg || ''} placeholder="0"
