@@ -252,7 +252,7 @@ function CaseCharge({ type, v, ouvert, basculer, maj }) {
           <button type="button" aria-label="+" onClick={plus}>+</button>
         </div>
         {/* 29/11 Raci : page dechargee -> plus de « X kg/cote » ni « Barre seule », seulement le lien. */}
-        <span class="ce-a-aide"><button type="button" class="ce-a-lien" aria-expanded={ouvert} onClick={basculer}>{t('ce_disques_lien')}</button></span>
+        <span class="ce-a-aide"><button type="button" class="ce-a-lien ce-a-lien--pastille" aria-expanded={ouvert} onClick={basculer}>{t('ce_disques_lien')} {ouvert ? '▴' : '▾'}</button></span>
       </div>
     );
   }
