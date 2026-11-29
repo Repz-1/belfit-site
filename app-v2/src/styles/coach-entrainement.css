@@ -309,3 +309,10 @@
 .ce-a-plie-txt span { font-size: 13px; color: #1F5C42; font-family: 'DM Mono', monospace; }
 .ce-a-plie-fl { color: #3D7E5C; font-size: 14px; }
 .ce-a-replier { float: right; border: 0; background: none; color: #3D7E5C; font: inherit; font-size: 13px; font-weight: 600; padding: 2px 0 0 8px; cursor: pointer; }
+
+/* 29/11 Raci : fleche corail « voir le mouvement » a cote du nom. */
+.ce-a-titre { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.ce-a-voir-fl { flex: none; width: 34px; height: 34px; margin: -4px -4px 0 0; border: 0; border-radius: 50%; background: #FDECE6; color: #E8603C; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.ce-a-voir-fl svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.ce-a-voir-fl.ouvert { background: #E8603C; color: #fff; }
+.ce-a-voir-fl.ouvert svg { transform: rotate(180deg); }
