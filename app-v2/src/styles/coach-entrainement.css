@@ -316,3 +316,12 @@
 .ce-a-voir-fl svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
 .ce-a-voir-fl.ouvert { background: #E8603C; color: #fff; }
 .ce-a-voir-fl.ouvert svg { transform: rotate(180deg); }
+
+/* 29/11 Raci (version A) : bulle bleue a cote du nom -> consigne + derniere fois. */
+.ce-a-titre .ce-a-nom { flex: 1; }
+.ce-a-infos-bt { flex: none; width: 34px; height: 34px; margin: -4px 0 0; border: 0; border-radius: 50%; background: #EEF3FC; color: #1F5FD1; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.ce-a-infos-bt svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ce-a-infos-bt.ouvert { background: #1F5FD1; color: #fff; }
+.ce-a-infos p { margin: 0; }
+.ce-a-infos p + p { margin-top: 6px; }
+.ce-a-infos-der { font-size: 13.5px; color: #3B5B95; font-weight: 600; }

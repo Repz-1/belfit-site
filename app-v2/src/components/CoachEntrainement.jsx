@@ -339,6 +339,8 @@ export function CoachEntrainement() {
   // retombe au premier geste sur la nouvelle seance.
   const [enregistre, setEnregistre] = useState(false);
   const [photo, setPhoto] = useState(null);
+  // 29/11 Raci (version A) : consigne du coach + « la derniere fois » derriere une bulle bleue.
+  const [infos, setInfos] = useState(null);
   const [grande, setGrande] = useState(null); // { imgId, n, nom }
   // Changement de seance, nouveau programme, ou carnet charge apres coup : on repart du carnet.
   const livre = ent && ent.livreLe;
@@ -473,13 +475,18 @@ export function CoachEntrainement() {
             <header class="ce-a-tete">
               <div class="ce-a-titre">
                 <b class="ce-a-nom">{x.nom}</b>
+                {(x.note || prec) && <button type="button" class={'ce-a-infos-bt' + (infos === x.id ? ' ouvert' : '')} aria-expanded={infos === x.id}
+                  aria-label={t('ce_infos')} title={t('ce_infos')}
+                  onClick={() => setInfos(infos === x.id ? null : x.id)}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5a2 2 0 012-2h11a2 2 0 012 2v8a2 2 0 01-2 2H10l-4 3.5V16.5h0a2 2 0 01-1.5-2z" /><path d="M8.5 9.5h7M8.5 12.5h4.5" /></svg>
+                </button>}
                 {imgDe(x) && <button type="button" class={'ce-a-voir-fl' + (photo === x.id ? ' ouvert' : '')} aria-expanded={photo === x.id}
                   aria-label={t('ce_voir')} title={t('ce_voir')}
                   onClick={() => setPhoto(photo === x.id ? null : x.id)}>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" /></svg>
                 </button>}
               </div>
-              {prec && <span class="ce-a-sous">{t('ce_derniere', { v: valeurTxt(prec) })}</span>}
+
             </header>
             {photo === x.id && imgDe(x) && (
               <button type="button" class="ce-vignette" aria-label={x.nom}
@@ -487,7 +494,12 @@ export function CoachEntrainement() {
                 <AnimExo imgId={imgDe(x)} alt={x.nom} />
               </button>
             )}
-            {x.note && <p class="ce-consigne">{x.note}</p>}
+            {infos === x.id && (
+              <div class="ce-consigne ce-a-infos">
+                {x.note && <p>{x.note}</p>}
+                {prec && <p class="ce-a-infos-der">{t('ce_derniere', { v: valeurTxt(prec) })}</p>}
+              </div>
+            )}
             <div class="ce-a-tab" role="table">
               <div class="ce-a-ligne ce-a-hd" role="row">
                 <span>{t('ce_col_serie')}</span><span>{t('ce_col_obj')}</span><span>{x.type === 'corps' ? '' : t('ce_col_charge')}</span><span>{t('ce_col_reps')}</span><span />
