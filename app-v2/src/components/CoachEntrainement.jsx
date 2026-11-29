@@ -214,21 +214,21 @@ function Indisponible({ ouvrir }) {
 }
 
 function SaisieBarre({ v, maj }) {
-  const tot = totalBarre(v.disques);
   return (
     <div class="ce-saisie">
       <p class="ce-lib">{t('ce_disques')}</p>
-      <div class="ce-pile">
-        {v.disques.length ? v.disques.map((d, i) => {
+      {/* 29/11 Raci : plus de « Barre seule » au-dessus des disques ni de
+          phrase « Total … » en dessous (le total est deja dans la case). */}
+      {v.disques.length > 0 && <div class="ce-pile">
+        {v.disques.map((d, i) => {
           const c = DISQUES.find((x) => x.kg === d) || DISQUES[0];
           return <button type="button" class="ce-disque" style={{ background: c.c, color: d === 5 ? '#151515' : '#fff' }}
             aria-label={kgTexte(d) + ' kg'} onClick={() => maj({ disques: v.disques.filter((_, k) => k !== i) })}>{kgTexte(d)}</button>;
-        }) : <span class="ce-vide">{t('ce_barre_seule')}</span>}
-      </div>
+        })}
+      </div>}
       <div class="ce-ajouts">
         {DISQUES.map((d) => <button type="button" class="ce-plus-disque" onClick={() => maj({ disques: [...v.disques, d.kg].sort((a, b) => b - a) })}>+{kgTexte(d.kg)}</button>)}
       </div>
-      <p class="ce-total">{t('ce_total', { kg: kgTexte(tot) })} · {texteDisques(v.disques)}</p>
     </div>
   );
 }
