@@ -9,7 +9,7 @@
 .ce-bascule button.on-ent { background: #1F5FD1; color: #fff; }
 
 .ce-page, .ce-indispo { padding-bottom: 110px; }
-.ce-h { font-size: 32px; font-weight: 800; letter-spacing: -.03em; color: #16130F; margin: 4px 0 2px; }
+.ce-h { font-family: 'Caveat', 'Satoshi', cursive; font-size: 46px; font-weight: 700; letter-spacing: 0; line-height: 1; color: #16130F; margin: 6px 0 2px; }  /* 29/11 Raci : ecriture a la main (Caveat) */
 .ce-h::after { content: ''; display: block; width: 44px; height: 5px; border-radius: 9px; margin-top: 6px; background: #1F5FD1; }
 .ce-sous { font-size: 13.5px; color: #8A8279; margin: 8px 0 14px; }
 
