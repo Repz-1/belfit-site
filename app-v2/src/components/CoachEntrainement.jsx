@@ -128,6 +128,21 @@ export function cleEnCours(base, carnet) {
   return base + '|100';
 }
 
+/** 29/11 Raci : la bande des seances defile ; un fondu + › a droite le
+ *  montre tant qu'il reste des seances cachees (disparait en fin de bande). */
+function OngletsSeances({ children }) {
+  const ref = useRef(null);
+  const [suite, setSuite] = useState(false);
+  const voir = () => { const e = ref.current; if (e) setSuite(e.scrollLeft + e.clientWidth < e.scrollWidth - 4); };
+  useEffect(() => { voir(); window.addEventListener('resize', voir); return () => window.removeEventListener('resize', voir); }, [children && children.length]);
+  return (
+    <div class={'ce-seances-cadre' + (suite ? ' suite' : '')}>
+      <div class="ce-seances" role="tablist" ref={ref} onScroll={voir}>{children}</div>
+      {suite && <span class="ce-seances-fl" aria-hidden="true">›</span>}
+    </div>
+  );
+}
+
 /** Charge d'une serie, lisible : « 50 kg · 1 × 10 + 1 × 5 » ou « — ». */
 // 23/11 Raci : le client note aussi les REPETITIONS faites a chaque serie.
 const repsFaites = (v) => (v.reps !== null && v.reps !== undefined && v.reps > 0 ? v.reps + ' reps' : '');
@@ -432,14 +447,14 @@ export function CoachEntrainement() {
       )}
 
       {seances.length > 1 && (
-        <div class="ce-seances" role="tablist">
+        <OngletsSeances>
           {seances.map((s) => (
             <button type="button" role="tab" aria-selected={s.id === seance.id} class={s.id === seance.id ? 'on' : ''} onClick={() => setChoix(s.id)}>
               <b>{s.nom}</b>
               {s.jour !== null && s.jour !== undefined && <span>{s.jour === jourAuj ? t('ce_aujourdhui') : jours[s.jour]}</span>}
             </button>
           ))}
-        </div>
+        </OngletsSeances>
       )}
 
       {seance.exos.map((x) => {

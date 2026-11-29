@@ -10,7 +10,8 @@
 
 .ce-page, .ce-indispo { padding-bottom: 110px; }
 .ce-h { font-family: 'Caveat', 'Satoshi', cursive; font-size: 46px; font-weight: 700; letter-spacing: 0; line-height: 1; color: #16130F; margin: 6px 0 2px; }  /* 29/11 Raci : ecriture a la main (Caveat) */
-.ce-h::after { content: ''; display: block; width: 44px; height: 5px; border-radius: 9px; margin-top: 6px; background: #1F5FD1; }
+.ce-h::after { content: ''; display: block; width: 150px; height: 12px; margin-top: 0;  /* 29/11 Raci : coup de pinceau noir colle au titre */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14'%3E%3Cpath d='M3 9 C 40 3, 90 4, 130 6 S 185 8, 197 4' fill='none' stroke='%2316130F' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center / contain; border-radius: 0; }
 .ce-sous { font-size: 13.5px; color: #8A8279; margin: 8px 0 14px; }
 
 .ce-seances { display: flex; gap: 8px; overflow-x: auto; margin: 0 -2px 14px; padding: 2px; scrollbar-width: none; }
@@ -375,3 +376,8 @@
 .ce-a-lien--pastille { display: inline-flex; align-items: center; gap: 3px; min-height: 30px; padding: 4px 12px; margin-top: 2px; border: 0; border-radius: 99px;
   background: #E6EEFB; color: #1F5FD1; font: inherit; font-size: 12.5px; font-weight: 700; text-decoration: none; cursor: pointer; }
 .ce-a-lien--pastille[aria-expanded="true"] { background: #1F5FD1; color: #fff; }
+
+/* 29/11 Raci : fondu + › a droite tant que des seances sont cachees. */
+.ce-seances-cadre { position: relative; }
+.ce-seances-cadre.suite .ce-seances { -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent); mask-image: linear-gradient(90deg, #000 78%, transparent); }
+.ce-seances-fl { position: absolute; right: 2px; top: 50%; transform: translateY(-60%); font-size: 22px; color: #5B7BB5; pointer-events: none; }
