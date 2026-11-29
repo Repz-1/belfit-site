@@ -108,7 +108,6 @@ export async function activerNotifs() {
 
 export async function desactiverNotifs() {
   ecrire('0');
-  if (rappelQuotidien.peek().actif) reglerRappel({ actif: false }).catch(() => {});
   coupeesExpres.value = true;
   etatNotifs.value = 'off';
   try {
@@ -131,50 +130,4 @@ export async function desactiverNotifs() {
 export function rafraichirNotifs() {
   const essai = () => { if (utilisateur.peek() && etatInitial() === 'on') jeton().then(enregistrer).catch(() => {}); };
   setTimeout(essai, 6000);
-}
-
-// ============================================================
-// RAPPEL QUOTIDIEN (29/11) — optionnel, sous la bascule des notifications.
-// Ecrit users/{uid}.rappelQuotidien = { actif, heure } (heure de Bruxelles).
-// Le serveur (functions/rappel-quotidien.js) envoie a l'heure choisie,
-// sauf si un repas est deja note ce jour-la.
-// ============================================================
-export const HEURES_RAPPEL = [8, 12, 19, 21];
-/** { actif: bool, heure: number } du compte connecte. */
-export const rappelQuotidien = signal({ actif: false, heure: 19 });
-const cleRappel = () => { const u = utilisateur.peek(); return 'belfit_rappel_' + (u && u.uid ? u.uid : 'anonyme'); };
-effect(() => {
-  utilisateur.value;
-  let v = null;
-  try { v = JSON.parse(localStorage.getItem(cleRappel()) || 'null'); } catch (e) { v = null; }
-  rappelQuotidien.value = v && typeof v === 'object' ? { actif: v.actif === true, heure: HEURES_RAPPEL.includes(v.heure) ? v.heure : 19 } : { actif: false, heure: 19 };
-});
-
-/** Lit le choix enregistre sur le compte (autre telephone, reinstallation). */
-export async function chargerRappel() {
-  const u = utilisateur.peek();
-  if (!u || !u.uid) return;
-  try {
-    const { getFirestore, doc, getDoc } = await import('firebase/firestore');
-    const s = await getDoc(doc(getFirestore(app), 'users', u.uid));
-    const r = s.exists() ? s.data().rappelQuotidien : null;
-    if (r && typeof r === 'object') {
-      const v = { actif: r.actif === true, heure: HEURES_RAPPEL.includes(r.heure) ? r.heure : 19 };
-      rappelQuotidien.value = v;
-      try { localStorage.setItem(cleRappel(), JSON.stringify(v)); } catch (e) {}
-    }
-  } catch (e) { /* hors-ligne : on garde le choix local */ }
-}
-
-/** Geste du client : active/coupe le rappel ou change l'heure. */
-export async function reglerRappel(modif) {
-  const u = utilisateur.peek();
-  const v = { ...rappelQuotidien.peek(), ...modif };
-  rappelQuotidien.value = v;
-  try { localStorage.setItem(cleRappel(), JSON.stringify(v)); } catch (e) {}
-  if (!u || !u.uid) return;
-  try {
-    const { getFirestore, doc, setDoc } = await import('firebase/firestore');
-    await setDoc(doc(getFirestore(app), 'users', u.uid), { rappelQuotidien: { actif: v.actif === true, heure: v.heure } }, { merge: true });
-  } catch (e) { console.warn('Rappel quotidien :', e); }
 }

@@ -10,5 +10,3 @@ Object.assign(exports, require("./reduction-admin"));
 exports.envoyerContact = require("./contact").envoyerContact;
 // Alertes coach (01/11, OK Raci) : e-mail a contact@belfit.be au questionnaire envoye.
 exports.signalerQuestionnaire = require("./alertes-coach").signalerQuestionnaire;
-// Rappel quotidien optionnel (29/11, notifications Android) : choisi par le client dans Reglages.
-exports.rappelQuotidien = require("./rappel-quotidien").rappelQuotidien;
