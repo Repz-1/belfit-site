@@ -15,7 +15,7 @@ import { PREMIUM_OUVERT } from '../acces-libre.js';
 import { APP_ANDROID } from '../services/app-android.js';
 import '../styles/reglages.css';
 import { sexe } from '../store/perso.js';
-import { etatNotifs, activerNotifs, desactiverNotifs } from '../services/notifications.js';
+import { etatNotifs, activerNotifs, desactiverNotifs, inviterNotifs } from '../services/notifications.js';
 
 // ============================================================
 // REGLAGES — portage v2 de parametres.html.
@@ -400,6 +400,19 @@ export function Reglages() {
       <div class="rg-corps">
         <h1 class="rg-titre">{t('set_title')}</h1>
 
+        {/* 29/11 Raci : notifications pas encore activees -> grande carte en
+            tete (le point clignotant de la roue mene ici). */}
+        {inviterNotifs.value && (
+          <div class="rg-notif-appel">
+            <span class="rg-notif-cloche" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1112 0v5l1.5 2h-15z" /><path d="M10 20.5a2.2 2.2 0 004 0" /></svg>
+            </span>
+            <b>{t('set_notifs_appel')}</b>
+            <p>{t('set_notifs_appel_txt')}</p>
+            <button type="button" class="rg-notif-go" onClick={() => activerNotifs()}>{t('set_notifs_activer')}</button>
+          </div>
+        )}
+
         <p class="rg-section">{t('set_sec_account')}</p>
         <div class="rg-carte">
           <Rangee titre={t('set_account')} sous={t('set_account_sub')}
@@ -447,8 +460,8 @@ export function Reglages() {
         {/* 28/11 Raci : vraies notifications (plan recu, questionnaire,
             petit mot du coach). Une seule bascule ; la permission du
             telephone n'est demandee qu'a ce geste. */}
-        <p class="rg-section">{t('set_sec_notifs')}</p>
-        <div class="rg-carte">
+        {!inviterNotifs.value && <p class="rg-section">{t('set_sec_notifs')}</p>}
+        {!inviterNotifs.value && <div class="rg-carte">
           <div class="rg-rangee rg-rangee--inerte">
             <span class="rg-txt">
               <span class="rg-nom">{t('set_notifs')}</span>
@@ -463,7 +476,7 @@ export function Reglages() {
               </button>
             )}
           </div>
-        </div>
+        </div>}
 
         <p class="rg-section">{t('set_sec_aide')}</p>
         <div class="rg-carte">

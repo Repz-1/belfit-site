@@ -27,10 +27,15 @@ try {
   await p.locator('.bn-item').first().tap(); await p.waitForTimeout(800);
   ok(await p.locator('.ce-a').count() === 1, 'séance du coach affichée');
   for (let i = 0; i < 3; i++) { await p.locator('.ce-coche').nth(i).tap(); await p.waitForTimeout(200); }
-  const tab = await p.locator('.ce-a-tab').innerText();
-  ok(/\b10\b[\s\S]*\b10\b[\s\S]*\b6\b/.test(tab), 'coché par le rond : reps visées retenues (10, 10, 6)');
-  const carte = await p.locator('.ce-a').innerText();
-  ok(!/en cours/.test(carte) && /Toutes les séries sont faites/.test(carte), 'exercice fini : saisie repliée');
+  // 29/11 Raci : toutes les series cochees -> l'exercice entier se replie sur une ligne.
+  ok(await p.locator('.ce-a--plie').count() === 1 && await p.locator('.ce-a-tab').count() === 0, 'exercice fini : replié sur une ligne');
+  const carte = await p.locator('.ce-a--plie').innerText();
+  ok(/3 séries faites/.test(carte) && /10 · 10 · 6/.test(carte), 'coché par le rond : reps visées retenues (10, 10, 6)');
+  await p.screenshot({ path: '/tmp/m/exo-plie.png' });
+  await p.locator('.ce-a--plie').tap(); await p.waitForTimeout(300);
+  ok(await p.locator('.ce-a-tab').count() === 1 && await p.locator('.ce-a-replier').count() === 1, 'toucher la ligne : l\'exercice se rouvre');
+  await p.locator('.ce-a-replier').tap(); await p.waitForTimeout(300);
+  ok(await p.locator('.ce-a--plie').count() === 1, '« Replier » : il se replie de nouveau');
   const c1 = await p.evaluate(() => Object.values(window.__banc.carnetCoach.value)[0]);
   ok(c1 && c1.exos.e1.series.every((y) => y.fait), 'sauvegarde automatique des 3 séries');
   await p.locator('.ce-enregistrer').tap(); await p.waitForTimeout(300);

@@ -9,7 +9,7 @@ import { chargerDonnees, sauvegarder } from '../services/sync.js';
 //       exos: { idExo: { nom, kg, detail, disques?, faites: [bool] } } } }
 // Vit dans v2Data.carnetCoach (ecrivable par le client), lu par
 // l'espace coach (fonction espaceCoach, champ « carnet »).
-// On garde les 120 dernieres seances.
+// On garde 35 jours (29/11, Raci), 120 seances au plus.
 // ============================================================
 
 export const carnetCoach = signal({});
@@ -32,11 +32,22 @@ effect(() => {
   });
 });
 
+/** 29/11 Raci : on ne garde que les 35 derniers jours (fiche du client
+ *  legere : une fiche Firestore ne depasse pas 1 Mo). Pur, testable. */
+export const JOURS_GARDES = 35;
+export function elaguer(tout, maintenant = new Date()) {
+  const lim = new Date(maintenant); lim.setDate(lim.getDate() - JOURS_GARDES);
+  const l0 = lim.getFullYear() + '-' + String(lim.getMonth() + 1).padStart(2, '0') + '-' + String(lim.getDate()).padStart(2, '0');
+  const garde = {};
+  Object.keys(tout).sort().forEach((k) => { if (k.slice(0, 10) >= l0) garde[k] = tout[k]; });
+  const cles = Object.keys(garde);
+  while (cles.length > 120) delete garde[cles.shift()];
+  return garde;
+}
+
 /** Enregistre une seance (remplace la meme seance du meme jour). */
 export function noterSeance(cle, entree) {
-  const tout = { ...carnetCoach.value, [cle]: entree };
-  const cles = Object.keys(tout).sort();
-  while (cles.length > 120) delete tout[cles.shift()];
+  const tout = elaguer({ ...carnetCoach.value, [cle]: entree });
   carnetCoach.value = tout;
   const u = identite.value;
   if (u) sauvegarder(u, { carnetCoach: tout });

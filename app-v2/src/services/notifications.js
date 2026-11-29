@@ -11,13 +11,19 @@
 // notifications sont actives, le jeton est rafraichi en silence (il
 // peut changer) — jamais de demande de permission sans geste du client.
 // ============================================================
-import { signal } from '@preact/signals';
+import { signal, computed } from '@preact/signals';
 import { app, utilisateur } from './firebase.js';
 
 const CLE = 'belfit_notifs';
 const PORTEE = '/v2/push/';
 /** 'indispo' | 'off' | 'on' | 'bloque' | 'attente' */
 export const etatNotifs = signal(etatInitial());
+/** Le client a lui-meme coupe les notifications : on ne l'invite plus. */
+const coupeesExpres = signal((() => { try { return localStorage.getItem(CLE) === '0'; } catch (e) { return false; } })());
+/** 29/11 Raci : point qui clignote sur la roue des Parametres, puis grande
+ *  carte en tete des Parametres, tant que les notifications ne sont pas
+ *  activees (et que le client ne les a pas coupees lui-meme). */
+export const inviterNotifs = computed(() => etatNotifs.value === 'off' && !coupeesExpres.value);
 
 function possible() {
   return typeof window !== 'undefined' && 'Notification' in window && 'serviceWorker' in navigator && 'PushManager' in window;
@@ -73,6 +79,7 @@ export async function activerNotifs() {
 
 export async function desactiverNotifs() {
   try { localStorage.setItem(CLE, '0'); } catch (e) {}
+  coupeesExpres.value = true;
   etatNotifs.value = 'off';
   try {
     const reg = await navigator.serviceWorker.getRegistration(PORTEE);

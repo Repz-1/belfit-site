@@ -706,21 +706,18 @@ function JournalEntrainement({ ouvrirJour, ouvrirSeance }) {
         )}
       </section>
 
-      <div class="ath2-tuiles">
-        <button type="button" class={'ath2-tuile' + (prog ? '' : ' ath2-tuile--large')} onClick={() => allerVers('selection')}>
-          <b>{t('ent2_autre')}</b>
-          <span>{t('ent2_autre_txt')}</span>
-        </button>
-        {/* 16/11 Raci : sans programme, « Mon programme » doublait le bouton
-            « Choisir mon programme » de la carte du jour (meme menu). La
-            tuile n'apparait donc qu'une fois un programme choisi. */}
-        {prog && (
-          <button type="button" class="ath2-tuile" onClick={() => allerVers('planifier', { prog: actif.id })}>
+      {/* 29/11 Raci : tuile « Autre seance » retiree (doublon de « Creer une
+          seance » dans Mes seances). 16/11 : sans programme, « Mon programme »
+          doublait « Choisir mon programme » : la tuile n'apparait qu'avec un
+          programme choisi. */}
+      {prog && (
+        <div class="ath2-tuiles">
+          <button type="button" class="ath2-tuile ath2-tuile--large" onClick={() => allerVers('planifier', { prog: actif.id })}>
             <b>{t('ent2_prog')}</b>
             <span>{prog.name}</span>
           </button>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* 13/11 Raci : « creer une seance carrement », comme Hevy.
           Composee une fois, relancee en un toucher. */}
