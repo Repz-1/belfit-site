@@ -344,6 +344,8 @@ export function CoachEntrainement() {
   const [photo, setPhoto] = useState(null);
   // 29/11 Raci (version A) : consigne du coach + « la derniere fois » derriere une bulle bleue.
   const [infos, setInfos] = useState(null);
+  // 29/11 Raci : le rond ✓ passe au vert un instant avant la serie suivante.
+  const [vert, setVert] = useState(null);
   const [grande, setGrande] = useState(null); // { imgId, n, nom }
   // Changement de seance, nouveau programme, ou carnet charge apres coup : on repart du carnet.
   const livre = ent && ent.livreLe;
@@ -525,23 +527,30 @@ export function CoachEntrainement() {
               </div>
             )}
             {!fini && <div class="ce-a-saisie">
-              <p class="ce-a-encours">{t('ce_en_cours', { n: a + 1 })}
-                {vide && avantPlein && <button type="button" class="ce-reprendre"
-                  onClick={() => majSerie(x.id, a, x.type === 'barre' ? { disques: avant.disques.slice(), reps: avant.reps } : { kg: avant.kg, reps: avant.reps })}>{t('ce_comme', { n: a })}</button>}
-              </p>
-              <div class={'ce-a-cases' + (x.type === 'corps' ? ' seule' : '')}>
-                {x.type !== 'corps' && <CaseCharge type={x.type} v={v} ouvert={disques === x.id}
-                  basculer={() => setDisques(disques === x.id ? null : x.id)} maj={(c) => majSerie(x.id, a, c)} />}
-                <CaseReps v={v} cible={rs[a]} maj={(c) => majSerie(x.id, a, c)} />
+              {/* 29/11 Raci : plus de « Serie N en cours » ni de grand bouton bleu :
+                  un rond blanc ✓ bleu au bout de la ligne, qui passe au vert une fois confirme. */}
+              {vide && avantPlein && <p class="ce-a-encours"><button type="button" class="ce-reprendre"
+                onClick={() => majSerie(x.id, a, x.type === 'barre' ? { disques: avant.disques.slice(), reps: avant.reps } : { kg: avant.kg, reps: avant.reps })}>{t('ce_comme', { n: a })}</button></p>}
+              <div class="ce-a-rang">
+                <div class={'ce-a-cases' + (x.type === 'corps' ? ' seule' : '')}>
+                  {x.type !== 'corps' && <CaseCharge type={x.type} v={v} ouvert={disques === x.id}
+                    basculer={() => setDisques(disques === x.id ? null : x.id)} maj={(c) => majSerie(x.id, a, c)} />}
+                  <CaseReps v={v} cible={rs[a]} maj={(c) => majSerie(x.id, a, c)} />
+                </div>
+                <button type="button" class={'ce-a-ok' + (v.fait || vert === x.id + ':' + a ? ' fait' : '')}
+                  aria-label={v.fait ? t('ce_validee', { n: a + 1 }) : t('ce_valider', { n: a + 1 })}
+                  onClick={() => { if (v.fait || vert) return;
+                    setVert(x.id + ':' + a);
+                    setTimeout(() => {
+                      // Rien tape : les reps visees (le chiffre affiche) sont retenues.
+                      const base = parseInt(String(rs[a] || ''), 10);
+                      if ((v.reps === null || v.reps === undefined) && Number.isFinite(base)) majSerie(x.id, a, { reps: base });
+                      cocher(x.id, a); setDisques(null); setVert(null);
+                    }, 380); }}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                </button>
               </div>
               {x.type === 'barre' && disques === x.id && <SaisieBarre v={v} maj={(c) => majSerie(x.id, a, c)} />}
-              <button type="button" class={'ce-a-valider' + (v.fait ? ' ok' : '')} onClick={() => { if (v.fait) return;
-                  // Rien tape : les reps visees (le chiffre affiche) sont retenues.
-                  const base = parseInt(String(rs[a] || ''), 10);
-                  if ((v.reps === null || v.reps === undefined) && Number.isFinite(base)) majSerie(x.id, a, { reps: base });
-                  cocher(x.id, a); setDisques(null); }}>
-                {v.fait ? t('ce_validee', { n: a + 1 }) : t('ce_valider', { n: a + 1 })}
-              </button>
               <NoteExo valeur={e.note || ''} avant={derniereNote(x.id, cle)} maj={(nv) => majNote(x.id, nv)} />
             </div>}
           </section>

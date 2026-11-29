@@ -47,7 +47,9 @@ try {
   await p.screenshot({ path: '/tmp/m/seance-finie.png' });
   // 28/11 Raci : apres « Terminer », la page repart a zero (la seance est dans Stats).
   const carte2 = await p.locator('.ce-a').innerText();
-  ok(/Série 1 en cours/.test(carte2) && !/Toutes les séries sont faites/.test(carte2), 'page remise à zéro après Terminer');
+  ok(await p.locator('.ce-a-ok').count() === 1 && await p.locator('.ce-a-ok.fait').count() === 0 && await p.locator('.ce-a--plie').count() === 0, 'page remise à zéro après Terminer');
+  // 29/11 Raci : rond ✓ bleu au bout de la ligne, vert une fois confirme, puis serie suivante.
+  ok(!/Série 1 en cours/.test(carte2), 'plus de « Série 1 en cours »');
   await p.locator('.ce-enregistrer').tap(); await p.waitForTimeout(300);
   ok(Object.keys(await p.evaluate(() => window.__banc.carnetCoach.value)).length === 1, 'Terminer sur une page vide : rien n\'est ajouté');
   await p.locator('.ce-coche').first().tap(); await p.waitForTimeout(300);
@@ -56,6 +58,15 @@ try {
   ok(cles.length === 2 && c3[cles[0]].termine && c3[cles[0]].exos.e1.series.every((y) => y.fait) && /\|sA\|2$/.test(cles[1]) && !c3[cles[1]].termine,
     'même séance refaite le même jour : nouvelle entrée, la séance terminée reste intacte');
   ok(!/Séance enregistrée/.test(await p.locator('.ce-enregistrer').innerText()), 'premier geste : le bouton redevient « Terminer ma séance »');
+  // 29/11 Raci : rond ✓ bleu au bout de la ligne, vert une fois confirme, puis serie suivante.
+  const avantOk = await p.locator('.ce-a-tab .ce-coche.on, .ce-a-tab .on').count();
+  await p.locator('.ce-a-ok').first().tap(); await p.waitForTimeout(120);
+  ok(await p.locator('.ce-a-ok.fait').count() === 1, 'rond ✓ touché : il passe au vert');
+  await p.waitForTimeout(500);
+  const c4 = await p.evaluate(() => window.__banc.carnetCoach.value);
+  const k4 = Object.keys(c4).sort().pop();
+  ok(await p.locator('.ce-a-ok.fait').count() === 0 && c4[k4].exos.e1.series.filter((y) => y.fait).length === 2, 'puis la série est cochée et la suivante prend la place');
+  await p.screenshot({ path: '/tmp/m/rond-ok.png' });
 } catch (e) { ok(false, e.message.split('\n')[0]); }
 await nav.close(); try { process.kill(-srv.pid); } catch {}
 process.exit(code);
