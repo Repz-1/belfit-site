@@ -249,7 +249,7 @@ function CaseCharge({ type, v, ouvert, basculer, maj }) {
         <span class="ce-a-lib" aria-hidden="true">&nbsp;</span>
         <div class="ce-a-pm">
           <button type="button" aria-label="−" onClick={moins}>−</button>
-          <b class="ce-a-gros">{kgTexte(tot)} kg</b>
+          <b class={'ce-a-gros' + (kgTexte(tot).length >= 4 ? ' long' : '')}>{kgTexte(tot)}<small> kg</small></b>
           <button type="button" aria-label="+" onClick={plus}>+</button>
         </div>
         <span class="ce-a-aide">{cote ? t('ce_par_cote', { kg: kgTexte(cote) }) : t('ce_barre_seule')} · <button type="button" class="ce-a-lien" aria-expanded={ouvert} onClick={basculer}>{t('ce_disques_lien')}</button></span>
