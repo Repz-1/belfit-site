@@ -19,12 +19,14 @@ try {
   const p = await ctx.newPage(); p.setDefaultTimeout(8000);
   p.on('pageerror', e => ok(false, 'erreur JS ' + e.message));
   await p.goto(`http://localhost:${PORT}/stats.html`);
-  await p.evaluate(() => localStorage.setItem('belfit_jour_espace', 'ent'));
-  await p.reload(); await p.waitForTimeout(1500);
+    await p.reload(); await p.waitForTimeout(1500);
   await p.evaluate((pr) => { window.__banc.entrainementCoach.value = pr; window.__banc.carnetCoach.value = {}; }, prog);
   await p.waitForTimeout(500);
   const plusTard = p.getByText('Plus tard'); if (await plusTard.count()) { await plusTard.first().tap(); await p.waitForTimeout(300); }
-  await p.locator('.bn-item').first().tap(); await p.waitForTimeout(800);
+  // 29/11 : l'entrainement coach a son propre onglet (plus de bascule sur Aujourd'hui).
+  ok((await p.locator('.bn-item').allInnerTexts()).join('|') === 'Alimentation|Entraînement|Stats|Coach', 'barre : Alimentation, Entraînement, Stats, Coach');
+  ok(await p.locator('.ce-bascule').count() === 0, 'plus de bascule Alimentation / Entraînement');
+  await p.locator('.bn-item--entrainer').tap(); await p.waitForTimeout(800);
   ok(await p.locator('.ce-a').count() === 1, 'séance du coach affichée');
   for (let i = 0; i < 3; i++) { await p.locator('.ce-coche').nth(i).tap(); await p.waitForTimeout(200); }
   // 29/11 Raci : toutes les series cochees -> l'exercice entier se replie sur une ligne.

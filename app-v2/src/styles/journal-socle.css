@@ -3147,7 +3147,7 @@
    distinction (Raci, 8/08). L'icone et la pastille suivent desormais la
    couleur de l'onglet au lieu d'imposer l'orange. */
 .bn .bn-item--journal.bn-item--actif   { color: var(--txt-1-fonce); }
-.bn .bn-item--entrainer.bn-item--actif { color: var(--txt-accent-nav); }
+.bn .bn-item--entrainer.bn-item--actif { color: #1F5FD1; }
 .bn .bn-item--stats.bn-item--actif     { color: var(--txt-alerte); }
 .bn .bn-item--premium.bn-item--actif   { color: #3D7E5C; }
 

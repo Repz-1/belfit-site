@@ -9,7 +9,6 @@
 // ============================================================
 import { entrainementCoach } from './BelfitPlus.jsx';
 import { carnetCoach } from '../store/carnet-coach.js';
-import { choisirEspaceJour } from './CoachEntrainement.jsx';
 import { allerOnglet } from './BottomNav.jsx';
 import { t } from '../i18n/index.js';
 import '../styles/coach-entrainement.css';
@@ -61,7 +60,7 @@ export function CarteEntrainementCoach() {
   const cette = sem[7];
   const maxKg = Math.max(1, ...sem.map((x) => x.kg));
   const prevues = ent && ent.seances ? ent.seances.length : 0;
-  const ouvrir = () => { choisirEspaceJour('ent'); allerOnglet('journal'); };
+  const ouvrir = () => { allerOnglet('entrainer'); };
 
   if (!ent || !prevues) {
     return (

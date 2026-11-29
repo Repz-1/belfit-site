@@ -1311,7 +1311,7 @@ function modeleEntrainement(ent, maj) {
     <p style="font:400 14px/1.5 Helvetica,Arial,sans-serif;color:#57514A;margin:0 0 14px">Ouvre BELFIT, page Aujourd'hui, puis « Entraînement » tout en haut. À chaque séance, note seulement tes poids.</p>
     <table width="100%" cellpadding="0" cellspacing="0">${lignes}</table>
     ${ent.note ? `<p style="font:400 14px/1.5 Helvetica,Arial,sans-serif;color:#16130F;background:#EEF3FC;border-radius:12px;padding:12px 14px;margin:16px 0 0">${e(ent.note)}</p>` : ""}
-    <p style="margin:20px 0 0"><a href="https://www.belfit.be/v2/?onglet=journal" style="display:inline-block;background:#1F5FD1;color:#fff;text-decoration:none;font:600 14px Helvetica,Arial,sans-serif;padding:12px 20px;border-radius:12px">Ouvrir mon programme</a></p>
+    <p style="margin:20px 0 0"><a href="https://www.belfit.be/v2/?onglet=entrainer" style="display:inline-block;background:#1F5FD1;color:#fff;text-decoration:none;font:600 14px Helvetica,Arial,sans-serif;padding:12px 20px;border-radius:12px">Ouvrir mon programme</a></p>
   </td></tr></table></td></tr></table></body></html>`;
 }
 
@@ -2076,7 +2076,7 @@ exports.espaceCoach = onRequest(
   <table width="100%" style="max-width:520px;background:#fff;border-radius:18px" cellpadding="0" cellspacing="0"><tr><td style="padding:26px">
     <p style="font:700 22px Helvetica,Arial,sans-serif;color:#16130F;margin:0 0 8px">Ton questionnaire entraînement t'attend</p>
     <p style="font:400 14px/1.5 Helvetica,Arial,sans-serif;color:#57514A;margin:0 0 16px">Ton coach a ouvert ton questionnaire. Réponds-y en 8 minutes environ : il construit ton programme à partir de tes réponses. Ouvre BELFIT, page Aujourd'hui, puis « Entraînement » tout en haut.</p>
-    <p style="margin:0"><a href="https://www.belfit.be/v2/?onglet=journal" style="display:inline-block;background:#1F5FD1;color:#fff;text-decoration:none;font:600 14px Helvetica,Arial,sans-serif;padding:12px 20px;border-radius:12px">Remplir mon questionnaire</a></p>
+    <p style="margin:0"><a href="https://www.belfit.be/v2/?onglet=entrainer" style="display:inline-block;background:#1F5FD1;color:#fff;text-decoration:none;font:600 14px Helvetica,Arial,sans-serif;padding:12px 20px;border-radius:12px">Remplir mon questionnaire</a></p>
   </td></tr></table></td></tr></table></body></html>`,
               }),
             });

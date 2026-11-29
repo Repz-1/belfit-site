@@ -19,8 +19,8 @@ const admin = require("firebase-admin");
 const IMG = "https://www.belfit.be/v2/notif/";
 const MODELES = {
   plan: {titre: "Ton nouveau plan est là", texte: "Préparé rien que pour toi. On s'y met ?", image: "plan", url: "/v2/?onglet=premium"},
-  entrainement: {titre: "Ton programme d'entraînement est là", texte: "Tes séances t'attendent. On s'y met ?", image: "entrainement", url: "/v2/?onglet=journal"},
-  questionnaire: {titre: "Ton questionnaire t'attend", texte: "Quelques minutes, et ton programme te ressemble.", image: "questionnaire", url: "/v2/?onglet=journal"},
+  entrainement: {titre: "Ton programme d'entraînement est là", texte: "Tes séances t'attendent. On s'y met ?", image: "entrainement", url: "/v2/?onglet=entrainer"},
+  questionnaire: {titre: "Ton questionnaire t'attend", texte: "Quelques minutes, et ton programme te ressemble.", image: "questionnaire", url: "/v2/?onglet=entrainer"},
   message: {titre: "Un petit mot de Raci", texte: "", image: "message", url: "/v2/"},
 };
 const MORTS = new Set(["messaging/registration-token-not-registered", "messaging/invalid-registration-token", "messaging/invalid-argument"]);

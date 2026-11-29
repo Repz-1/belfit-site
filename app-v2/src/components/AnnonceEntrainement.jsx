@@ -3,7 +3,6 @@ import { useState, useEffect } from 'preact/hooks';
 import { utilisateur } from '../services/firebase.js';
 import { entrainementCoach } from './BelfitPlus.jsx';
 import { allerOnglet, ongletActif } from './BottomNav.jsx';
-import { espaceJour, choisirEspaceJour } from './CoachEntrainement.jsx';
 import { t } from '../i18n/index.js';
 
 // ============================================================
@@ -31,7 +30,7 @@ export function AnnonceEntrainement() {
   const u = utilisateur.value;
   const ent = entrainementCoach.value;
   const livreLe = ent && Array.isArray(ent.seances) && ent.seances.length ? ent.livreLe : null;
-  const ouvert = ongletActif.value === 'journal' && espaceJour.value === 'ent';
+  const ouvert = ongletActif.value === 'entrainer';
   const [vu, setVu] = useState(null);
   const [ferme, setFerme] = useState(fermeCetteFois);
   const [autre, setAutre] = useState(false);   // une autre annonce (plan nutrition) est a l'ecran
@@ -62,8 +61,7 @@ export function AnnonceEntrainement() {
 
   const plusTard = () => { fermeCetteFois = livreLe; setFerme(livreLe); };
   const voirProg = () => {
-    choisirEspaceJour('ent');
-    allerOnglet('journal');
+    allerOnglet('entrainer');
     try { localStorage.setItem(CLE(u.uid), livreLe); } catch (e) {}
     setVu(livreLe);
   };
