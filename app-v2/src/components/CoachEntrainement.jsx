@@ -468,12 +468,17 @@ export function CoachEntrainement() {
           <section class="ce-carte ce-a" key={x.id}>
             {toutFait && <button type="button" class="ce-a-replier" onClick={() => setSaisie((s) => ({ ...s, [x.id]: { ...s[x.id], edit: false } }))}>{t('ce_replier')} ▴</button>}
             {/* 23/11 Raci (version A) : tableau des series + saisie de la serie en cours. */}
+            {/* 29/11 Raci : plus de ligne « N series · Barre » ; « voir le
+                mouvement » devient une fleche corail depliable a cote du nom. */}
             <header class="ce-a-tete">
-              <b class="ce-a-nom">{x.nom}</b>
-              <span class="ce-a-sous">{t('ce_n_series', { n: e.series.length })} · {t('ce_type_' + x.type)}
-                {imgDe(x) && <button type="button" class="ce-a-voir" aria-expanded={photo === x.id}
-                  onClick={() => setPhoto(photo === x.id ? null : x.id)}>{t('ce_voir')} {photo === x.id ? '▴' : '▾'}</button>}
-              </span>
+              <div class="ce-a-titre">
+                <b class="ce-a-nom">{x.nom}</b>
+                {imgDe(x) && <button type="button" class={'ce-a-voir-fl' + (photo === x.id ? ' ouvert' : '')} aria-expanded={photo === x.id}
+                  aria-label={t('ce_voir')} title={t('ce_voir')}
+                  onClick={() => setPhoto(photo === x.id ? null : x.id)}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" /></svg>
+                </button>}
+              </div>
               {prec && <span class="ce-a-sous">{t('ce_derniere', { v: valeurTxt(prec) })}</span>}
             </header>
             {photo === x.id && imgDe(x) && (
