@@ -214,21 +214,21 @@ function Indisponible({ ouvrir }) {
 }
 
 function SaisieBarre({ v, maj }) {
-  const tot = totalBarre(v.disques);
   return (
     <div class="ce-saisie">
       <p class="ce-lib">{t('ce_disques')}</p>
-      <div class="ce-pile">
-        {v.disques.length ? v.disques.map((d, i) => {
+      {/* 29/11 Raci : plus de « Barre seule » au-dessus des disques ni de
+          phrase « Total … » en dessous (le total est deja dans la case). */}
+      {v.disques.length > 0 && <div class="ce-pile">
+        {v.disques.map((d, i) => {
           const c = DISQUES.find((x) => x.kg === d) || DISQUES[0];
           return <button type="button" class="ce-disque" style={{ background: c.c, color: d === 5 ? '#151515' : '#fff' }}
             aria-label={kgTexte(d) + ' kg'} onClick={() => maj({ disques: v.disques.filter((_, k) => k !== i) })}>{kgTexte(d)}</button>;
-        }) : <span class="ce-vide">{t('ce_barre_seule')}</span>}
-      </div>
+        })}
+      </div>}
       <div class="ce-ajouts">
         {DISQUES.map((d) => <button type="button" class="ce-plus-disque" onClick={() => maj({ disques: [...v.disques, d.kg].sort((a, b) => b - a) })}>+{kgTexte(d.kg)}</button>)}
       </div>
-      <p class="ce-total">{t('ce_total', { kg: kgTexte(tot) })} · {texteDisques(v.disques)}</p>
     </div>
   );
 }
@@ -240,7 +240,6 @@ function CaseCharge({ type, v, ouvert, basculer, maj }) {
     // Comme la maquette A : − / + autour du total (± 1,25 kg par cote), et les
     // disques detailles au toucher du lien « disques ».
     const tot = totalBarre(v.disques);
-    const cote = v.disques.reduce((a, d) => a + d, 0);
     const plus = () => maj({ disques: [...v.disques, 1.25].sort((a, b) => b - a) });
     const moins = () => { if (!v.disques.length) return; const l = v.disques.slice(); l.pop(); maj({ disques: l }); };
     return (
@@ -249,10 +248,11 @@ function CaseCharge({ type, v, ouvert, basculer, maj }) {
         <span class="ce-a-lib" aria-hidden="true">&nbsp;</span>
         <div class="ce-a-pm">
           <button type="button" aria-label="−" onClick={moins}>−</button>
-          <b class="ce-a-gros">{kgTexte(tot)} kg</b>
+          <b class={'ce-a-gros' + (kgTexte(tot).length >= 4 ? ' long' : '')}>{kgTexte(tot)}<small> kg</small></b>
           <button type="button" aria-label="+" onClick={plus}>+</button>
         </div>
-        <span class="ce-a-aide">{cote ? t('ce_par_cote', { kg: kgTexte(cote) }) : t('ce_barre_seule')} · <button type="button" class="ce-a-lien" aria-expanded={ouvert} onClick={basculer}>{t('ce_disques_lien')}</button></span>
+        {/* 29/11 Raci : page dechargee -> plus de « X kg/cote » ni « Barre seule », seulement le lien. */}
+        <span class="ce-a-aide"><button type="button" class="ce-a-lien" aria-expanded={ouvert} onClick={basculer}>{t('ce_disques_lien')}</button></span>
       </div>
     );
   }
