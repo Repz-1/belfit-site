@@ -368,22 +368,8 @@ export function Reglages() {
   const u = utilisateur.value;
   const prem = estPremium.value;
   const [lg, setLg] = useState(langueApp.value);
-  const [pesee, setPesee] = useState(true);
-  const [coach, setCoach] = useState(true);
   const [confirmeSortie, setConfirmeSortie] = useState(false);
-
-  useEffect(() => {
-    try {
-      const n = JSON.parse(localStorage.getItem('belfit_notifs') || '{}');
-      setPesee(n.pesee !== false);
-      setCoach(n.coach !== false);
-    } catch (e) { /* valeurs par defaut */ }
-  }, []);
-
-  const sauverNotifs = (p, c) => {
-    try { localStorage.setItem('belfit_notifs', JSON.stringify({ pesee: p, coach: c })); }
-    catch (e) { /* non bloquant */ }
-  };
+  // 29/11 : anciennes bascules « pesee / coach » (jamais lues) retirees.
 
   const auMenu = () => { vueReglages.value = 'menu'; };
   // Sous-ecran ouvert (compte, resiliation) : le retour Android y
