@@ -247,6 +247,9 @@ const Q = {
   'Envoyer à mon coach': ['Send to my coach', 'Naar mijn coach sturen'], "Tu recevras ton plan dans l'app et par e-mail.": ['You will receive your plan in the app and by e-mail.', 'Je ontvangt je plan in de app en via e-mail.'],
   'Autres': ['Others', 'Andere'], '6h30': ['6:30', '6.30 u'], '23h': ['11 pm', '23 u'],
   // ---- 29/11 : photos du questionnaire entrainement
+  "J'accepte que mes réponses, y compris de santé, soient utilisées par BELFIT et mon coach pour construire mon programme.":
+    ['I agree that my answers, including health information, are used by BELFIT and my coach to build my programme.',
+      'Ik ga ermee akkoord dat mijn antwoorden, ook over mijn gezondheid, door BELFIT en mijn coach gebruikt worden om mijn schema op te stellen.'],
   'Photos face, profil et dos (facultatif)': ['Front, side and back photos (optional)', "Foto's van voren, opzij en achteren (optioneel)"],
   'Elles aident ton coach à juger ta posture et tes points forts. Elles ne sont vues que par lui.': ['They help your coach assess your posture and strengths. Only your coach sees them.', 'Ze helpen je coach je houding en sterke punten te beoordelen. Alleen je coach ziet ze.'],
   'Ou une photo de ton programme (facultatif)': ['Or a photo of your programme (optional)', 'Of een foto van je schema (optioneel)'],

@@ -10,6 +10,9 @@
 // lues par le coach via le serveur. AJOUTS PROPOSES : questions marquees
 // `ajout: true` ; AJOUTS_PROPOSES = false les retire toutes, rien d'autre n'en depend.
 export const AJOUTS_PROPOSES = true;
+// 30/11 Raci : photos retirees pour le moment (il les regle en prive avec ses clients).
+// Remettre true pour les reafficher.
+export const PHOTOS_ACTIVES = false;
 
 /** Emplacements photo. */
 export const PHOTOS_CORPS = [['face', 'Face'], ['profil', 'Profil'], ['dos', 'Dos']];
@@ -83,12 +86,12 @@ const SECTIONS = [
 
 /** Sections affichees (sans les ajouts si AJOUTS_PROPOSES = false). */
 export const QUESTIONNAIRE_ENTRAINEMENT = SECTIONS.map((s) => ({
-  ...s, questions: s.questions.filter((q) => AJOUTS_PROPOSES || !q.ajout),
+  ...s, questions: s.questions.filter((q) => (AJOUTS_PROPOSES || !q.ajout) && (PHOTOS_ACTIVES || q.type !== 'photos')),
 }));
 
 export const CONSENTEMENTS_ENTRAINEMENT = [
   { id: 'e1', requis: true, liens: [['Confidentialité', 'confidentialite']],
-    texte: "J'accepte que mes réponses, y compris de santé, et mes photos éventuelles soient utilisées par BELFIT et mon coach pour construire mon programme." },
+    texte: "J'accepte que mes réponses, y compris de santé, soient utilisées par BELFIT et mon coach pour construire mon programme." },
   { id: 'e2', requis: true,
     texte: "Je comprends que ce n'est pas un avis médical. Je signale toute douleur, blessure ou contre-indication, et j'arrête un exercice qui fait mal." },
   { id: 'e3', requis: true, liens: [['CGV', 'cgv']],
