@@ -2158,6 +2158,19 @@ Object.assign(window.BELFIT_STRINGS.nl, {
  "cf_analytics": "<h3>Publieksmeting (Google Analytics)</h3>\n    <p>Met je toestemming meten we het bezoek aan de site en de app met Google Analytics 4 (Google Ireland Ltd). Dat dient enkel om te begrijpen welke pagina’s gebruikt worden, zodat we de dienst kunnen verbeteren. Er wordt geen reclame getoond, en deze gegevens dienen niet om je reclame te tonen.</p>\n    <p>De verwerking steunt op je toestemming. Tot je op « Accepteren » drukt, wordt er geen meetcookie geplaatst. Je kunt weigeren. Om een gegeven toestemming in te trekken, wis je de gegevens van deze site in je browser: de keuze wordt op dit apparaat onthouden. Google kan deze metingen buiten de Europese Unie verwerken, met de waarborgen beschreven in punt 7.</p>",
  "cf_maj": "Versie 2.3 · Laatst bijgewerkt: november 2026<br>BELFIT — België · Contact: <a href=\"mailto:contact@belfit.be\">contact@belfit.be</a>"
 });
+/* Confidentialite 2.4 (30/11) : notifications (jeton FCM). */
+Object.assign(window.BELFIT_STRINGS.fr, {
+ "cf_notifs": "<h3>Notifications</h3>\n    <p>Si tu actives les notifications, ton appareil nous donne un identifiant technique (jeton de notification, géré par Google Firebase Cloud Messaging). Il est lié à ton compte et sert uniquement à t'avertir quand ton plan ou ton programme est prêt, quand ton questionnaire du mois t'attend, ou quand ton coach t'envoie un message. Il ne contient ni ton nom ni tes données de santé.</p>\n    <p>Base légale : ton consentement. Tu peux couper les notifications à tout moment dans les Paramètres de l'app ou de ton téléphone : le jeton est alors supprimé. Il est aussi effacé avec ton compte, ou dès qu'il n'est plus valide.</p>",
+ "cf_maj": "Version 2.4 · Dernière mise à jour : novembre 2026<br>BELFIT — Belgique · Contact : <a href=\"mailto:contact@belfit.be\">contact@belfit.be</a>"
+});
+Object.assign(window.BELFIT_STRINGS.en, {
+ "cf_notifs": "<h3>Notifications</h3>\n    <p>If you turn on notifications, your device gives us a technical identifier (a notification token, handled by Google Firebase Cloud Messaging). It is linked to your account and is only used to let you know when your plan or programme is ready, when your monthly questionnaire is waiting, or when your coach sends you a message. It contains neither your name nor your health data.</p>\n    <p>Legal basis: your consent. You can turn notifications off at any time in the app's Settings or your phone's settings: the token is then deleted. It is also erased with your account, or as soon as it is no longer valid.</p>",
+ "cf_maj": "Version 2.4 · Last updated: November 2026<br>BELFIT — Belgium · Contact: <a href=\"mailto:contact@belfit.be\">contact@belfit.be</a>"
+});
+Object.assign(window.BELFIT_STRINGS.nl, {
+ "cf_notifs": "<h3>Meldingen</h3>\n    <p>Als je meldingen inschakelt, geeft je toestel ons een technische code (een meldingstoken, beheerd door Google Firebase Cloud Messaging). Die is gekoppeld aan je account en dient enkel om je te verwittigen wanneer je plan of schema klaar is, wanneer je maandelijkse vragenlijst op je wacht, of wanneer je coach je een bericht stuurt. Ze bevat noch je naam, noch je gezondheidsgegevens.</p>\n    <p>Rechtsgrond: je toestemming. Je kunt meldingen op elk moment uitschakelen in de Instellingen van de app of van je telefoon: de token wordt dan verwijderd. Hij wordt ook gewist samen met je account, of zodra hij niet meer geldig is.</p>",
+ "cf_maj": "Versie 2.4 · Laatst bijgewerkt: november 2026<br>BELFIT — België · Contact: <a href=\"mailto:contact@belfit.be\">contact@belfit.be</a>"
+});
 /* === selecteur de langue du site (20/11) === */
 Object.assign(window.BELFIT_STRINGS.fr, { lang_choix: "Langue" });
 Object.assign(window.BELFIT_STRINGS.en, { lang_choix: "Language" });

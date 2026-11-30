@@ -25,6 +25,12 @@ const faute = (regle, detail) => ecarts.push({ regle, detail });
 const passe = (regle) => ok.push(regle);
 const signale = (regle, detail) => signaux.push({ regle, detail });
 
+// 30/11 (audit) : l'ancienne page S'entrainer gratuite (Entrainer.jsx,
+// carte de programme, chrono) n'est plus montee : l'onglet Entrainement
+// affiche le programme du coach (OngletEntrainementCoach). Les regles
+// R50, R59 et R61 ne s'appliquent que si elle revient dans PAGES.
+const ANCIENNE_ENT_RETIREE = /entrainer:\s*OngletEntrainementCoach/.test(lire('app-v2/src/main.jsx') || '');
+
 // Les commentaires citent souvent la couleur qu'ils viennent de
 // retirer : les lire ferait echouer R1 sur du texte explicatif.
 const sansCommentaires = (css) => css.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '));
@@ -375,7 +381,7 @@ const DECALAGE_SW_V2 = 232;
     // « Force / Performance » n'a pas de programmes a lui : sans ce
     // renvoi, l'objectif ne recommanderait RIEN et l'ecran final
     // resterait vide sans qu'aucune erreur ne se produise.
-    if (!/if \(objectif === 'force'\) objectif = 'masse'/.test(quiz)) {
+    if (!/if \(objectif === 'force'\) objectif = 'masse'|objectif === 'force' \? 'masse'/.test(quiz)) {
       soucis.push("l'objectif « force » ne renvoie plus vers un programme existant");
     }
     // Le materiel est passe d'un tableau a un choix unique : le reste
@@ -703,7 +709,8 @@ const DECALAGE_SW_V2 = 232;
     for (const f of fichiers) {
       const src = lire(`${dossier}/${f}`);
       if (!src) continue;
-      const propre = src.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/^\s*\/\/.*$/gm, ' ');
+      const propre = src.replace(/"[^"\n]*"|'[^'\n]*'/g, (x) => (x.includes('/*') ? '""' : x))
+        .replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/^\s*\/\/.*$/gm, ' ');
       // Balises commencant par une majuscule = composants.
       const employes = new Set();
       for (const m of propre.matchAll(/<([A-Z][A-Za-z0-9_]*)[\s/>]/g)) employes.add(m[1]);
@@ -1645,7 +1652,7 @@ const DECALAGE_SW_V2 = 232;
   const ent = lire('app-v2/src/components/Entrainer.jsx');
   const css = lire('app-v2/src/styles/entrainer-carte.css');
   const soucis = [];
-  if (ent) {
+  if (ent && !ANCIENNE_ENT_RETIREE) {
     if (!/function CarteProgramme/.test(ent)) soucis.push('la carte de pilotage a disparu');
     // Raci, 5/09 : « on va enlever et laisser juste la seance
     // d'aujourd'hui » (maquette C). La semaine ligne par ligne est
@@ -1689,7 +1696,7 @@ const DECALAGE_SW_V2 = 232;
     }
     if (!/class="ent-bloc"/.test(ent)) soucis.push('le calendrier ou « Ta semaine » a saute — Raci les a gardes');
   }
-  if (css && !/\.cp-tuile \{/.test(css)) soucis.push('la tuile du jour a perdu son style');
+  if (!ANCIENNE_ENT_RETIREE && css && !/\.cp-tuile \{/.test(css)) soucis.push('la tuile du jour a perdu son style');
   if (css && !/\.cp-repos \{/.test(css)) soucis.push('le jour sans seance n\'a plus de mise en forme');
   if (soucis.length) faute('R50 carte de programme', soucis.join(' ; '));
   else passe('R50 carte de programme');
@@ -2008,7 +2015,7 @@ const DECALAGE_SW_V2 = 232;
   // qui clique ne sait pas quoi faire, un carrefour de plus le
   // renverrait a son indecision.
   const ent = lire('app-v2/src/components/Entrainer.jsx');
-  if (ent && !/: allerVers\('questionnaire'\)\)/.test(ent)) {
+  if (!ANCIENNE_ENT_RETIREE && ent && !/: allerVers\('questionnaire'\)\)/.test(ent)) {
     soucis.push('le lien de la carte n\'ouvre plus directement les quatre questions');
   }
   const str = lire('app-v2/src/legacy/strings.js');
@@ -2064,8 +2071,8 @@ const DECALAGE_SW_V2 = 232;
     // 23/09 : la seance en cours a son repos integre (±30 s, arreter),
     // pour tous les parcours. Le chrono flottant ne reste que sur
     // l'accueil.
-    if (n !== 1) soucis.push('le chrono est monte ' + n + ' fois au lieu de 1 (accueil)');
-    if (!/<Entrainer \/><RestTimer \/>/.test(m)) soucis.push('le chrono a quitte l\'accueil de S\'entrainer');
+    if (!ANCIENNE_ENT_RETIREE && n !== 1) soucis.push('le chrono est monte ' + n + ' fois au lieu de 1 (accueil)');
+    if (!ANCIENNE_ENT_RETIREE && !/<Entrainer \/><RestTimer \/>/.test(m)) soucis.push('le chrono a quitte l\'accueil de S\'entrainer');
     for (const [vue, comp] of [['le choix des exercices', 'SelectionExercices'],
                                ['la planification', 'PlanifierProgramme'], ['« Demarrer une seance »', 'DemarrerSeance']]) {
       if (new RegExp('<' + comp + '[^>]*\\/><RestTimer').test(m)) soucis.push('le chrono est revenu sur ' + vue);
@@ -2486,8 +2493,11 @@ const DECALAGE_SW_V2 = 232;
   const vCli = cli && /export const PREMIUM_OUVERT = (true|false);/.exec(cli);
   const vSrv = srv && /^const PREMIUM_OUVERT = (true|false);/m.exec(srv);
   if (!vCli) soucis.push('l\'interrupteur de l\'interface a disparu');
-  if (!vSrv) soucis.push('l\'interrupteur du serveur a disparu');
-  if (vCli && vSrv && vCli[1] !== vSrv[1]) {
+  // 02/10 (decision Raci) : cote serveur, l'interrupteur est remplace par
+  // le QUOTA IA (quotasIA/{uid}) : le cout Gemini est plafonne pour tous.
+  const quotaSrv = !!srv && /const IA_QUOTA_JOUR = \d+;/.test(srv);
+  if (!vSrv && !quotaSrv) soucis.push('ni interrupteur ni quota IA cote serveur : Gemini n\'est plus plafonne');
+  if (vCli && vSrv && !quotaSrv && vCli[1] !== vSrv[1]) {
     soucis.push('interface ' + vCli[1] + ' mais serveur ' + vSrv[1] + ' : le micro et la photo ne suivront pas');
   }
   const pp = lire('app-v2/src/components/PremiumPage.jsx');

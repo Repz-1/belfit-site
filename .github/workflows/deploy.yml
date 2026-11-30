@@ -32,6 +32,11 @@ jobs:
       - name: Verifier le JavaScript des pages
         run: node tools/verif-js.js
 
+      # Garde-fou (audit 30/11) : les regles produit deja payees.
+      # Un ecart bloque la publication. Rien que Node, avant le build.
+      - name: Audit des regles BELFIT
+        run: node tools/audit.mjs
+
       # Build de la v2 (Preact + Vite) -> dossier /v2
       - name: Installer les dependances v2
         working-directory: app-v2

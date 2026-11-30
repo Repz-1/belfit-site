@@ -123,17 +123,35 @@ export function encodageFermePour(encodageActif) {
 }
 
 /** 22/11 Raci : il veut continuer a encoder ses repas.
- *  25/11 : saisie + scan rouverts aussi pour Veronique De Paepe.
+ *  25/11 : saisie + scan rouverts aussi pour une cliente.
+ *  30/11 (audit) : plus aucun e-mail en clair dans le code public. On garde
+ *  l'empreinte SHA-256 de l'e-mail (minuscules, sans espaces).
+ *  Ajouter un compte : node -e "console.log(require('crypto').createHash('sha256').update('mail@ex.com').digest('hex'))"
  *  La saisie reste coupee pour tous les autres comptes (clients, coachs, PRO). */
-export const SAISIE_PERSONNELLE = ['sh.raci@hotmail.com', 'veronique.coppens09@gmail.com'];
+export const SAISIE_PERSONNELLE = [
+  'ebd4749d273cbc9c97fb8f5f785583c4117bd501cf271b2dbaf7b3caa33e068a',
+  '155b975b532ecd4cc892afd4ee5a4bb6f9f72d442e44849e3767981b08d812ca',
+];
 /** E-mail du compte connecte (pose par main.jsx depuis utilisateur). */
 export const emailConnecte = signal(null);
-export function saisiePersonnelle(email) {
-  return !!email && SAISIE_PERSONNELLE.includes(String(email).trim().toLowerCase());
+/** true quand l'e-mail connecte figure dans SAISIE_PERSONNELLE (calcul asynchrone). */
+const saisieOuverte = signal(false);
+async function empreinte(txt) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+  return Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, '0')).join('');
+}
+emailConnecte.subscribe((email) => {
+  const e = email ? String(email).trim().toLowerCase() : '';
+  if (!e || !(globalThis.crypto && crypto.subtle)) { saisieOuverte.value = false; return; }
+  empreinte(e).then((x) => { if (emailConnecte.peek() === email) saisieOuverte.value = SAISIE_PERSONNELLE.includes(x); })
+    .catch(() => { saisieOuverte.value = false; });
+});
+export function saisiePersonnelle() {
+  return saisieOuverte.value;
 }
 
 /** Saisie alimentaire fermee. Independant de lectureSeule et du role. */
-export const encodageFerme = computed(() => encodageFermePour(ENCODAGE_ACTIF || saisiePersonnelle(emailConnecte.value)));
+export const encodageFerme = computed(() => encodageFermePour(ENCODAGE_ACTIF || saisiePersonnelle()));
 
 /** Non reactif : a appeler dans les actions (mutateurs) du store.
  *  Bloque aussi quand ENCODAGE_ACTIF est coupe, pour tous les comptes. */

@@ -141,7 +141,7 @@ const simuler = (page, f) => page.evaluate(f); const pause = (page) => page.wait
     j.setPortion(r1.id, i1 && i1.id, 999); j.ajouterIngredient(r1.id, 'Riz cuit', 100); j.ajouterPlat(r1.id, { nom: 'x', ings: [{ name: 'Riz cuit', portion: 50 }], portions: 1 }, 1);
     j.remplacerAliment(r1.id, i1 && i1.id, 'Poulet cuit'); j.basculerCuisson(r1.id, i1 && i1.id); j.supprimerIngredient(r1.id, i1 && i1.id);
     j.ajouterRepas('collation'); j.supprimerRepas(r1.id); j.validerRepas(r1.id);
-    j.annulerValidation(r1.id); j.sauterRepas(r1.id); j.mangeAutreChose(r1.id); j.remettrePrevu(r1.id); j.renommerRepas(r1.id, 'Autre'); j.nouvelleJournee();
+    j.annulerValidation(r1.id); j.sauterRepas(r1.id); j.mangeAutreChose(r1.id); j.remettrePrevu(r1.id); j.renommerRepas(r1.id, 'Autre'); /* 16/11 : nouvelleJournee (cloturer) reste permise : suivi du plan, pas saisie */
     j.setObjectifs({ kcal: 1234, prot: 1, carbs: 1, lip: 1 });
     p.basculerFavori('Riz cuit'); p.noterUsage('Riz cuit'); p.enregistrerPlat({ id: 9, nom: 'P', ings: [], portions: 1 }); p.supprimerPlat(9);
     return snap() === avant;
@@ -250,14 +250,14 @@ for (const [v, attendu] of [['jamais', true], ['expire', true], ['ouvert', false
   ok((await lire(page)).ro === attendu, `banc ?verrou=${v} -> lecture seule = ${attendu}`);
   await ctx.close();
 }
-// ---- 9. Offre unique : 80 € tout le temps (01/11 Raci) ----
+// ---- 9. Offres (29/11 Raci) : 80 € alimentaire, 80 € entrainement, 130 € pack ----
 {
   const src = readFileSync(new URL('../app-v2/src/components/CoachPage.jsx', import.meta.url), 'utf8');
   const suivi = readFileSync(new URL('../app-v2/src/components/SuiviClient.jsx', import.meta.url), 'utf8');
   const srv = readFileSync(new URL('../functions/mollie.js', import.meta.url), 'utf8');
-  ok(/cp-recu-titre">Coaching alimentaire</.test(src) && /<span class="cp-prix">80 €<\/span>/.test(src) && !/60 €/.test(src), 'page d’offre : 80 € chaque mois, plus aucun 60 €');
+  ok(/<span class="cp-prix">80 €<\/span>/.test(src) && /PRIX\.entrainement/.test(src) && /PRIX\.pack/.test(src) && !/60 €/.test(src), 'page d’offre : 80 € alimentaire + programme + pack, plus aucun 60 €');
   ok(/Reprendre mon programme/.test(suivi) && !/Continuer un mois|Reprendre · 80|60 €/.test(suivi), 'Mon suivi : bouton « Reprendre mon programme » sans prix');
-  ok(/montant: "80\.00"/.test(srv) && !/"60\.00"/.test(srv), 'serveur : un seul produit à 80.00');
+  ok(/plan: \{montant: "80\.00"/.test(srv) && /entrainement: \{montant: "80\.00"/.test(srv) && /pack: \{montant: "130\.00"/.test(srv) && !/"60\.00"/.test(srv), 'serveur : 80.00 / 80.00 / 130.00, plus aucun 60.00');
 }
 await nav.close(); try { process.kill(-srv.pid); } catch (e) {}
 process.exit(code);
