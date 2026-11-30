@@ -65,7 +65,7 @@ const ouvrirCode = async (p) => { const l = p.locator('.cp-recu-code .cp-code-li
 const saisir = async (p, texte) => { const ch = p.locator('#cp-code-champ'); await ch.fill(texte); await p.locator('.cp-code-bt').tap(); await p.waitForTimeout(500); };
 try {
   let p = await page(serveur()); await ouvrirCode(p);
-  ok(await p.locator('.cp-offre .cp-prix').innerText() === '80 €', 'champ vide : prix 80 €');
+  ok(await p.locator('.cp-offre .cp-prix').first().innerText() === '80 €', 'champ vide : prix 80 €');
   ok(await p.locator('.cp-code-lib').innerText() === 'Code de réduction' && await p.locator('#cp-code-champ').count() === 1, 'le champ « Code de réduction » est sous le prix, dans la carte de l\'offre');
   ok(await p.locator('.cp-code-bt').isDisabled(), 'champ vide : « Appliquer » désactivé');
   const hauteurs = await p.evaluate(() => ['#cp-code-champ', '.cp-code-bt'].map(s => document.querySelector(s).getBoundingClientRect().height));
@@ -75,7 +75,7 @@ try {
 
   await saisir(p, ' test 15 ');
   ok(/−15\s%\sappliqué/.test(await p.locator('.cp-code-ok').innerText()) && /68\s€/.test(await p.locator('.cp-code-ok').innerText()), 'code valide : « −15 % appliqué », 68 €');
-  ok(await p.locator('.cp-offre .cp-prix').innerText() === '68 €' && await p.locator('.cp-prix-barre').innerText() === '80 €', 'prix affiché : 80 € barré, 68 €');
+  ok(await p.locator('.cp-offre .cp-prix').first().innerText() === '68 €' && await p.locator('.cp-prix-barre').innerText() === '80 €', 'prix affiché : 80 € barré, 68 €');
   const v = p.appels.find(a => a.nom === 'verifierCodeReduction');
   ok(v && v.corps.type === 'plan' && /^Bearer /.test(v.auth) && !('montant' in v.corps), 'vérification : type « plan », jeton, aucun montant envoyé');
   await shot(p, '2-valide-15');
@@ -96,9 +96,9 @@ try {
   p = await page(serveur()); await ouvrirCode(p);
   await saisir(p, 'TEST15');
   await p.locator('.cp-code-lien').tap(); await p.waitForTimeout(200);
-  ok(await p.locator('.cp-offre .cp-prix').innerText() === '80 €' && await p.locator('#cp-code-champ').count() === 1, '« Retirer » : retour à 80 € et au champ vide');
+  ok(await p.locator('.cp-offre .cp-prix').first().innerText() === '80 €' && await p.locator('#cp-code-champ').count() === 1, '« Retirer » : retour à 80 € et au champ vide');
   await saisir(p, 'MAUVAIS');
-  ok(/n'existe pas/.test(await p.locator('.cp-code-err').innerText()) && await p.locator('.cp-offre .cp-prix').innerText() === '80 €', 'code invalide : message clair, prix inchangé');
+  ok(/n'existe pas/.test(await p.locator('.cp-code-err').innerText()) && await p.locator('.cp-offre .cp-prix').first().innerText() === '80 €', 'code invalide : message clair, prix inchangé');
   ok(await p.locator('.cp-code-err').getAttribute('role') === 'alert' && await p.locator('#cp-code-champ').getAttribute('aria-invalid') === 'true', 'erreur annoncée aux lecteurs d\'écran (role=alert, aria-invalid)');
   await shot(p, '3-invalide');
   await saisir(p, 'ancien');
@@ -127,7 +127,7 @@ try {
   await m3.locator('.cp-oui-non').nth(1).locator('.qc-chip', { hasText: 'Non' }).tap();
   await m3.locator('.cp-consent input').nth(0).check(); await m3.locator('.cp-consent input').nth(1).check();
   await m3.locator('.cp-bt--or', { hasText: 'paiement' }).tap(); await p.waitForTimeout(800);
-  ok(!/mollie\.test/.test(p.url()) && /déjà été utilisé/.test(await p.locator('.cp-code-err').innerText()) && await p.locator('.cp-modale').count() === 0 && await p.locator('.cp-offre .cp-prix').innerText() === '80 €', 'refus du serveur au paiement : fenêtre fermée, message sous le champ, prix remis à 80 €, aucun paiement');
+  ok(!/mollie\.test/.test(p.url()) && /déjà été utilisé/.test(await p.locator('.cp-code-err').innerText()) && await p.locator('.cp-modale').count() === 0 && await p.locator('.cp-offre .cp-prix').first().innerText() === '80 €', 'refus du serveur au paiement : fenêtre fermée, message sous le champ, prix remis à 80 €, aucun paiement');
   await p.context().close();
 
 

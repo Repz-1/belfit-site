@@ -34,6 +34,8 @@ self.addEventListener('fetch', e => {
 });
 `;
 const SW_FIX = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+// 30/11 : la version courante est lue dans sw.js (elle change a chaque publication).
+const VCOUR = 'belfit-v' + /const CACHE = 'belfit-v(\d+)'/.exec(SW_FIX)[1];
 const pages = {
   '/index.html': '<!doctype html><title>index</title><h1>index</h1><script>navigator.serviceWorker.register("/sw.js")</script>',
   '/coach.html': '<!doctype html><title>coach</title><h1 id="ok">coach-frais</h1>',
@@ -111,13 +113,13 @@ await page.evaluate(async () => {
 });
 const comment = await bascule;
 console.log('  (info) bascule worker :', comment);
-await page.waitForFunction(async () => (await caches.keys()).includes('belfit-v667'));
+await page.waitForFunction(async (v) => (await caches.keys()).includes(v), VCOUR);
 const apres = await visiter('/coach.html', false);
 ok(apres.ok && apres.status === 200 && /coach-frais/.test(apres.texte), 'apres update du worker : un rechargement ouvre coach');
 const session = await page.evaluate(() => localStorage.getItem('belfit_espace_coach'));
 ok(session === 'ne-pas-effacer', 'mise a jour du worker : localStorage intact');
 const cachesNoms = await page.evaluate(async () => await caches.keys());
-ok(cachesNoms.includes('belfit-v667') && !cachesNoms.includes('belfit-v665') && !cachesNoms.includes('belfit-v666'), 'cache worker v667 actif, v665 et v666 retires (' + cachesNoms.join(',') + ')');
+ok(cachesNoms.includes(VCOUR) && !cachesNoms.includes('belfit-v665') && !cachesNoms.includes('belfit-v666'), 'cache worker ' + VCOUR + ' actif, v665 et v666 retires (' + cachesNoms.join(',') + ')');
 ok(cachesNoms.includes('belfit-v2-433') && cachesNoms.includes('belfit-photos-exos-1'), 'caches v2 et photos conserves (' + cachesNoms.join(',') + ')');
 const gardes = await page.evaluate(async () => {
   const v2 = await caches.open('belfit-v2-433');
@@ -143,5 +145,5 @@ await nav.close();
 server.close();
 const prep = readFileSync(new URL('./preparer-site.sh', import.meta.url), 'utf8');
 ok(prep.includes('app-v2/src/services/statut-dossier.js'), 'publication : le module du badge coach est copie');
-ok(SW_FIX.includes("pathname.startsWith('/v2/')") && /const CACHE = 'belfit-v667'/.test(SW_FIX), 'worker publie : v2 exclu, version 667');
+ok(SW_FIX.includes("pathname.startsWith('/v2/')") && SW_FIX.includes("const CACHE = '" + VCOUR + "'"), 'worker publie : v2 exclu, version courante');
 process.exit(code);
