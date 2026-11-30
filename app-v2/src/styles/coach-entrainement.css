@@ -58,7 +58,7 @@
 
 .ce-note { background: #EEF3FC; border-radius: 18px; padding: 13px 15px; margin: 4px 0 10px; color: #123C86; }
 .ce-note b { font-size: 13px; }
-.ce-note p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #16130F; white-space: pre-wrap; }
+.ce-note p { margin: 4px 0 0; font-family: 'Caveat', 'Satoshi', cursive; font-size: 22px; font-weight: 700; line-height: 1.25; color: #16130F; white-space: pre-wrap; }  /* 30/11 Raci : meme ecriture a la main que le titre */
 
 .ce-enregistrer { display: block; width: 100%; border: 0; border-radius: 16px; padding: 15px; margin-top: 6px;
   background: #1F5FD1; color: #fff; font: inherit; font-size: 15px; font-weight: 700; }
@@ -159,7 +159,8 @@
 .ce-note-exo { margin-top: 10px; }
 .ce-note-bt { border: 0; background: none; color: #1F5FD1; font: inherit; font-size: 13px; font-weight: 600; padding: 4px 0; }
 .ce-note-champ { width: 100%; box-sizing: border-box; border: 1.5px solid #DCE6F7; border-radius: 12px; padding: 9px 11px;
-  font: inherit; font-size: 14px; color: #16130F; background: #FBFCFF; resize: vertical; }
+  font: inherit; font-family: 'Caveat', 'Satoshi', cursive; font-size: 21px; font-weight: 700; line-height: 1.2; color: #16130F; background: #FBFCFF; resize: vertical; }  /* 30/11 Raci : ecriture a la main */
+.ce-note-champ::placeholder { font-family: 'Satoshi', system-ui, sans-serif; font-size: 13.5px; font-weight: 400; color: #A39B91; }
 .ce-note-champ:focus { outline: none; border-color: #1F5FD1; }
 .ce-note-avant { margin: 0 0 4px; font-size: 12.5px; color: #8A8279; font-style: italic; }
 
