@@ -9,12 +9,12 @@
 .ce-bascule button.on-ent { background: #1F5FD1; color: #fff; }
 
 .ce-page, .ce-indispo { padding-bottom: 110px; }
-.ce-h { font-family: 'Caveat', 'Satoshi', cursive; font-size: 46px; font-weight: 700; letter-spacing: 0; line-height: 1; color: #16130F; margin: 6px 0 2px; }  /* 29/11 Raci : ecriture a la main (Caveat) */
-.ce-h::after { content: ''; display: block; width: 150px; height: 12px; margin-top: 0;  /* 29/11 Raci : coup de pinceau noir colle au titre */
+.ce-h { font-family: 'Caveat', 'Satoshi', cursive; font-size: 46px; font-weight: 700; letter-spacing: 0; line-height: 1; color: #16130F; margin: 6px 0 22px; text-align: center; }  /* 29/11 Raci : ecriture a la main (Caveat). 30/11 : centre + plus d'air dessous */
+.ce-h::after { content: ''; display: block; width: 150px; height: 12px; margin: 0 auto;  /* 29/11 Raci : coup de pinceau noir colle au titre */
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14'%3E%3Cpath d='M3 9 C 40 3, 90 4, 130 6 S 185 8, 197 4' fill='none' stroke='%2316130F' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center / contain; border-radius: 0; }
 .ce-sous { font-size: 13.5px; color: #8A8279; margin: 8px 0 14px; }
 
-.ce-seances { display: flex; gap: 8px; overflow-x: auto; margin: 0 -2px 14px; padding: 2px; scrollbar-width: none; }
+.ce-seances { display: flex; gap: 8px; overflow-x: auto; margin: 0 -2px 22px;  /* 30/11 : plus d'air avant la 1re bulle */ padding: 2px; scrollbar-width: none; }
 .ce-seances::-webkit-scrollbar { display: none; }
 .ce-seances button { flex: none; border: 1px solid #DCE6F7; background: #fff; border-radius: 14px; padding: 9px 14px;
   font: inherit; text-align: left; color: #123C86; }
