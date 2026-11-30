@@ -46,7 +46,8 @@ await page.goto(`http://127.0.0.1:${PORT}/app.html?invitation=planoff1&onglet=pr
 await page.waitForTimeout(1800);
 let t = await page.locator('body').innerText();
 ok(/Plan offert/.test(t), 'mobile simule : carte Plan offert');
-ok(!/80 €/.test(t) && !/Paiement reçu/.test(t) && !/délai pour payer/.test(t), 'mobile simule : pas d offre 80 €, pas de paiement recu, pas le message Mollie');
+// 29/11 : la ligne « Programme d'entraînement : 80 € · pack : 130 € » est une autre offre, permise.
+ok(!/80 €/.test(t.split('\n').filter((l) => !/Programme d'entraînement/.test(l)).join('\n')) && !/Paiement reçu/.test(t) && !/délai pour payer/.test(t), 'mobile simule : pas d offre 80 €, pas de paiement recu, pas le message Mollie');
 ok(appels.some(u => u.includes('utiliserInvitation')) && !appels.some(u => u.includes('creerPaiementMollie')), 'le lien appelle utiliserInvitation, jamais creerPaiementMollie');
 const garde = await page.evaluate(() => localStorage.getItem('belfit_invitation'));
 ok(garde === null, 'lien accepte : le code memorise est retire');

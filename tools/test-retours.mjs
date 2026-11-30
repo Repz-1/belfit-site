@@ -7,7 +7,8 @@
 // (une seule marche), Statistiques avancees, recalage du rail.
 // Usage : node tools/test-retours.mjs  (apres build de l'apercu)
 // ============================================================
-import { chromium } from 'playwright';
+import { createRequire } from 'module';
+const { chromium } = createRequire(new URL('../app-v2/package.json', import.meta.url))('playwright');
 import { createServer } from 'http';
 import { readFileSync, existsSync } from 'fs'; import { extname, join } from 'path';
 const R = new URL('../app-v2/apercu/construit', import.meta.url).pathname;

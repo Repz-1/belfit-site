@@ -1,7 +1,7 @@
 // Test du vocabulaire du coach (23/09). Lancer depuis app-v2 : node ../tools/test-coach-vocab.mjs
-import { parserLocal } from './src/services/coach-local.js';
-import { DB } from './src/data/aliments.js';
-import { ALIAS } from './src/data/alias-aliments.js';
+import { parserLocal } from '../app-v2/src/services/coach-local.js';
+import { DB } from '../app-v2/src/data/aliments.js';
+import { ALIAS } from '../app-v2/src/data/alias-aliments.js';
 let ko = 0;
 const cas = [
   ['un fromage', ['Gouda']], ['du thon', ['Thon naturel boite']], ['un the', ['Thé noir']],

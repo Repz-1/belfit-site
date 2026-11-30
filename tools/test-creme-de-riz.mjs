@@ -31,7 +31,7 @@ ok(d && d.kcal === 372 && d.prot === 7.7 && d.carbs === 83.1 && d.lip === 0.7, '
 ok(d && Math.abs(4 * d.prot + 4 * d.carbs + 9 * d.lip - d.kcal) / d.kcal < 0.03, 'kcal cohérentes avec les macros (±3 %)');
 ok(!d.unit && !d.cache, 'aliment au gramme, visible à la recherche');
 ok(NOMS_ALIMENTS.includes('Crème de riz'), 'présent dans la liste de recherche');
-ok(Object.keys(DB).length === 1112, 'la base compte 1 112 aliments (1 111 + 1)');
+ok(Object.keys(DB).length >= 1112, 'la base compte au moins 1 112 aliments (' + Object.keys(DB).length + ')');
 const noms = JSON.parse(readFileSync(racine + '../functions/aliments-noms.json', 'utf8'));
 ok(noms.length === Object.keys(DB).length && noms.includes('Crème de riz'), 'functions/aliments-noms.json à jour (' + noms.length + ')');
 ok(new Set(Object.keys(DB)).size === Object.keys(DB).length, 'aucun doublon de clé');

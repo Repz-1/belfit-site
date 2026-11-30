@@ -10,7 +10,9 @@ ok(encodageFermePour(true) === false, 'drapeau on : ouvert');
 ok(encodageFermePour(false) === true, 'aucun second argument de role');
 
 const src = readFileSync(new URL('../app-v2/src/store/acces-nutrition.js', import.meta.url), 'utf8');
-ok(!src.includes('saisiePersonnel') && !src.includes('role-personnel'), 'plus d exception de role');
+// 22/11 puis 30/11 : seule exception permise = SAISIE_PERSONNELLE (empreintes
+// SHA-256, jamais d'e-mail en clair dans le code public), aucune par role.
+ok(!src.includes('role-personnel') && !/SAISIE_PERSONNELLE = \[[^\]]*@/.test(src), 'pas d exception de role ni d e-mail en clair');
 ok(!/estCompteIllimite\(/.test(src.split('export const encodageFerme')[1] || ''), 'la date sans fin ne rouvre pas encodageFerme');
 ok(src.includes('cloudNutritionPermis'), 'la synchro ne depend pas de ce drapeau');
 const journal = readFileSync(new URL('../app-v2/src/store/journal.js', import.meta.url), 'utf8');

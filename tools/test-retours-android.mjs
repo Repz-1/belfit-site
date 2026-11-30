@@ -1,6 +1,7 @@
 // Test durable : tous les chemins de retour (fleche + bouton Android).
 // Lance : node tools/test-retours.mjs  (apercu construit requis)
-import { chromium } from 'playwright';
+import { createRequire } from 'module';
+const { chromium } = createRequire(new URL('../app-v2/package.json', import.meta.url))('playwright');
 import { createServer } from 'http';
 import { readFileSync, existsSync } from 'fs'; import { extname, join } from 'path';
 import { fileURLToPath } from 'url'; import { dirname } from 'path';
