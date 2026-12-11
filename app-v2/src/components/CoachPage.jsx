@@ -14,8 +14,6 @@ import { PlanEnPreparation } from './PlanEnPreparation.jsx';
 import '../styles/coach-page.css';
 import { etatCoach, demandeQuestionnaire, marquerPaye } from '../store/coach.js';
 import { SuiviClient } from './SuiviClient.jsx';
-import { CarteProgramme, allerVers } from './Entrainer.jsx';
-import { programmeActif } from '../store/programme.js';
 import { ongletActif } from './BottomNav.jsx';
 import { Icone } from './IconesCoach.jsx';
 import { APP_ANDROID } from '../services/app-android.js';
@@ -24,25 +22,12 @@ import { t } from '../i18n/index.js';
 // Onglets du coaching (20/10, Raci) : visibles seulement pour un client
 // qui a un plan ou une commande. Le choix est memorise sur l'appareil.
 const CLE_VUE = 'belfit_coach_vue';
-const VUES = [['programme', 'cp_vue_programme'], ['seances', 'cp_vue_seances'], ['suivi', 'cp_vue_suivi']];
+// 11/12 Raci : « Tes seances » retire (choix B) — il montrait l'ancien programme auto
+// et disait « pas de programme » alors que le coach en avait envoye un ; l'onglet
+// Entrainement fait deja le travail.
+const VUES = [['programme', 'cp_vue_programme'], ['suivi', 'cp_vue_suivi']];
 function vueMemorisee() {
   try { const v = localStorage.getItem(CLE_VUE); return VUES.some(x => x[0] === v) ? v : null; } catch (e) { return null; }
-}
-
-/** « Tes seances » : le programme d'entrainement du client, avec les
- *  composants de S'entrainer. Pas d'historique, pas de chrono. */
-function TesSeances() {
-  const today = new Date();
-  const iso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
-  const aller = (nom, params) => { ongletActif.value = 'entrainer'; allerVers(nom, params); };
-  if (programmeActif.value) return <div class="pg-entrainer sv-seances"><CarteProgramme today={today} todayIso={iso} allerVers={aller} /></div>;
-  return (
-    <div class="cp-carte sv-seances-vide">
-      <p class="cp-nom">{t('cp_seances_vide_t')}</p>
-      <p class="cp-txt">{t('cp_seances_vide_txt')}</p>
-      <button class="cp-bt cp-bt--or" onClick={() => aller('questionnaire')}>{t('cp_seances_vide_bt')}</button>
-    </div>
-  );
 }
 
 // Liens LemonSqueezy des deux produits a paiement unique.
@@ -308,7 +293,6 @@ export function CoachPage() {
         </div>
       ) : (APP_ANDROID ? null : <p class="cp-sous">{t('cp_sous')}</p>)}
       {vue === 'suivi' && <SuiviClient onContinuer={() => ouvrirAchat('plan')} onNouveau={() => ouvrirAchat('plan')} />}
-      {vue === 'seances' && <TesSeances />}
       {vue === 'programme' && APP_ANDROID && !pr && !occupe && (
         <div class="cp-carte cp-android-inactif" data-android-inactif>
           <p class="cp-txt">{t('cp_inactif')}</p>
