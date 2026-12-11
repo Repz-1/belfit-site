@@ -331,6 +331,28 @@ body.ent input:focus,body.ent textarea:focus{border-color:rgba(31,95,209,.4);box
 .ent-carnet .lig:first-child{border-top:0}
 .ent-carnet .dt{font-size:12px;font-weight:700;color:#123C86;margin:10px 0 2px;letter-spacing:.02em}
 .ent-carnet em{font-style:normal;color:var(--tx3);white-space:nowrap}
+/* 11/12 Raci : page Entrainement rangee (« enormement d'info qui s'enchainent »).
+   Client choisi -> la liste disparait ; questionnaire, poids, seances et exercices
+   sont replies et s'ouvrent au toucher. */
+body.ent.ent-client #blocLivres,body.ent.ent-client #aTraiterBloc,body.ent-client #entAideListe{display:none!important}
+.repli{background:var(--carte);border:1px solid var(--bord);border-radius:18px;box-shadow:var(--omb);margin:0 0 10px;overflow:hidden}
+.repli>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 16px;font-weight:600;font-size:15px}
+.repli>summary::-webkit-details-marker{display:none}
+.repli>summary .rs{flex:1;min-width:0}
+.repli>summary small{display:block;font-weight:400;font-size:12.5px;color:var(--tx3);margin-top:2px}
+.repli>summary::after,.ent-ligne::after{content:'';flex:none;width:8px;height:8px;border-right:2px solid var(--tx3);border-bottom:2px solid var(--tx3);transform:rotate(45deg);margin:-4px 4px 0}
+.repli[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.repli>.carte{margin:0;border:0;box-shadow:none;border-top:1px solid var(--filet);border-radius:0}
+.pastille{flex:none;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#FFF3D6;color:#7A5300;white-space:nowrap}
+.pastille.ok{background:#E3F4E8;color:#1C5334}.pastille.bleu{background:#EEF3FC;color:#123C86}
+.ent-ligne{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:2px 0}
+.ent-ligne span{flex:1;min-width:0}.ent-ligne b{display:block;font-size:16px}
+.ent-ligne small{display:block;color:var(--tx3);font-size:13px;margin-top:2px}
+.ent-seance.ouverte{border-color:#1F5FD1}
+.ent-exo.court{display:block;padding:10px 12px;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
+.ent-exo.court small{display:block;color:var(--tx3);font-size:12.5px;margin-top:2px;font-weight:400}
+.ent-aide{font-size:12.5px;color:#1F5FD1;margin:8px 2px 0}
+.ent-tete .ent-fl{font-size:15px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:1000;background:#16130F;color:#fff;
   font-size:14px;font-weight:600;padding:11px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 </style>
@@ -435,22 +457,22 @@ body.ent input:focus,body.ent textarea:focus{border-color:rgba(31,95,209,.4);box
       <p class="lb" id="ancreEnt">Programme d'entraînement</p>
       <div class="carte">
         <label for="entClient">Destinataire</label>
-        <div id="entChoisi" class="chip" style="display:none"><b id="entChoisiNom"></b><button id="entDeselect" aria-label="Changer de destinataire">×</button></div>
+        <div id="entChoisi" class="chip" style="display:none"><b id="entChoisiNom"></b><button id="entDeselect" aria-label="Changer de destinataire" style="font-size:14px;font-weight:600;color:#1F5FD1">Changer</button></div>
         <input id="entClient" type="text" placeholder="e-mail ou pseudo" autocapitalize="off" autocomplete="off" spellcheck="false">
         <div id="entClientSugg" class="client-sugg"></div>
-        <p class="aide">Ou touche un client dans la liste au-dessus. Envoie le programme une fois le paiement reçu.</p>
+        <p class="aide" id="entAideListe">Ou touche un client dans la liste au-dessus. Envoie le programme une fois le paiement reçu.</p>
         <div id="entCopieMsg" class="msg"></div>
       </div>
       <!-- 23/11 Raci : questionnaire entrainement (ouvert apres reception du virement). -->
       <div id="entQuestBloc" style="display:none">
-        <p class="lb">Questionnaire entraînement</p>
-        <div class="carte ent-quest" id="entQuest"></div>
+        <details class="repli" id="entQuestRepli"><summary><span class="rs">Questionnaire entraînement</span><span class="pastille" id="entQuestEtat"></span></summary>
+        <div class="carte ent-quest" id="entQuest"></div></details>
       </div>
       <!-- 23/11 Raci : le brouillon a l'ecran n'est pas le programme envoye -> on le dit, et on peut y revenir. -->
       <div id="entBrBarre" class="brouillon" style="display:none"><span id="entBrTxt"></span><button id="entReprendre" class="mini">Reprendre le programme envoyé</button></div>
       <div id="entCarnetBloc" style="display:none">
-        <p class="lb">Ses poids</p>
-        <div class="carte ent-carnet" id="entCarnet"></div>
+        <details class="repli"><summary><span class="rs">Ses poids<small id="entCarnetDernier"></small></span></summary>
+        <div class="carte ent-carnet" id="entCarnet"></div></details>
       </div>
       <p class="lb" style="display:flex;justify-content:space-between;align-items:baseline">Les séances <span><button id="entCopier" class="ent-vider ent-copier">Copier vers un autre client</button> <button id="entVider" class="ent-vider">Tout effacer</button></span></p>
       <div id="entSeances"></div>
@@ -463,6 +485,7 @@ body.ent input:focus,body.ent textarea:focus{border-color:rgba(31,95,209,.4);box
       <div id="entMsg" class="msg"></div>
     </div>
 
+    <details class="outils"><summary>Petit mot, codes, invitations</summary>
     <!-- 28/11 Raci : petit mot a un client -> notification sur son telephone + bulle dans l'app. -->
     <p class="lb">Petit mot à un client</p>
     <div class="carte">
@@ -475,7 +498,6 @@ body.ent input:focus,body.ent textarea:focus{border-color:rgba(31,95,209,.4);box
       <div id="msgMot" class="msg"></div>
     </div>
 
-    <details class="outils"><summary>Outils (invitations, accès)</summary>
     <p class="lb">Inviter un client</p>
     <div class="carte">
       <label for="invNote">Pour qui (note pour toi)</label>
@@ -1801,6 +1823,9 @@ const repsDe = (meta) => { const m = /×\s*([\d-–]+)/.exec(meta || ''); return
 let entChoisi = null;
 let entSeances = [];
 let entPicker = null;   // index de la seance dont le choix d'exercice est ouvert
+// 11/12 Raci : une seule seance ouverte a la fois, exercices en version courte.
+let entOuverte = null; let entExoOuvert = null;
+function marquerClientEnt() { document.body.classList.toggle('ent-client', !!entChoisi); }
 let entMuscle = 'pecs';
 const CLE_BR_ENT = (uid) => 'belfit_coach_ent_' + uid;
 const nouvelId = (p) => p + Math.random().toString(36).slice(2, 8);
@@ -1926,7 +1951,7 @@ function choisirEnt(d) {
   } else {
     entSeances = [seanceVide(0)]; $('entNote').value = '';
   }
-  entPicker = null;
+  entPicker = null; entOuverte = null; entExoOuvert = null;
   $('entChoisiNom').textContent = nomDe(d) + (d.email && d.email !== nomDe(d) ? ' · ' + d.email : '') + (env && env.livreLe ? ' · programme du ' + jourCourt(env.livreLe) : '');
   $('entChoisi').style.display = 'flex';
   $('entClient').style.display = 'none';
@@ -1995,6 +2020,9 @@ function dessinerQuestEnt() {
   if (!entChoisi) return;
   const d = entChoisi, q = d.questEnt, ouvert = d.questEntOuvert;
   const recu = q && q.envoyeLe && (!ouvert || q.envoyeLe >= ouvert);
+  const etat = $('entQuestEtat');
+  etat.textContent = recu ? 'Rempli' : (ouvert ? 'En attente' : 'Pas ouvert');
+  etat.className = 'pastille' + (recu ? ' ok' : ouvert ? ' bleu' : '');
   const msg = el('p', 'msg');
   const ouvrirBt = (lib) => {
     const b = el('button', 'second', lib);
@@ -2055,7 +2083,10 @@ function dessinerCarnet() {
   const c = entChoisi && Array.isArray(entChoisi.carnet) ? entChoisi.carnet : [];
   const box = $('entCarnet'); box.innerHTML = '';
   $('entCarnetBloc').style.display = entChoisi ? 'block' : 'none';
+  marquerClientEnt();
   if (!entChoisi) return;
+  const s0 = c[0];
+  $('entCarnetDernier').textContent = s0 ? 'Dernière : ' + new Date(s0.date + 'T12:00:00Z').toLocaleDateString('fr-BE', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }) + (s0.seance ? ', ' + s0.seance : '') : 'Rien de noté pour le moment';
   if (!c.length) { box.append(el('p', 'vide', 'Rien de noté pour le moment.')); return; }
   c.slice(0, 6).forEach((s) => {
     box.append(el('div', 'dt', new Date(s.date + 'T12:00:00Z').toLocaleDateString('fr-BE', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }) + (s.seance ? ' · ' + s.seance : '')));
@@ -2088,8 +2119,21 @@ function champNum(val, min, max, cls, onChange) {
 
 function dessinerEnt() {
   const box = $('entSeances'); box.innerHTML = '';
+  marquerClientEnt();
+  const nomJour = (j) => (JOURS_ENT.find((x) => x[0] === String(j === null || j === undefined ? '' : j)) || ['', ''])[1];
   entSeances.forEach((s, si) => {
-    const c = el('div', 'ent-seance');
+    const cle = s.id || 'i' + si;
+    const ouverte = entSeances.length === 1 || entOuverte === cle || entPicker === si;
+    const c = el('div', 'ent-seance' + (ouverte ? ' ouverte' : ''));
+    if (!ouverte) {
+      // 11/12 Raci : seance repliee = une ligne (nom, jour, nombre d'exercices).
+      const l = el('button', 'ent-ligne'); const t = el('span', '');
+      const n = s.exos.length;
+      t.append(el('b', '', s.nom || 'Séance'), el('small', '', [s.jour !== '' && s.jour !== undefined && s.jour !== null ? nomJour(s.jour) : '', n ? n + (n > 1 ? ' exercices' : ' exercice') : 'Vide'].filter(Boolean).join(' · ')));
+      l.append(t);
+      l.addEventListener('click', () => { entOuverte = cle; entExoOuvert = null; entPicker = null; dessinerEnt(); c.scrollIntoView({ block: 'nearest' }); });
+      c.append(l); box.append(c); return;
+    }
     const tete = el('div', 'ent-tete');
     const nom = document.createElement('input'); nom.type = 'text'; nom.maxLength = 40; nom.value = s.nom;
     nom.addEventListener('input', () => { s.nom = nom.value; sauverBrEnt(); });
@@ -2099,7 +2143,10 @@ function dessinerEnt() {
       entSeances.splice(si, 1); if (!entSeances.length) entSeances.push(seanceVide(0));
       entPicker = null; sauverBrEnt(); dessinerEnt();
     });
+    const replier = el('button', 'ent-fl', '▴'); replier.setAttribute('aria-label', 'Replier la séance');
+    replier.addEventListener('click', () => { entOuverte = null; entExoOuvert = null; entPicker = null; dessinerEnt(); });
     tete.append(nom, selectJours(s.jour, (v) => { s.jour = v; sauverBrEnt(); }), sup);
+    if (entSeances.length > 1) tete.append(replier);
     c.append(tete);
     // 23/11 Raci : separation nette par muscle (un titre a chaque changement de
     // muscle) et entre chaque exercice (carte) ; fleches pour monter / descendre.
@@ -2111,6 +2158,14 @@ function dessinerEnt() {
         const lab = (MUSCLES.find((m) => m.key === mu) || {}).label || 'Autre';
         c.append(el('div', 'ent-muscle', lab));
         musclePrec = mu;
+      }
+      // 11/12 Raci : exercice en version courte ; on le touche pour le regler.
+      if (entExoOuvert !== (x.id || xi)) {
+        const court = el('button', 'ent-exo court');
+        const reps = repsParSerie(x.reps, x.series).join(' / ');
+        court.append(el('b', '', x.nom), el('small', '', x.series + (x.series > 1 ? ' séries' : ' série') + ' · ' + reps + (x.note ? ' · consigne ✓' : '')));
+        court.addEventListener('click', () => { entExoOuvert = x.id || xi; dessinerEnt(); });
+        c.append(court); return;
       }
       const r = el('div', 'ent-exo');
       // 21/11 Raci : toucher le nom montre les photos de l'exercice.
@@ -2138,7 +2193,9 @@ function dessinerEnt() {
       haut.setAttribute('aria-label', 'Monter l\'exercice'); bas.setAttribute('aria-label', 'Descendre l\'exercice');
       haut.disabled = xi === 0; bas.disabled = xi === s.exos.length - 1;
       haut.addEventListener('click', () => deplacer(-1)); bas.addEventListener('click', () => deplacer(1));
-      const act = el('div', 'ent-actions'); act.append(haut, bas, xx);
+      const ok = el('button', 'ent-fl', '▴'); ok.setAttribute('aria-label', 'Replier l\'exercice');
+      ok.addEventListener('click', () => { entExoOuvert = null; dessinerEnt(); });
+      const act = el('div', 'ent-actions'); act.append(haut, bas, xx, ok);
       r.append(act);
       const reg = el('div', 'ent-reglages');
       const type = document.createElement('select');
@@ -2184,6 +2241,7 @@ function dessinerEnt() {
       r.append(cons);
       c.append(r);
     });
+    if (s.exos.length && entExoOuvert === null) c.append(el('p', 'ent-aide', 'Touche un exercice pour le modifier.'));
     const aj = el('button', 'ent-ajout', entPicker === si ? 'Fermer' : '+ Ajouter un exercice');
     aj.addEventListener('click', () => { entPicker = entPicker === si ? null : si; dessinerEnt(); });
     c.append(aj);
@@ -2259,6 +2317,7 @@ $('entCopier').addEventListener('click', () => {
   entChoisi = null; entUidAttendu = null; entCopie = true;
   $('entChoisi').style.display = 'none'; $('entClient').style.display = ''; $('entClient').value = '';
   $('entCarnetBloc').style.display = 'none'; $('entQuestBloc').style.display = 'none'; $('entBrBarre').style.display = 'none';
+  marquerClientEnt();
   sauverBrEnt();
   annoncerCopieEnt(nomSource);
   $('ancreEnt').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2274,7 +2333,7 @@ $('entVider').addEventListener('click', () => {
 });
 $('entPlusSeance').addEventListener('click', () => {
   if (entSeances.length >= 7) { alert('7 séances au maximum.'); return; }
-  entSeances.push(seanceVide(entSeances.length)); entPicker = entSeances.length - 1;
+  entSeances.push(seanceVide(entSeances.length)); entPicker = entSeances.length - 1; entOuverte = entSeances[entPicker].id;
   sauverBrEnt(); dessinerEnt();
 });
 
