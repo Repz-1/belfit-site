@@ -51,6 +51,8 @@ export const auth = initializeAuth(app, {
 export const utilisateur = signal(null);
 export const authPrete = signal(false);
 export const sortieDemandee = signal(false);
+export const consentementRequis = signal(false);
+export const consentementVerifie = signal(true);
 const CLE_SORTIE = 'belfit_sortie';
 
 export const identite = computed(() => utilisateur.value ? utilisateur.value.uid : null);
@@ -83,6 +85,7 @@ onAuthStateChanged(auth, (u) => {
     oublierSortie();
     demanderConnexion.value = false;
     utilisateur.value = u;
+    verifierConsentementGoogle(u);
     authPrete.value = true;
     return;
   }
@@ -92,6 +95,8 @@ onAuthStateChanged(auth, (u) => {
     authPrete.value = true;
     return;
   }
+  consentementRequis.value = false;
+  consentementVerifie.value = true;
   utilisateur.value = null;
   authPrete.value = true;
 });
@@ -208,7 +213,8 @@ export async function inscription(email, mdp, prenom) {
       doc(getFirestore(app), 'users', cred.user.uid),
       {
         prenom: p,
-        consentRGPD: { accepte: true, date: new Date().toISOString(), version: '2026-07' },
+        consentRGPD: { accepte: true, date: new Date().toISOString(), version: '2.5', methode: 'email' },
+        consentSante: { accepte: true, date: new Date().toISOString(), version: '2.5' },
         mon_code_parrainage: genererCodeParrainage(),
       },
       { merge: true }
@@ -340,4 +346,122 @@ export async function rafraichirUtilisateur() {
     return true;
   }
   return false;
+}
+
+const URL_SUPPRIMER = 'https://europe-west1-repz-baf60.cloudfunctions.net/supprimerMonCompte';
+
+function estCompteGoogle(u) {
+  return !!(u && Array.isArray(u.providerData) && u.providerData.some((p) => p && p.providerId === 'google.com'));
+}
+
+/** Verifie qu'un compte Google a bien donne son consentement RGPD. */
+export async function verifierConsentementGoogle(u) {
+  if (!u || !estCompteGoogle(u)) {
+    consentementRequis.value = false;
+    consentementVerifie.value = true;
+    return;
+  }
+  const cle = 'belfit_rgpd_google_' + u.uid;
+  try {
+    if (localStorage.getItem(cle) === '1') {
+      consentementRequis.value = false;
+      consentementVerifie.value = true;
+      return;
+    }
+  } catch (e) {}
+  consentementVerifie.value = false;
+  try {
+    const { getFirestore, doc, getDoc } = await import('firebase/firestore');
+    const snap = await getDoc(doc(getFirestore(app), 'users', u.uid));
+    const ok = !!(snap.exists() && snap.data() && snap.data().consentRGPD && snap.data().consentRGPD.accepte === true);
+    if (ok) {
+      try { localStorage.setItem(cle, '1'); } catch (e) {}
+      consentementRequis.value = false;
+    } else {
+      consentementRequis.value = true;
+    }
+  } catch (e) {
+    // En cas d'echec reseau, on demande par prudence
+    consentementRequis.value = true;
+  }
+  consentementVerifie.value = true;
+}
+
+/** Enregistre la preuve de consentement lors de la premiere connexion Google. */
+export async function enregistrerConsentementGoogle() {
+  const u = auth.currentUser || utilisateur.value;
+  if (!u) return;
+  const maintenant = new Date().toISOString();
+  const prenom = String((u.displayName || '').split(' ')[0] || '').trim();
+  const { getFirestore, doc, setDoc } = await import('firebase/firestore');
+  await setDoc(
+    doc(getFirestore(app), 'users', u.uid),
+    {
+      ...(prenom ? { prenom } : {}),
+      consentRGPD: { accepte: true, date: maintenant, version: '2.5', methode: 'google' },
+      consentSante: { accepte: true, date: maintenant, version: '2.5' },
+    },
+    { merge: true }
+  );
+  try { localStorage.setItem('belfit_rgpd_google_' + u.uid, '1'); } catch (e) {}
+  consentementRequis.value = false;
+  consentementVerifie.value = true;
+}
+
+/** Retire le consentement sante et supprime les questionnaires/photos associes. */
+export async function retirerConsentementSante() {
+  const u = auth.currentUser || utilisateur.value;
+  if (!u) throw new Error('no_auth');
+  const maintenant = new Date().toISOString();
+  const { getFirestore, doc, setDoc, deleteDoc, deleteField } = await import('firebase/firestore');
+  const db = getFirestore(app);
+  await setDoc(
+    doc(db, 'users', u.uid),
+    {
+      consentSante: { accepte: false, retireLe: maintenant },
+      consentRGPD: { santeRetireLe: maintenant },
+      questionnaireCoach: deleteField(),
+      questionnaireEntrainement: deleteField(),
+      brouillonCoach: deleteField(),
+      brouillonEnt: deleteField(),
+    },
+    { merge: true }
+  );
+  try { await deleteDoc(doc(db, 'questionnairePhotos', u.uid)); } catch (e) {}
+  try {
+    ['plan', 'maj', 'entrainement'].forEach((tp) => localStorage.removeItem('belfit_qc_brouillon_' + tp + '_' + u.uid));
+    localStorage.removeItem('belfit_qe_photos_' + u.uid);
+    localStorage.removeItem('belfit_qc_dernier');
+  } catch (e) {}
+}
+
+/** Supprime le compte et toutes ses donnees cote serveur (Cloud Function) + nettoyage local. */
+export async function supprimerCompteServeur(lang) {
+  const u = auth.currentUser;
+  if (!u) { const e = new Error('no_auth'); e.code = 'no_auth'; throw e; }
+  const jeton = await u.getIdToken();
+  const r = await fetch(URL_SUPPRIMER, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${jeton}` },
+    body: JSON.stringify({ langue: lang || 'fr' }),
+  });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 403 && d.error === 'reauth') {
+    const e = new Error('reauth'); e.code = 'reauth'; throw e;
+  }
+  if (!r.ok || !d.ok) {
+    const e = new Error(d.error || 'erreur'); e.code = d.error || 'erreur'; throw e;
+  }
+  // Nettoyage complet des donnees locales de ce compte
+  try {
+    const uid = u.uid;
+    const cles = Object.keys(localStorage);
+    cles.forEach((k) => {
+      if (k.includes(uid) || k.startsWith('repz_') || k.startsWith('belfit_qc_') || k.startsWith('belfit_qe_') || k === 'belfit_v2_journal' || k === 'belfit_accord_inv') {
+        localStorage.removeItem(k);
+      }
+    });
+  } catch (e) {}
+  await deconnexion();
+  return d;
 }

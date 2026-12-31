@@ -13,6 +13,7 @@ import { Icone } from './IconesCoach.jsx';
 import { useRetour } from '../services/retour.js';
 import { profilBesoins, poidsCalcul } from '../store/journal.js';
 import { tq } from '../i18n/questionnaire.js';
+import { t } from '../i18n/index.js';
 import { PREMIER_PLAN, MISE_A_JOUR, CONSENTEMENTS, LIENS_LEGAUX, repondue, lisible, dateLisible, alerteSante, allergieGrave, optionsDe , optionsAliments } from '../data/questionnaire-coach.js';
 import { NOMS_ALIMENTS } from '../data/aliments.js';
 import { QUESTIONNAIRE_ENTRAINEMENT, CONSENTEMENTS_ENTRAINEMENT, alerteSanteEntrainement } from '../data/questionnaire-entrainement.js';
@@ -381,6 +382,8 @@ export function QuestionnaireCoach({ type, onFermer, onTermine, precedentes = nu
   // (maquette validee 27/09) : plus d'ecran separe par section.
   const [ouverte, setOuverte] = useState(() => { if (anciennes) return -1; const d = (b && Math.min(b.i || 0, sections.length)) || 0; return d >= sections.length ? -1 : d; });
   const [consent, setConsent] = useState(() => (b && b.consent) || {});
+  const [accordSante, setAccordSante] = useState(() => (b && b.accordSante && b.accordSante.accepte ? b.accordSante : null));
+  const [caseSante, setCaseSante] = useState(false);
   const [erreurs, setErreurs] = useState({});
   const [etatSauve, setEtatSauve] = useState('ok');     // ok | envoi | local
   const minuteur = useRef(null);
@@ -388,10 +391,12 @@ export function QuestionnaireCoach({ type, onFermer, onTermine, precedentes = nu
   const touche = useRef(false);
   useRetour(true, () => { if (vue === 'accueil') onFermer(); else setVue('accueil'); });
 
-  // Sauvegarde : appareil tout de suite, Firestore apres une pause.
+  // Sauvegarde : rien n'est enregistre (ni localement ni dans Firestore)
+  // tant que le consentement explicite sante n'a pas ete donne.
   useEffect(() => {
     if (premier.current) { premier.current = false; return; }
-    const bb = { rep, i, consent, majLe: new Date().toISOString() };
+    if (!accordSante || !accordSante.accepte) return;
+    const bb = { rep, i, consent, accordSante, majLe: new Date().toISOString() };
     try { localStorage.setItem(cleBrouillon(type), JSON.stringify(bb)); } catch (e) { /* Firestore prend le relais */ }
     setEtatSauve('envoi');
     clearTimeout(minuteur.current);
@@ -399,7 +404,7 @@ export function QuestionnaireCoach({ type, onFermer, onTermine, precedentes = nu
       sauverAvecDelai(type, bb).then(ok => setEtatSauve(ok ? 'ok' : 'local')).catch(() => setEtatSauve('local'));
     }, 1000);
     return () => clearTimeout(minuteur.current);
-  }, [rep, i, consent]);
+  }, [rep, i, consent, accordSante]);
 
   // Brouillon Firestore arrive apres l'ouverture (2e appareil).
   const distant = ENT(type) ? null : dossierCoach.value.brouillon;
@@ -447,6 +452,42 @@ export function QuestionnaireCoach({ type, onFermer, onTermine, precedentes = nu
   const Segments = ({ jusque }) => (
     <div class="qc-seg">{sections.map((s, k) => <i class={k < jusque ? 'f' : k === jusque ? 'c' : ''} />)}</div>
   );
+
+  // ----- Consentement explicite sante AVANT la premiere question (RGPD art. 9) -----
+  if (!accordSante || !accordSante.accepte) {
+    const partsSante = t('qc_sante_case').split('{link}');
+    return (
+      <div class="pg-coach pg-qc">
+        <Entete sansBandeau retour={onFermer} />
+        <div class="qc-haut"><span class="qc-sur">{tq(ENT(type) ? 'COACHING ENTRAÎNEMENT' : type === 'maj' ? 'MOIS SUIVANT' : 'PAIEMENT REÇU')}</span></div>
+        <h1 class="qc-titre qc-titre--accueil">{t('qc_sante_titre')}</h1>
+        <div class="qc-carte" style={{ padding: '18px' }}>
+          <p style={{ fontSize: '14px', lineHeight: '1.6', color: '#374151', margin: '0 0 16px' }}>
+            {t('qc_sante_intro')}
+          </p>
+          <label class="qc-consent" style={{ marginBottom: '16px' }}>
+            <input type="checkbox" checked={caseSante} onChange={e => setCaseSante(e.currentTarget.checked)} />
+            <span>
+              {partsSante[0]}
+              <a href={LIENS_LEGAUX.confidentialite} target="_blank" rel="noopener" style={{ color: '#9A6B00', fontWeight: 600 }}>{t('privacy_policy')}</a>
+              {partsSante[1] || ''}
+            </span>
+          </label>
+          <button
+            type="button"
+            class={'qc-cta' + (!caseSante ? ' qc-cta--gris' : '')}
+            disabled={!caseSante}
+            onClick={() => {
+              const preuve = { accepte: true, date: new Date().toISOString(), version: '2.5' };
+              setAccordSante(preuve);
+            }}
+          >
+            {t('qc_sante_btn')}
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   // ----- Accueil : les sections, celle en cours ouverte -----
   if (vue === 'accueil') {
@@ -532,7 +573,7 @@ export function QuestionnaireCoach({ type, onFermer, onTermine, precedentes = nu
           })}
         </div>
         <button class={'qc-cta' + (manqueK.length ? ' qc-cta--gris' : '')} disabled={manqueK.length > 0}
-          onClick={() => { if (!manqueK.length) onTermine(nettoyer(), alerteDe(type, rep), { allergieGrave: ENT(type) ? false : allergieGrave(rep), consentements: consent }); }}>{tq('Envoyer à mon coach')}</button>
+          onClick={() => { if (!manqueK.length) onTermine(nettoyer(), alerteDe(type, rep), { allergieGrave: ENT(type) ? false : allergieGrave(rep), consentements: { ...consent, santePrealable: accordSante } }); }}>{tq('Envoyer à mon coach')}</button>
         <p class="qc-note">{tq(ENT(type) ? "Ton coach te renverra ton programme d'entraînement dans l'app." : "Tu recevras ton plan dans l'app et par e-mail.")}</p>
       </div>
     );

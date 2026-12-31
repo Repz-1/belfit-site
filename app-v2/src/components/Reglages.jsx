@@ -6,7 +6,7 @@ import { definirPrenom } from '../store/perso.js';
 import { useState, useEffect } from 'preact/hooks';
 import { Component } from 'preact';
 import { t, langue as langueApp, setLangue } from '../i18n/index.js';
-import { utilisateur, auth, app, deconnexion } from '../services/firebase.js';
+import { utilisateur, auth, app, deconnexion, supprimerCompteServeur, retirerConsentementSante } from '../services/firebase.js';
 import { estPremium } from './PremiumPage.jsx';
 import { ongletActif } from './BottomNav.jsx';
 import { Entete } from './Entete.jsx';
@@ -76,6 +76,8 @@ function EcranCompte({ retour }) {
   const [garde, setGarde] = useState(false);
   const [mdpEnvoye, setMdpEnvoye] = useState(false);
   const [confirmeSuppr, setConfirmeSuppr] = useState(false);
+  const [suppressionEnCours, setSuppressionEnCours] = useState(false);
+  const [erreurSuppr, setErreurSuppr] = useState('');
 
   useEffect(() => {
     try {
@@ -148,18 +150,24 @@ function EcranCompte({ retour }) {
         {mdpEnvoye && <p class="rg-note">{t('acc_pwd_sent')}</p>}
 
         {confirmeSuppr && (
-          <div class="rg-modale" onClick={(e) => { if (e.target === e.currentTarget) setConfirmeSuppr(false); }}>
+          <div class="rg-modale" onClick={(e) => { if (e.target === e.currentTarget && !suppressionEnCours) { setConfirmeSuppr(false); setErreurSuppr(''); } }}>
             <div class="rg-modale-boite">
               <h3>{t('del_title')}</h3>
               <p>{t('del_body')}</p>
-              <button class="rg-principal rg-principal--danger" onClick={() => {
-                const c = auth.currentUser;
-                if (!c) return;
-                c.delete()
-                  .then(() => { window.location.href = '/v2/?logout=1'; })
-                  .catch(() => { setConfirmeSuppr(false); });
-              }}>{t('del_confirm')}</button>
-              <button class="rg-lien" onClick={() => setConfirmeSuppr(false)}>{t('cancel')}</button>
+              {erreurSuppr && <p class="rg-note" role="alert" style={{ color: '#DE2F14', marginBottom: '10px' }}>{erreurSuppr}</p>}
+              <button class="rg-principal rg-principal--danger" disabled={suppressionEnCours} onClick={async () => {
+                if (suppressionEnCours) return;
+                setSuppressionEnCours(true);
+                setErreurSuppr('');
+                try {
+                  await supprimerCompteServeur(langueApp.value);
+                  window.location.href = '/v2/?logout=1';
+                } catch (err) {
+                  setErreurSuppr(err && err.code === 'reauth' ? t('js_reauth') : t('del_err'));
+                  setSuppressionEnCours(false);
+                }
+              }}>{suppressionEnCours ? t('del_en_cours') : t('del_yes')}</button>
+              <button class="rg-lien" disabled={suppressionEnCours} onClick={() => { setConfirmeSuppr(false); setErreurSuppr(''); }}>{t('cancel')}</button>
             </div>
           </div>
         )}
@@ -369,6 +377,10 @@ export function Reglages() {
   const prem = estPremium.value;
   const [lg, setLg] = useState(langueApp.value);
   const [confirmeSortie, setConfirmeSortie] = useState(false);
+  const [confirmeRetraitSante, setConfirmeRetraitSante] = useState(false);
+  const [retraitEnCours, setRetraitEnCours] = useState(false);
+  const [msgRetraitSante, setMsgRetraitSante] = useState('');
+  const [errRetraitSante, setErrRetraitSante] = useState('');
   // 29/11 : anciennes bascules « pesee / coach » (jamais lues) retirees.
 
   const auMenu = () => { vueReglages.value = 'menu'; };
@@ -408,7 +420,10 @@ export function Reglages() {
                   onClick={() => { vueReglages.value = 'compte'; }} />
           <Rangee titre={t('set_sub')} sous={t('abo_sous')}
                   onClick={() => { vueReglages.value = 'abonnement'; }} />
+          <Rangee titre={t('set_health_withdraw')} sous={t('set_health_withdraw_sub')}
+                  onClick={() => { setErrRetraitSante(''); setConfirmeRetraitSante(true); }} />
         </div>
+        {msgRetraitSante && <p class="rg-note" role="status" style={{ marginTop: '8px', color: '#1F6B48' }}>{msgRetraitSante}</p>}
 
         {/* La silhouette se reglait sous « Parametres du compte », un
             cran plus bas : Raci ne l'y trouvait pas. Elle remonte au
@@ -478,6 +493,8 @@ export function Reglages() {
           {!APP_ANDROID && <CodeAcces />}
           {!APP_ANDROID && <Rangee titre={t('set_coach_cgv')} href="https://www.belfit.be/cgv.html" />}
           <Rangee titre={t('set_privacy')} href="https://www.belfit.be/confidentialite.html" />
+          <Rangee titre={t('set_cookies')} sous={t('set_cookies_sub')}
+                  onClick={() => { if (typeof window !== 'undefined' && typeof window.belfitGererCookies === 'function') window.belfitGererCookies(); }} />
         </div>
 
         <p class="rg-version">{t('set_ver')} {VERSION_APP}</p>
@@ -490,6 +507,30 @@ export function Reglages() {
           <button class="rg-connexion" onClick={() => { demanderConnexion.value = true; }}>
             {t('set_login')}
           </button>
+        )}
+
+        {confirmeRetraitSante && (
+          <div class="rg-modale" onClick={(e) => { if (e.target === e.currentTarget && !retraitEnCours) setConfirmeRetraitSante(false); }}>
+            <div class="rg-modale-boite">
+              <h3>{t('hw_title')}</h3>
+              <p>{t('hw_body')}</p>
+              {errRetraitSante && <p class="rg-note" role="alert" style={{ color: '#DE2F14', marginBottom: '10px' }}>{errRetraitSante}</p>}
+              <button class="rg-principal rg-principal--danger" disabled={retraitEnCours} onClick={async () => {
+                if (retraitEnCours) return;
+                setRetraitEnCours(true);
+                setErrRetraitSante('');
+                try {
+                  await retirerConsentementSante();
+                  setConfirmeRetraitSante(false);
+                  setMsgRetraitSante(t('hw_done'));
+                } catch (err) {
+                  setErrRetraitSante(t('hw_err'));
+                }
+                setRetraitEnCours(false);
+              }}>{retraitEnCours ? t('hw_en_cours') : t('hw_confirm')}</button>
+              <button class="rg-lien" disabled={retraitEnCours} onClick={() => setConfirmeRetraitSante(false)}>{t('cancel')}</button>
+            </div>
+          </div>
         )}
 
         {/* Deconnexion confirmee (23/09) : elle efface le journal

@@ -1,74 +1,151 @@
-/* Mesure d'audience — Google Analytics 4, Consent Mode v2.
-   Aucun cookie de mesure tant que la personne n'a pas accepte.
+/* Mesure d'audience — Google Analytics 4.
+   Aucun chargement ni aucun envoi vers Google avant que la personne
+   n'ait clique sur « Accepter », ni apres « Refuser ».
    Pas de publicite : ad_storage, ad_user_data et ad_personalization
-   restent refuses. Le choix est memorise sur cet appareil. */
+   restent toujours refuses. Le choix est modifiable a tout moment via
+   window.belfitGererCookies() ou un lien [data-gerer-cookies]. */
 (function () {
   var ID = 'G-09CRELHCFP';
   var CLE = 'belfit_analytics';
+  var gaCharge = false;
+  var bandeauActif = null;
 
-  window.dataLayer = window.dataLayer || [];
-  function gtag() { window.dataLayer.push(arguments); }
-  window.gtag = gtag;
-
-  // Avant le chargement de gtag.js. Sans ce defaut, la bibliotheque
-  // deposerait des cookies des le premier affichage.
-  gtag('consent', 'default', {
-    analytics_storage: 'denied',
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-    wait_for_update: 500
-  });
-
-  var choix = null;
-  try { choix = localStorage.getItem(CLE); } catch (e) { choix = null; }
-  if (choix === 'accepte') {
-    gtag('consent', 'update', { analytics_storage: 'granted' });
+  function lireChoix() {
+    try { return localStorage.getItem(CLE); } catch (e) { return null; }
   }
-
-  if (!document || typeof document.createElement !== 'function' || !document.head) return;
-
-  var chargeur = document.createElement('script');
-  chargeur.async = true;
-  chargeur.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
-  document.head.appendChild(chargeur);
-  gtag('js', new Date());
-  gtag('config', ID);
-
-  if (choix === 'accepte' || choix === 'refuse') return;
-
   function memoriser(valeur) {
     try { localStorage.setItem(CLE, valeur); } catch (e) {}
   }
 
-  function retirer(bandeau) {
-    if (bandeau && bandeau.parentNode) bandeau.parentNode.removeChild(bandeau);
+  function effacerCookiesGA() {
+    try {
+      var cookies = document.cookie ? document.cookie.split(';') : [];
+      var host = location.hostname || '';
+      var domaines = ['', host];
+      var parts = host.split('.');
+      if (parts.length >= 2) domaines.push('.' + parts.slice(-2).join('.'));
+      if (host) domaines.push('.' + host);
+      for (var i = 0; i < cookies.length; i++) {
+        var nom = cookies[i].split('=')[0].trim();
+        if (nom === '_ga' || nom.indexOf('_ga_') === 0 || nom === '_gid') {
+          for (var j = 0; j < domaines.length; j++) {
+            var d = domaines[j] ? ';domain=' + domaines[j] : '';
+            document.cookie = nom + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + d;
+          }
+        }
+      }
+    } catch (e) {}
   }
 
-  // 20/11 : bandeau en fr / en / nl. Langue choisie sur le site (repz_lang),
-  // puis dans l'app (belfit_v2_langue), puis celle du navigateur.
+  function chargerGA() {
+    window['ga-disable-' + ID] = false;
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== 'function') {
+      window.gtag = function () { window.dataLayer.push(arguments); };
+    }
+    if (gaCharge) {
+      window.gtag('consent', 'update', {
+        analytics_storage: 'granted',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      return;
+    }
+    if (!document || typeof document.createElement !== 'function' || !document.head) return;
+    gaCharge = true;
+    window.gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    var chargeur = document.createElement('script');
+    chargeur.async = true;
+    chargeur.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(chargeur);
+    window.gtag('js', new Date());
+    window.gtag('config', ID);
+  }
+
+  function couperGA() {
+    window['ga-disable-' + ID] = true;
+    if (typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+    }
+    effacerCookiesGA();
+  }
+
+  var choixInitial = lireChoix();
+  if (choixInitial === 'accepte') {
+    chargerGA();
+  }
+
   var TEXTES = {
-    fr: { titre: 'Mesure d\u2019audience', txt: 'BelFit mesure l\u2019audience du site seulement si tu es d\u2019accord. Pas de publicit\u00e9.', lien: 'Politique de confidentialit\u00e9', non: 'Refuser', oui: 'Accepter' },
-    en: { titre: 'Audience measurement', txt: 'BelFit measures site traffic only if you agree. No advertising.', lien: 'Privacy policy', non: 'Decline', oui: 'Accept' },
-    nl: { titre: 'Bezoekersmeting', txt: 'BelFit meet het bezoek aan de site enkel als je akkoord gaat. Geen reclame.', lien: 'Privacybeleid', non: 'Weigeren', oui: 'Aanvaarden' }
+    fr: {
+      titre: 'Mesure d’audience',
+      txt: 'BelFit mesure l’audience du site seulement si tu es d’accord. Rien n’est envoyé à Google avant ton choix. Pas de publicité.',
+      lien: 'Politique de confidentialité',
+      non: 'Refuser',
+      oui: 'Accepter',
+      etat_oui: 'Choix actuel : accepté.',
+      etat_non: 'Choix actuel : refusé.'
+    },
+    en: {
+      titre: 'Audience measurement',
+      txt: 'BelFit measures site traffic only if you agree. Nothing is sent to Google before your choice. No advertising.',
+      lien: 'Privacy policy',
+      non: 'Decline',
+      oui: 'Accept',
+      etat_oui: 'Current choice: accepted.',
+      etat_non: 'Current choice: declined.'
+    },
+    nl: {
+      titre: 'Bezoekersmeting',
+      txt: 'BelFit meet het bezoek aan de site enkel als je akkoord gaat. Er wordt niets naar Google gestuurd voor jouw keuze. Geen reclame.',
+      lien: 'Privacybeleid',
+      non: 'Weigeren',
+      oui: 'Aanvaarden',
+      etat_oui: 'Huidige keuze: aanvaard.',
+      etat_non: 'Huidige keuze: geweigerd.'
+    }
   };
+
   function langue() {
     var l = '';
-    try { l = localStorage.getItem('repz_lang') || localStorage.getItem('belfit_v2_langue') || ''; } catch (e) {}
-    if (!l) l = (navigator.language || 'fr');
+    try { l = localStorage.getItem('belfit_v2_langue') || localStorage.getItem('repz_lang') || ''; } catch (e) {}
+    if (!l) l = (document && document.documentElement && document.documentElement.lang) || (navigator.language || 'fr');
     l = String(l).slice(0, 2).toLowerCase();
     return TEXTES[l] ? l : 'fr';
   }
 
-  function afficher() {
+  function retirer() {
+    if (bandeauActif && bandeauActif.parentNode) {
+      bandeauActif.parentNode.removeChild(bandeauActif);
+    }
+    bandeauActif = null;
+  }
+
+  function afficher(forcer) {
     if (!document.body) return;
+    var c = lireChoix();
+    if (!forcer && (c === 'accepte' || c === 'refuse')) return;
+    retirer();
     var bandeau = document.createElement('div');
     bandeau.className = 'bf-analytics';
     bandeau.setAttribute('role', 'dialog');
     var T = TEXTES[langue()];
     bandeau.setAttribute('aria-label', T.titre);
+    var etat = forcer && (c === 'accepte' || c === 'refuse')
+      ? '<span class="bf-analytics-etat">' + (c === 'accepte' ? T.etat_oui : T.etat_non) + '</span> '
+      : '';
     bandeau.innerHTML =
-      '<p>' + T.txt + ' <a href="/confidentialite.html">' + T.lien + '</a></p>' +
+      '<p>' + etat + T.txt + ' <a href="/confidentialite.html">' + T.lien + '</a></p>' +
       '<div class="bf-analytics-actions">' +
       '<button type="button" data-choix="refuse">' + T.non + '</button>' +
       '<button type="button" data-choix="accepte">' + T.oui + '</button>' +
@@ -77,30 +154,55 @@
       var bouton = e.target && e.target.getAttribute && e.target.getAttribute('data-choix');
       if (bouton === 'accepte') {
         memoriser('accepte');
-        gtag('consent', 'update', { analytics_storage: 'granted' });
-        retirer(bandeau);
+        retirer();
+        chargerGA();
       } else if (bouton === 'refuse') {
         memoriser('refuse');
-        retirer(bandeau);
+        retirer();
+        couperGA();
       }
     });
+    bandeauActif = bandeau;
     document.body.appendChild(bandeau);
   }
 
-  if (document.body) afficher();
-  else document.addEventListener('DOMContentLoaded', afficher);
+  window.belfitGererCookies = function () {
+    afficher(true);
+  };
 
+  if (document && typeof document.addEventListener === 'function') document.addEventListener('click', function (e) {
+    var cible = e.target && e.target.closest ? e.target.closest('[data-gerer-cookies]') : null;
+    if (cible) {
+      e.preventDefault();
+      afficher(true);
+    }
+  });
+
+  try {
+    window.addEventListener('langchange', function () {
+      if (bandeauActif) afficher(true);
+    });
+  } catch (e) {}
+
+  if (choixInitial !== 'accepte' && choixInitial !== 'refuse') {
+    if (document.body) afficher(false);
+    else document.addEventListener('DOMContentLoaded', function () { afficher(false); });
+  }
+
+  if (!document || typeof document.createElement !== 'function') return;
   var style = document.createElement('style');
   style.textContent =
-    '.bf-analytics{position:fixed;z-index:90;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));' +
+    '.bf-analytics{position:fixed;z-index:9999;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));' +
     'max-width:520px;margin:0 auto;background:#fff;color:#16130F;border:1px solid rgba(22,19,15,.08);' +
-    'border-radius:16px;box-shadow:0 8px 32px rgba(22,19,15,.12);padding:14px 14px 12px;' +
+    'border-radius:16px;box-shadow:0 8px 32px rgba(22,19,15,.16);padding:14px 14px 12px;' +
     'font-family:Satoshi,Manrope,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}' +
     '.bf-analytics p{margin:0 0 12px;font-size:13.5px;line-height:1.45;font-weight:500}' +
+    '.bf-analytics-etat{font-weight:700;color:#8F6200}' +
     '.bf-analytics a{color:#8F6200;font-weight:700}' +
     '.bf-analytics-actions{display:flex;gap:8px;justify-content:flex-end}' +
     '.bf-analytics button{font:inherit;font-size:14px;font-weight:700;border-radius:12px;padding:10px 14px;cursor:pointer}' +
     '.bf-analytics button[data-choix="refuse"]{background:#fff;color:#16130F;border:1.5px solid rgba(22,19,15,.16)}' +
     '.bf-analytics button[data-choix="accepte"]{background:#F8CF01;color:#16130F;border:0}';
-  document.head.appendChild(style);
+  if (document.head) document.head.appendChild(style);
+  else document.addEventListener('DOMContentLoaded', function () { if (document.head) document.head.appendChild(style); });
 })();
