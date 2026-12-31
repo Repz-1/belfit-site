@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <script src="/analytics.js"></script>
-<script src="/i18n-strings.js?v=46"></script>
+<script src="/i18n-strings.js?v=47"></script>
 <script src="/i18n.js?v=5"></script>
   <meta charset="utf-8">
   <meta property="og:type" content="website">
@@ -693,12 +693,6 @@
     }
 
     .eyebrow-plus { color: var(--accent); }
-    .train-grid { display: grid; gap: 0.9rem; grid-template-columns: 1fr 1fr; }
-    @media (min-width: 768px) { .train-grid { grid-template-columns: repeat(4, 1fr); } }
-    .train-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem; box-shadow: var(--shadow); }
-    .train-ico { font-size: 1.6rem; display: block; margin-bottom: 0.4rem; }
-    .train-item h3 { font-size: 1rem; margin: 0 0 0.3rem; }
-    .train-item p { font-size: 0.88rem; color: var(--text-muted); margin: 0; }
     .cm-fond { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 1rem;
       background: rgba(22,19,15,0.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .22s ease; }
     .cm-fond[hidden] { display: none; }
@@ -789,7 +783,6 @@
               <li>Questionnaire dans l’application</li>
               <li>Livraison sous 48&nbsp;h (formulaire sous 7&nbsp;jours)</li>
               <li>Accès à l’app BelFit</li>
-              <li><strong>+ Entraînement offert</strong> dans l’app</li>
             </ul>
             <a class="btn btn-accent" href="/v2/">Commencer, 80&nbsp;€</a>
           </article>
@@ -823,22 +816,6 @@
       </div>
     </section>
 
-
-    <section data-i18n-html="ix_entrainement" id="entrainement">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-label">Entraînement</p>
-          <h2 class="section-title">L’entraînement, c’est offert</h2>
-          <p class="section-intro">Dans l’app BelFit, l’onglet «&nbsp;S’entraîner&nbsp;» est <strong>gratuit</strong>.</p>
-        </div>
-        <div class="train-grid">
-          <div class="train-item"><span class="train-ico" aria-hidden="true">📋</span><h3>Des programmes prêts</h3><p>Choisissez un programme (haut/bas du corps, push/pull…) et placez vos séances dans le calendrier.</p></div>
-          <div class="train-item"><span class="train-ico" aria-hidden="true">🏋️</span><h3>Séances guidées</h3><p>Exercices expliqués en images, séries, répétitions et minuteur de repos.</p></div>
-          <div class="train-item"><span class="train-ico" aria-hidden="true">⚡</span><h3>Séance libre</h3><p>Composez votre séance vous-même, exercice par exercice.</p></div>
-          <div class="train-item"><span class="train-ico" aria-hidden="true">🏠</span><h3>Selon votre matériel</h3><p>Salle ou maison&nbsp;: filtrez les exercices selon le matériel que vous avez.</p></div>
-        </div>
-      </div>
-    </section>
 
     <section data-i18n-html="ix_processus" id="processus">
       <div class="wrap">
