@@ -10,3 +10,5 @@ Object.assign(exports, require("./reduction-admin"));
 exports.envoyerContact = require("./contact").envoyerContact;
 // Alertes coach (01/11, OK Raci) : e-mail a contact@belfit.be au questionnaire envoye.
 exports.signalerQuestionnaire = require("./alertes-coach").signalerQuestionnaire;
+// Suppression complete d'un compte + e-mail de confirmation (RGPD).
+exports.supprimerMonCompte = require("./suppression-compte").supprimerMonCompte;

@@ -9,6 +9,7 @@ import { paiementOuvert, modeTest, retourPaiement, payerMollie, reduction, verif
 import { getApps } from 'firebase/app';
 import { BelfitPlus, chargerProgramme, programme, programmeCharge, progOuvert, dossierCoach } from './BelfitPlus.jsx';
 import { QuestionnaireCoach, effacerBrouillon } from './QuestionnaireCoach.jsx';
+import { CONSENTEMENTS } from '../data/questionnaire-coach.js';
 import { Entete } from './Entete.jsx';
 import { PlanEnPreparation } from './PlanEnPreparation.jsx';
 import '../styles/coach-page.css';
@@ -95,6 +96,7 @@ function urlPaiement(lien, type) {
 // Les reponses partent dans la fiche du client (users/{uid}), la ou
 // le coach depose deja les plans. Une copie reste sur l'appareil.
 function envoyerQuestionnaire(type, reponses, alerte, extra = {}) {
+  if (!CONSENTEMENTS.filter(c => c.requis).every(c => extra.consentements && extra.consentements[c.id] === true)) return Promise.resolve();
   const q = { type, reponses, alerteSante: !!alerte, allergieGrave: !!extra.allergieGrave,
     consentements: extra.consentements || {}, envoyeLe: new Date().toISOString() };
   try { localStorage.setItem('belfit_qc_dernier', JSON.stringify({ ...q, uid: (utilisateur.value || {}).uid || null })); } catch (e) { /* rien */ }

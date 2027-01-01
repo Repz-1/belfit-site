@@ -95,7 +95,7 @@ export const CONSENTEMENTS_ENTRAINEMENT = [
   { id: 'e2', requis: true,
     texte: "Je comprends que ce n'est pas un avis médical. Je signale toute douleur, blessure ou contre-indication, et j'arrête un exercice qui fait mal." },
   { id: 'e3', requis: true, liens: [['CGV', 'cgv']],
-    texte: "Je demande à recevoir mon programme tout de suite. Une fois livré, je perds mon droit de rétractation de 14 jours." },
+    texte: "Je souhaite recevoir mon plan dès qu'il est prêt. J'ai compris qu'une fois reçu, il n'est plus remboursable." },
 ];
 
 /** Un point de sante a voir avant de programmer (badge chez le coach + conseil au client). */

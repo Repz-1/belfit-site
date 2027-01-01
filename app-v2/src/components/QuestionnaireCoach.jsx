@@ -1,11 +1,10 @@
 // Questionnaire du plan coach — v2 (26/09, maquettes validees par Raci).
 // Suit sa banque de questions, section par section : accueil avec la
 // liste des sections, une section par ecran, recapitulatif avec les
-// consentements, puis envoi. Brouillon garde sur l'appareil ET dans
-// Firestore : le client reprend la ou il s'est arrete, sur n'importe
-// quel appareil.
+// consentements, puis envoi. Brouillon garde uniquement sur l'appareil.
+// Les reponses et photos partent dans Firestore seulement apres l'accord
+// donne a la fin du questionnaire et le clic sur « Envoyer a mon coach ».
 import { useState, useEffect, useRef } from 'preact/hooks';
-import { getApps } from 'firebase/app';
 import { utilisateur } from '../services/firebase.js';
 import { dossierCoach } from './BelfitPlus.jsx';
 import { Entete } from './Entete.jsx';
@@ -19,13 +18,11 @@ import { QUESTIONNAIRE_ENTRAINEMENT, CONSENTEMENTS_ENTRAINEMENT, alerteSanteEntr
 import { photosQuestionnaire, reduirePhoto, poserPhoto, chargerPhotos } from '../services/photos-questionnaire.js';
 
 // 23/11 : meme moteur pour le coaching ENTRAINEMENT (type 'entrainement') :
-// ses questions, ses accords, son alerte sante et ses textes. Brouillon distant
-// dans un champ a part (brouillonEnt) pour ne pas ecraser celui de l'alimentation.
+// ses questions, ses accords, son alerte sante et ses textes.
 const ENT = (type) => type === 'entrainement';
 const sectionsDe = (type) => ENT(type) ? QUESTIONNAIRE_ENTRAINEMENT : type === 'maj' ? MISE_A_JOUR : PREMIER_PLAN;
 const accordsDe = (type) => ENT(type) ? CONSENTEMENTS_ENTRAINEMENT : CONSENTEMENTS;
 const alerteDe = (type, r) => ENT(type) ? alerteSanteEntrainement(r) : alerteSante(r);
-const champBrouillon = (type) => ENT(type) ? 'brouillonEnt' : 'brouillonCoach';
 
 // Par compte (27/09) : un autre compte sur le meme appareil ne reprend
 // pas le brouillon du precedent.
@@ -77,23 +74,10 @@ function lireBrouillon(type) {
   let local = null;
   try { const b = JSON.parse(localStorage.getItem(cleBrouillon(type))); if (b && b.rep) local = b; }
   catch (e) { /* brouillon illisible : on repart de zero */ }
-  const d = ENT(type) ? null : dossierCoach.value.brouillon;   // entrainement : copie de l'appareil + Firestore (brouillonEnt)
+  const d = ENT(type) ? null : dossierCoach.value.brouillon;   // anciens brouillons en ligne : lecture seule
   const distant = d && d.type === type && d.rep ? d : null;
   if (local && distant) return (distant.majLe || '') > (local.majLe || '') ? distant : local;
   return local || distant;
-}
-
-function sauverDistant(type, b) {
-  const u = utilisateur.value;
-  if (!u || !getApps().length) return Promise.resolve(false);
-  return import('firebase/firestore').then(({ getFirestore, doc, setDoc }) =>
-    setDoc(doc(getFirestore(getApps()[0]), 'users', u.uid), { [champBrouillon(type)]: { type, ...b } }, { merge: true }))
-    .then(() => true);
-}
-// Hors reseau, la promesse Firestore attend le serveur : au bout de
-// 5 s, on dit la verite, « garde sur ce telephone ».
-function sauverAvecDelai(type, b) {
-  return Promise.race([sauverDistant(type, b), new Promise(r => setTimeout(() => r(false), 5000))]);
 }
 
 export function effacerBrouillon(type) {
@@ -259,8 +243,8 @@ function ChampPhotos({ q, r, maj }) {
   };
   const choisir = (k, f) => {
     if (!f) return;
-    setEtat(tq('Envoi de la photo…'));
-    reduirePhoto(f).then(d => poserPhoto(k, d)).then(ok => { majListe(k, true); setEtat(ok ? '' : tq('Photo gardée sur ce téléphone')); })
+    setEtat('');
+    reduirePhoto(f).then(d => poserPhoto(k, d)).then(() => { majListe(k, true); setEtat(tq('Photo gardée sur ce téléphone')); })
       .catch(() => setEtat(tq('Photo illisible ou trop grande. Essaie une autre.')));
   };
   return (
@@ -382,23 +366,20 @@ export function QuestionnaireCoach({ type, onFermer, onTermine, precedentes = nu
   const [ouverte, setOuverte] = useState(() => { if (anciennes) return -1; const d = (b && Math.min(b.i || 0, sections.length)) || 0; return d >= sections.length ? -1 : d; });
   const [consent, setConsent] = useState(() => (b && b.consent) || {});
   const [erreurs, setErreurs] = useState({});
-  const [etatSauve, setEtatSauve] = useState('ok');     // ok | envoi | local
-  const minuteur = useRef(null);
+  const [etatSauve, setEtatSauve] = useState(() => b ? 'local' : 'vide');
   const premier = useRef(true);
+  const envoye = useRef(false);
   const touche = useRef(false);
   useRetour(true, () => { if (vue === 'accueil') onFermer(); else setVue('accueil'); });
 
-  // Sauvegarde : appareil tout de suite, Firestore apres une pause.
+  // Sauvegarde uniquement sur l'appareil, meme apres avoir coche les accords.
+  // Seul le bouton d'envoi du recapitulatif transmet les reponses en ligne.
   useEffect(() => {
     if (premier.current) { premier.current = false; return; }
+    if (envoye.current) return;
     const bb = { rep, i, consent, majLe: new Date().toISOString() };
-    try { localStorage.setItem(cleBrouillon(type), JSON.stringify(bb)); } catch (e) { /* Firestore prend le relais */ }
-    setEtatSauve('envoi');
-    clearTimeout(minuteur.current);
-    minuteur.current = setTimeout(() => {
-      sauverAvecDelai(type, bb).then(ok => setEtatSauve(ok ? 'ok' : 'local')).catch(() => setEtatSauve('local'));
-    }, 1000);
-    return () => clearTimeout(minuteur.current);
+    try { localStorage.setItem(cleBrouillon(type), JSON.stringify(bb)); setEtatSauve('local'); }
+    catch (e) { setEtatSauve('erreur'); }
   }, [rep, i, consent]);
 
   // Brouillon Firestore arrive apres l'ouverture (2e appareil).
@@ -438,10 +419,9 @@ export function QuestionnaireCoach({ type, onFermer, onTermine, precedentes = nu
     sections.forEach(s => visibles(s).forEach(q => { if (rep[q.id]) out[q.id] = { ...rep[q.id], texte: lisible(q, rep[q.id]), section: s.nom, question: q.label }; }));
     return out;
   };
-  const Sauve = () => (
-    <span class={'qc-sauve qc-sauve--' + etatSauve}>
-      {etatSauve === 'ok' && <Icone nom="cloud-check" taille={15} />}
-      {tq(etatSauve === 'envoi' ? 'Enregistrement…' : etatSauve === 'local' ? 'Gardé sur ce téléphone' : 'Enregistré')}
+  const Sauve = () => etatSauve === 'erreur' || etatSauve === 'vide' ? null : (
+    <span class="qc-sauve qc-sauve--local">
+      {tq('Gardé sur ce téléphone')}
     </span>
   );
   const Segments = ({ jusque }) => (
@@ -532,7 +512,7 @@ export function QuestionnaireCoach({ type, onFermer, onTermine, precedentes = nu
           })}
         </div>
         <button class={'qc-cta' + (manqueK.length ? ' qc-cta--gris' : '')} disabled={manqueK.length > 0}
-          onClick={() => { if (!manqueK.length) onTermine(nettoyer(), alerteDe(type, rep), { allergieGrave: ENT(type) ? false : allergieGrave(rep), consentements: consent }); }}>{tq('Envoyer à mon coach')}</button>
+          onClick={() => { if (!manqueK.length && CONSENTS.filter(c => c.requis).every(c => consent[c.id] === true)) { envoye.current = true; onTermine(nettoyer(), alerteDe(type, rep), { allergieGrave: ENT(type) ? false : allergieGrave(rep), consentements: consent }); } }}>{tq('Envoyer à mon coach')}</button>
         <p class="qc-note">{tq(ENT(type) ? "Ton coach te renverra ton programme d'entraînement dans l'app." : "Tu recevras ton plan dans l'app et par e-mail.")}</p>
       </div>
     );

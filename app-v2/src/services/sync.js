@@ -1,4 +1,4 @@
-import { auth } from './firebase.js';
+import { auth, consentementRequis } from './firebase.js';
 import { initializeApp, getApps } from 'firebase/app';
 import { effect } from '@preact/signals';
 import { lectureSeule, cloudNutritionPermis, sansNutrition } from '../store/acces-nutrition.js';
@@ -160,7 +160,7 @@ export function sauvegarder(uid, champsPartiels) {
   if (!ecritureAutorisee(uid, uidEtat, cloudLu)) { if (uid === uidEtat) envoiEnAttente = true; return; }
   const instantane = { ...etatComplet, ts: Date.now() };
   try { localStorage.setItem(cleLocale(uid), JSON.stringify(instantane)); } catch (e) {}
-  if (uid === UID_INVITE) return; // pas de cloud pour un invite
+  if (uid === UID_INVITE || consentementRequis.value) return; // pas de cloud pour un invite ou sans consentement
   // Debounce : on n'envoie au cloud qu'apres 2s de calme (groupe les frappes)
   clearTimeout(timerEnvoi);
   timerEnvoi = setTimeout(() => {

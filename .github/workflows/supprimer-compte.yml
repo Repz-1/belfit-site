@@ -51,7 +51,7 @@ jobs:
       - name: Suppression (journal sans adresse ni uid)
         run: |
           set -e
-          node tools/diagnostic/supprimer-compte.mjs > "$RUNNER_TEMP/journal.txt" 2>&1 || { st=$?; grep -qE '@' "$RUNNER_TEMP/journal.txt" || cat "$RUNNER_TEMP/journal.txt"; exit $st; }
+          RESEND_API_KEY=$(npx --yes firebase-tools@latest functions:secrets:access RESEND_API_KEY --project repz-baf60 2>/dev/null || true) node tools/diagnostic/supprimer-compte.mjs > "$RUNNER_TEMP/journal.txt" 2>&1 || { st=$?; grep -qE '@' "$RUNNER_TEMP/journal.txt" || cat "$RUNNER_TEMP/journal.txt"; exit $st; }
           if grep -qE '@' "$RUNNER_TEMP/journal.txt"; then
             echo "Une adresse est apparue dans le journal : masque."; exit 1
           fi

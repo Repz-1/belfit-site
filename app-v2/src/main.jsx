@@ -18,7 +18,8 @@ import './styles/design-system.css';
 import './styles/journal-socle.css';
 // En dernier : l'en-tete commune passe devant les variantes de page.
 import './styles/entete-commune.css';
-import { utilisateur, authPrete, deconnexion } from './services/firebase.js';
+import { utilisateur, authPrete, deconnexion, consentementRequis, consentementVerifie } from './services/firebase.js';
+import { ConsentementGoogle } from './components/ConsentementGoogle.jsx';
 import { LoginScreen } from './components/LoginScreen.jsx';
 import { ACCES_INVITE, ONGLET_VITRINE, demanderConnexion } from './acces-invite.js';
 import { VERSION_APP } from './version.js';
@@ -431,6 +432,12 @@ export function App() {
   }
   if (!utilisateur.value) {
     return <LoginScreen />;
+  }
+  if (!consentementVerifie.value) {
+    return <div style={{textAlign:'center',padding:'80px 20px',color:'#b5b0a4',fontWeight:600}}>{t('chargement')}</div>;
+  }
+  if (consentementRequis.value) {
+    return <ConsentementGoogle />;
   }
 
   if (!donneesPretes.value) {
