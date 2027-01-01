@@ -28,10 +28,6 @@ export function ConsentementGoogle() {
       <div class="login-ecran login-ecran--aurore">
         <img src="/belfit-logo-bf.png" alt="BelFit" class="login-logo" />
         <h1 class="login-titre">{t('gg_consent_titre')}</h1>
-        <p style={{ fontSize: '14.5px', color: '#57514A', lineHeight: '1.55', textAlign: 'center', margin: '0 0 20px' }}>
-          {t('gg_consent_sous')}
-        </p>
-
         <div class="login-form">
           <label class="login-consent" style={{ marginBottom: '6px' }}>
             <input

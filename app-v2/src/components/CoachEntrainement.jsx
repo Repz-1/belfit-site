@@ -11,6 +11,8 @@ import { useState, useEffect, useRef } from 'preact/hooks';
 import { signal } from '@preact/signals';
 import { entrainementCoach, dossierCoach } from './BelfitPlus.jsx';
 import { QuestionnaireCoach, effacerBrouillon } from './QuestionnaireCoach.jsx';
+import { CONSENTEMENTS_ENTRAINEMENT } from '../data/questionnaire-entrainement.js';
+import { photosAEnvoyer, photosEnvoyees } from '../services/photos-questionnaire.js';
 import { getApps } from 'firebase/app';
 import { utilisateur } from '../services/firebase.js';
 import { signalerQuestionnaire } from '../services/mollie.js';
@@ -180,10 +182,25 @@ function precedentesEnt(q) {
   return Object.keys(r).length ? r : null;
 }
 function envoyerQuestEnt(reponses, alerte, extra = {}) {
+  if (!CONSENTEMENTS_ENTRAINEMENT.filter(c => c.requis).every(c => extra.consentements && extra.consentements[c.id] === true)) return Promise.resolve();
   const q = { type: 'entrainement', reponses, alerteSante: !!alerte, consentements: extra.consentements || {}, envoyeLe: new Date().toISOString() };
   dossierCoach.value = { ...dossierCoach.value, questEnt: q };
   const u = utilisateur.value;
   if (!u || !getApps().length) return Promise.resolve();
+  const photos = photosAEnvoyer(u.uid, reponses);
+  if (Object.keys(photos).length) {
+    // Reponses et photos partent ensemble, uniquement lors de l'envoi final.
+    return import('firebase/firestore').then(({ getFirestore, doc, writeBatch, deleteField }) => {
+      const db = getFirestore(getApps()[0]);
+      const lot = writeBatch(db);
+      lot.set(doc(db, 'users', u.uid), { questionnaireEntrainement: q, brouillonEnt: deleteField() }, { merge: true });
+      const changements = {};
+      Object.entries(photos).forEach(([k, v]) => { changements[k] = v || deleteField(); });
+      lot.set(doc(db, 'questionnairePhotos', u.uid), { photos: changements, majLe: new Date().toISOString() }, { merge: true });
+      return lot.commit();
+    }).then(() => { photosEnvoyees(u.uid, photos); signalerQuestionnaire('entrainement'); })
+      .catch((e) => console.warn('questionnaire entrainement non envoye', e));
+  }
   return import('firebase/firestore').then(({ getFirestore, doc, setDoc, deleteField }) =>
     setDoc(doc(getFirestore(getApps()[0]), 'users', u.uid), { questionnaireEntrainement: q, brouillonEnt: deleteField() }, { merge: true }))
     .then(() => { signalerQuestionnaire('entrainement'); })   // e-mail au coach (serveur, une fois)

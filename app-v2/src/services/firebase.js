@@ -428,6 +428,7 @@ export async function retirerConsentementSante() {
     { merge: true }
   );
   try { await deleteDoc(doc(db, 'questionnairePhotos', u.uid)); } catch (e) {}
+  try { const { effacerPhotosLocales } = await import('./photos-questionnaire.js'); await effacerPhotosLocales(u.uid); } catch (e) {}
   try {
     ['plan', 'maj', 'entrainement'].forEach((tp) => localStorage.removeItem('belfit_qc_brouillon_' + tp + '_' + u.uid));
     localStorage.removeItem('belfit_qe_photos_' + u.uid);
@@ -455,6 +456,7 @@ export async function supprimerCompteServeur(lang) {
   // Nettoyage complet des donnees locales de ce compte
   try {
     const uid = u.uid;
+    try { const { effacerPhotosLocales } = await import('./photos-questionnaire.js'); await effacerPhotosLocales(uid); } catch (e) {}
     const cles = Object.keys(localStorage);
     cles.forEach((k) => {
       if (k.includes(uid) || k.startsWith('repz_') || k.startsWith('belfit_qc_') || k.startsWith('belfit_qe_') || k === 'belfit_v2_journal' || k === 'belfit_accord_inv') {
