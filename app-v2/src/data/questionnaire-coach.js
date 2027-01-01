@@ -213,6 +213,15 @@ export function optionsDe(q, r) {
   return q.autre ? [...f, 'Autre'] : f;
 }
 
+/** Age saisi sous le minimum (anciens brouillons compris). */
+export function ageMineur(r) {
+  const v = r && typeof r === 'object' ? r.valeur : r;
+  if (v === undefined || v === null || String(v).trim() === '') return false;
+  const n = parseFloat(String(v).replace(',', '.'));
+  return !isNaN(n) && n < 18;
+}
+export const MESSAGE_AGE_MINIMUM = "BelFit est réservé aux personnes de 18 ans et plus. Tu seras le bienvenu dès tes 18 ans !";
+
 /** Une question est-elle correctement remplie ? */
 export function repondue(q, rep, toutesRep) {
   const r = rep || {};

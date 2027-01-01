@@ -230,6 +230,9 @@ const Q = {
   'Ajouter un autre aliment…': ['Add another food…', 'Nog een voedingsmiddel toevoegen…'], 'Explication': ['Explanation', 'Uitleg'],
   'Plusieurs choix possibles': ['Several choices possible', 'Meerdere keuzes mogelijk'], 'Précise…': ['Specify…', 'Licht toe…'],
   'Gonflement ou malaise\u00A0: cet aliment sera exclu à 100 % de ton plan, sans substitut risqué.': ['Swelling or feeling faint: this food will be 100% excluded from your plan, with no risky substitute.', 'Zwelling of onwel worden: dit voedingsmiddel wordt 100 % uit je plan geschrapt, zonder riskant alternatief.'],
+  "BelFit est réservé aux personnes de 18 ans et plus. Tu seras le bienvenu dès tes 18 ans !":
+    ['BelFit is reserved for people aged 18 and over. You will be welcome when you turn 18!',
+     'BelFit is voorbehouden aan personen van 18 jaar en ouder. Vanaf je 18e ben je welkom!'],
   'Réponds à cette question pour continuer.': ['Answer this question to continue.', 'Beantwoord deze vraag om verder te gaan.'],
   'Enregistrement…': ['Saving…', 'Opslaan…'], 'Gardé sur ce téléphone': ['Kept on this phone', 'Bewaard op deze telefoon'], 'Enregistré': ['Saved', 'Opgeslagen'],
   'MOIS SUIVANT': ['NEXT MONTH', 'VOLGENDE MAAND'], 'PAIEMENT REÇU': ['PAYMENT RECEIVED', 'BETALING ONTVANGEN'],

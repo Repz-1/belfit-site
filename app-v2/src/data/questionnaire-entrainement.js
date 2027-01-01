@@ -24,7 +24,7 @@ const oui = (id) => (r) => val(r, id) === 'Oui';
 
 const SECTIONS = [
   { id: 'toi', icone: 'user', nom: 'Toi', questions: [
-    { id: 'age', label: 'Âge', type: 'nombre', saisie: true, unite: 'ans', min: 16, max: 90 },
+    { id: 'age', label: 'Âge', type: 'nombre', saisie: true, unite: 'ans', min: 18, max: 90 },
     { id: 'sexe', label: 'Sexe', type: 'tuiles', options: [['Femme', 'gender-female'], ['Homme', 'gender-male']] },
     { id: 'taille', label: 'Taille', type: 'nombre', saisie: true, unite: 'cm', min: 130, max: 230 },
     { id: 'poids', label: 'Poids actuel', type: 'nombre', saisie: true, unite: 'kg', min: 35, max: 250 },
