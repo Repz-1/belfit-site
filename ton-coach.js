@@ -14,7 +14,7 @@
 window.BELFIT_TON_COACH = {
   publier: false,
 
-  // Photo de Raci : celle du visuel Play Store « Ton coach : Raci construit TON plan ».
+  // Photo de Raci.
   photo: "/img/ton-coach-raci.jpg",
   photoAlt: { fr: "Raci, coach BelFit", en: "Raci, BelFit coach", nl: "Raci, BelFit-coach" },
   bio: { fr: "", en: "", nl: "" },

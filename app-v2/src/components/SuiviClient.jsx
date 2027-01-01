@@ -141,7 +141,7 @@ export function SuiviClient({ onContinuer, onNouveau }) {
           <>
             {!APP_ANDROID && <p class="cp-nom">{tx('Un nouveau mois de coaching')}</p>}
             {!APP_ANDROID && <p class="cp-txt">{tx("On repart d'un bilan complet, ajustements inclus pendant le mois.")}</p>}
-            {APP_ANDROID && !(lim && Date.now() >= lim.getTime()) && <p class="cp-txt">{tx("Ton plan reste consultable dans l'app.")}</p>}
+            {APP_ANDROID && !(lim && Date.now() >= lim.getTime()) && <p class="cp-txt">{tx("Ton plan reste consultable dans ton espace BelFit en ligne.")}</p>}
             {/* 22/10 Raci : acces ferme (payeLe reel + 44 j), date discrete. */}
             {lim && Date.now() >= lim.getTime() && <p class="cp-txt sv-acces">{tx('Accès nutrition terminé le {d}.', { d: dateCourte(lim) })}</p>}
             {APP_ANDROID ? null : commandesOuvertes()
@@ -149,7 +149,7 @@ export function SuiviClient({ onContinuer, onNouveau }) {
               : <button class="cp-bt cp-bt--gris" disabled>{tx('Bientôt disponible')}</button>}
           </>
         ) : (
-          <p class="cp-txt">{tx("Ton plan est en préparation, livré dans l'app sous 48 h.")}</p>
+          <p class="cp-txt">{tx("Ton plan est en préparation, livré dans ton espace BelFit en ligne sous 48 h.")}</p>
         )}
       </div>}
     </div>

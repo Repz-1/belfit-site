@@ -183,8 +183,6 @@ function EcranCompte({ retour }) {
 const LIEN_PAIEMENT = {
   lemonsqueezy: 'https://app.lemonsqueezy.com/my-orders',
   web: 'https://app.lemonsqueezy.com/my-orders',
-  android: 'https://play.google.com/store/account/subscriptions',
-  ios: 'https://apps.apple.com/account/subscriptions',
 };
 const NOM_CANAL = { lemonsqueezy: 'abo_canal_web', web: 'abo_canal_web', android: 'abo_canal_android', ios: 'abo_canal_ios', code: 'abo_canal_code' };
 const NOM_FORMULE = { mensuel: 'abo_f_mensuel', trimestriel: 'abo_f_trimestriel', annuel: 'abo_f_annuel' };

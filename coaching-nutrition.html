@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <script src="/analytics.js"></script>
-<script src="/i18n-strings.js?v=49"></script>
+<script src="/i18n-strings.js?v=50"></script>
 <script src="/i18n.js?v=5"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -780,8 +780,8 @@
     .op-card li { position: relative; padding-left: 1.4rem; margin-bottom: 0.55rem; color: var(--text-muted); }
     .op-card li::before { content: ""; position: absolute; left: 0; top: 0.5rem; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--yellow); }
     .op-steps { list-style: none; counter-reset: opstep; display: grid; gap: 0.75rem; margin: 0; padding: 0; }
-    .op-steps li { counter-increment: opstep; display: flex; gap: 0.85rem; align-items: flex-start; background: var(--bg-soft); border-radius: var(--radius-sm); padding: 0.9rem 1.1rem; color: var(--text); }
-    .op-steps li::before { content: counter(opstep); flex: none; display: flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--text); color: #fff; font-weight: 800; font-size: 0.9rem; }
+    .op-card .op-steps > li { counter-increment: opstep; display: flex; gap: 0.85rem; margin-bottom: 0; align-items: flex-start; background: var(--bg-soft); border-radius: var(--radius-sm); padding: 0.9rem 1.1rem; color: var(--text); }
+    .op-card .op-steps > li::before { position: static; content: counter(opstep); flex: none; display: flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--text); color: #fff; font-weight: 800; font-size: 0.9rem; }
     .op-faq details { border-top: 1px solid var(--border); }
     .op-faq details:first-of-type { border-top: 0; }
     .op-faq summary { list-style: none; cursor: pointer; padding: 0.95rem 1.8rem 0.95rem 0; font-weight: 700; position: relative; }
@@ -803,7 +803,7 @@
       </a>
       <nav class="nav" aria-label="Navigation principale">
         <a class="nav-link" href="/#offre" data-i18n="op_nav_offre">Offre</a>
-        <a class="nav-link" href="/v2/" data-i18n="op_nav_app">Ouvrir l'app</a>
+        <a class="nav-link" href="/v2/" data-i18n="op_nav_app">Ouvrir mon espace</a>
         <div data-langues></div>
       </nav>
     </div>
@@ -819,8 +819,8 @@
 <div class="op-ctas"><a class="btn btn-accent" href="/v2/" data-i18n="opn_cta">Commencer, 80 €</a></div></div>
 </div></section>
 <section class="op-section"><div class="wrap"><div class="op-card"><h2 data-i18n="op_t_pourqui">Pour qui ?</h2><ul data-i18n-html="opn_pourqui"><li>BELFIT est réservé aux adultes : il faut avoir 18 ans ou plus pour commander et pour l&#x27;utiliser.</li><li>Le coaching alimentaire n&#x27;est pas proposé aux personnes suivies pour un trouble alimentaire.</li><li>Le coaching n&#x27;est pas un service médical et ne remplace pas l&#x27;avis d&#x27;un médecin.</li></ul></div></div></section>
-<section class="op-section"><div class="wrap"><div class="op-card"><h2 data-i18n="op_t_recois">Ce que tu reçois</h2><div data-i18n-html="opn_recois"><ul><li>Un plan alimentaire personnalisé, construit par ton coach à partir de ton questionnaire alimentation</li><li>Plusieurs ajustements de ton plan inclus pendant le mois</li><li>Ton plan livré dans l&#x27;onglet Alimentation de l&#x27;app, avec un e-mail à chaque livraison</li><li>L&#x27;accès à l&#x27;app BelFit</li></ul><p style="margin-top:0.9rem">Après le premier mois, tu peux continuer ton coaching alimentaire pour un mois supplémentaire, au même prix de 80 €. Tu remplis un nouveau questionnaire et ton coach repart de là : ce qui a marché, ce qui a coincé, ce que tu veux changer.</p></div></div></div></section>
-<section class="op-section"><div class="wrap"><div class="op-card"><h2 data-i18n="op_t_comment">Comment ça marche, étape par étape</h2><ol class="op-steps" data-i18n-html="opn_etapes"><li><span>Tu choisis le coaching nutrition et tu paies. Tu paies en ligne par Bancontact ou par carte bancaire (via Mollie), ou par virement bancaire sur invitation de ton coach.</span></li><li><span>Tu remplis le questionnaire alimentation dans l&#x27;app. Tes réponses sont enregistrées au fur et à mesure sur ton appareil, et ne sont envoyées en ligne que lorsque tu donnes ton accord et envoies le questionnaire.</span></li><li><span>Ton coach construit ton plan alimentaire à partir de tes réponses.</span></li><li><span>Ton plan arrive dans l&#x27;onglet Alimentation de l&#x27;app, et tu reçois un e-mail.</span></li></ol></div></div></section>
+<section class="op-section"><div class="wrap"><div class="op-card"><h2 data-i18n="op_t_recois">Ce que tu reçois</h2><div data-i18n-html="opn_recois"><ul><li>Un plan alimentaire personnalisé, construit par ton coach à partir de ton questionnaire alimentation</li><li>Plusieurs ajustements de ton plan inclus pendant le mois</li><li>Ton plan livré dans l&#x27;onglet Alimentation de ton espace BelFit en ligne, avec un e-mail à chaque livraison</li><li>L&#x27;accès à ton espace BelFit en ligne</li></ul><p style="margin-top:0.9rem">Après le premier mois, tu peux continuer ton coaching alimentaire pour un mois supplémentaire, au même prix de 80 €. Tu remplis un nouveau questionnaire et ton coach repart de là : ce qui a marché, ce qui a coincé, ce que tu veux changer.</p></div></div></div></section>
+<section class="op-section"><div class="wrap"><div class="op-card"><h2 data-i18n="op_t_comment">Comment ça marche, étape par étape</h2><ol class="op-steps" data-i18n-html="opn_etapes"><li><span>Tu choisis le coaching nutrition et tu paies. Tu paies en ligne par Bancontact ou par carte bancaire (via Mollie), ou par virement bancaire sur invitation de ton coach.</span></li><li><span>Tu remplis le questionnaire alimentation dans ton espace BelFit en ligne. Tes réponses sont enregistrées au fur et à mesure sur ton appareil, et ne sont envoyées en ligne que lorsque tu donnes ton accord et envoies le questionnaire.</span></li><li><span>Ton coach construit ton plan alimentaire à partir de tes réponses.</span></li><li><span>Ton plan arrive dans l&#x27;onglet Alimentation de ton espace BelFit en ligne, et tu reçois un e-mail.</span></li></ol></div></div></section>
 <section class="op-section"><div class="wrap"><div class="op-card"><h2 data-i18n="op_t_delai">Le délai</h2><div data-i18n-html="opn_delai"><p>Si tu envoies ton questionnaire dans le mois qui suit ton paiement, ton plan ou ton programme arrive dans les 48 heures après l&#x27;envoi.</p><p>Au-delà de ce mois, ta demande rejoint la file d&#x27;attente : il arrive alors entre 48 heures et 2 semaines après l&#x27;envoi du questionnaire.</p><p>Si tu paies par virement, la livraison se fait dans les 48 heures après la réception du virement.</p></div></div></div></section>
 <section class="op-section" id="faq"><div class="wrap"><div class="op-card op-faq"><h2 data-i18n="op_t_faq">Questions fréquentes</h2><div data-i18n-html="opn_faq"><details open><summary>C&#x27;est un abonnement ?</summary><div><p>Ce n&#x27;est pas un abonnement : rien n&#x27;est prélevé automatiquement, c&#x27;est toi qui décides de continuer.</p><p>Chaque achat se paie séparément.</p></div></details><details><summary>Est-ce que je peux être remboursé ?</summary><div><p>Oui, tant que ton plan ou ton programme n&#x27;a pas été livré : écris-nous dans les 14 jours qui suivent ton achat et tu es remboursé en entier.</p><p>Si ton coach ne peut pas construire ton plan ou ton programme, par exemple parce que ta situation demande d&#x27;abord un suivi médical, tu es remboursé en entier pour cette partie.</p></div></details><details><summary>Et le droit de rétractation ?</summary><div><p>Tu disposes de 14 jours à compter de ton achat pour te rétracter, sans avoir à te justifier.</p><p>Avant de payer, tu demandes expressément à recevoir ton plan ou ton programme sans attendre la fin de ce délai, et tu reconnais perdre ton droit de rétractation une fois livré. Après la livraison, le droit de rétractation ne s&#x27;applique donc plus.</p></div></details><details><summary>À partir de quel âge ?</summary><div><p>Il faut avoir 18 ans ou plus pour commander et pour utiliser BELFIT, qui est réservé aux adultes.</p></div></details><p style="margin-top:1rem"><a href="/cgv.html">Lire les conditions de vente et la FAQ complète</a></p></div></div></div></section>
 <section class="op-section"><div class="wrap"><div class="op-card"><h2 data-i18n="op_t_autres">Les autres offres</h2><div class="op-autres" data-i18n-html="opn_autres"><a href="/programme-entrainement">Programme d&#x27;entraînement</a><a href="/pack-nutrition-entrainement">Pack alimentation + entraînement</a></div><p style="margin-top:1rem"><span data-i18n="op_contact">Une question ? Écris-nous à</span> <a href="mailto:contact@belfit.be">contact@belfit.be</a></p></div></div></section>
@@ -834,7 +834,7 @@
             <img src="/belfit-logo-bf.png" width="36" height="15" alt="">
             <span>BelFit</span>
           </div>
-          <p data-i18n="op_f_copy" class="footer-copy">Coaching fitness &amp; nutrition. Plan alimentaire personnalisé, livré via l&#x27;application.</p>
+          <p data-i18n="op_f_copy" class="footer-copy">Coaching fitness &amp; nutrition. Plan alimentaire personnalisé, livré via ton espace BelFit en ligne.</p>
         </div>
         <nav data-i18n-html="op_f_liens" class="footer-links" aria-label="Liens">
           <a href="/cgv.html">Conditions générales (CGV)</a>

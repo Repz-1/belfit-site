@@ -111,13 +111,13 @@ export function PlanEnPreparation({ payeLe, questionnaire, commande }) {
           <>
             <p class="pp-hero-l">{tx('Ta demande est dans la file')}</p>
             <p class="pp-hero-d">{tx('Plan en préparation')}</p>
-            <p class="pp-hero-s">{tx("Dans l'app et par e-mail")}</p>
+            <p class="pp-hero-s">{tx("Dans ton espace BelFit en ligne et par e-mail")}</p>
           </>
         ) : (
           <>
             <p class="pp-hero-l">{tx('Livraison au plus tard')}</p>
             <p class="pp-hero-d">{quand(limite)}</p>
-            <p class="pp-hero-s">{tx("Dans l'app et par e-mail")}</p>
+            <p class="pp-hero-s">{tx("Dans ton espace BelFit en ligne et par e-mail")}</p>
             <div class="pp-barre"><i style={{ width: Math.round(part * 100) + '%' }} /></div>
             <div class="pp-barre-leg">
               <span>{tx('Reçu {d}', { d: locale() === 'en-GB' ? quand(envoye).split(' · ')[0] : quand(envoye).split(' · ')[0].toLowerCase() })}</span>
@@ -138,7 +138,7 @@ export function PlanEnPreparation({ payeLe, questionnaire, commande }) {
         {virAttente
           ? <div class="pp-et o"><span class="pp-pt"><Icone nom="list-check" taille={15} /></span><div><b>{tx("Programme en cours d'élaboration")}</b><span>{tx(APP_ANDROID ? "Dès l'activation" : 'Dès réception du virement')}</span></div></div>
           : <div class="pp-et c"><span class="pp-pt"><Icone nom="list-check" taille={15} /></span><div><b>{tx("Programme en cours d'élaboration")}</b><span>{tx('En cours')}</span></div></div>}
-        <div class="pp-et o"><span class="pp-pt"><Icone nom="package" taille={15} /></span><div><b>{tx('Plan livré')}</b><span>{tx("Dans l'app et par e-mail")}</span></div></div>
+        <div class="pp-et o"><span class="pp-pt"><Icone nom="package" taille={15} /></span><div><b>{tx('Plan livré')}</b><span>{tx("Dans ton espace BelFit en ligne et par e-mail")}</span></div></div>
       </div>
 
       <p class="cp-sec">{tx('EN ATTENDANT')}</p>

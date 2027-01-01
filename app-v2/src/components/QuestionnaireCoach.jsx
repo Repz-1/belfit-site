@@ -517,7 +517,7 @@ export function QuestionnaireCoach({ type, onFermer, onTermine, precedentes = nu
         </div>
         <button class={'qc-cta' + (manqueK.length || mineur ? ' qc-cta--gris' : '')} disabled={manqueK.length > 0 || mineur}
           onClick={() => { if (!manqueK.length && !mineur && CONSENTS.filter(c => c.requis).every(c => consent[c.id] === true)) { envoye.current = true; onTermine(nettoyer(), alerteDe(type, rep), { allergieGrave: ENT(type) ? false : allergieGrave(rep), consentements: consent }); } }}>{tq('Envoyer à mon coach')}</button>
-        <p class="qc-note">{tq(ENT(type) ? "Ton coach te renverra ton programme d'entraînement dans l'app." : "Tu recevras ton plan dans l'app et par e-mail.")}</p>
+        <p class="qc-note">{tq(ENT(type) ? "Ton coach te renverra ton programme d'entraînement dans ton espace BelFit en ligne." : "Tu recevras ton plan dans ton espace BelFit en ligne et par e-mail.")}</p>
       </div>
     );
   }

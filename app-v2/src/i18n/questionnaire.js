@@ -247,7 +247,7 @@ const Q = {
       'We hebben je vorige antwoorden overgenomen. Controleer ze, tik op „Wijzigen” voor wat veranderd is (gewicht, doel, uren…) en stuur ze dan naar je coach.'],
   'Vérifie, puis envoie à ton coach.': ['Check, then send to your coach.', 'Controleer en stuur dan naar je coach.'], 'Modifier': ['Edit', 'Wijzigen'],
   'Tu as signalé un point de santé. Montre ton plan à ton médecin avant de le commencer.': ['You reported a health issue. Show your plan to your doctor before starting it.', 'Je meldde een gezondheidspunt. Toon je plan aan je arts voor je eraan begint.'],
-  'Envoyer à mon coach': ['Send to my coach', 'Naar mijn coach sturen'], "Tu recevras ton plan dans l'app et par e-mail.": ['You will receive your plan in the app and by e-mail.', 'Je ontvangt je plan in de app en via e-mail.'],
+  'Envoyer à mon coach': ['Send to my coach', 'Naar mijn coach sturen'], "Tu recevras ton plan dans ton espace BelFit en ligne et par e-mail.": ['You will receive your plan in your online BelFit space and by e-mail.', 'Je ontvangt je plan in je online BelFit-omgeving en via e-mail.'],
   'Autres': ['Others', 'Andere'], '6h30': ['6:30', '6.30 u'], '23h': ['11 pm', '23 u'],
   // ---- 29/11 : photos du questionnaire entrainement
   "J'accepte que mes réponses, y compris de santé, soient utilisées par BELFIT et mon coach pour construire mon programme.":

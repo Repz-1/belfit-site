@@ -494,7 +494,7 @@ body.ent.ent-client #blocLivres,body.ent.ent-client #aTraiterBloc,body.ent-clien
       <label for="motTexte">Ton message</label>
       <textarea id="motTexte" rows="3" maxlength="180" placeholder="Belle semaine, continue comme ça !"></textarea>
       <button class="second" id="btnMot">Envoyer</button>
-      <p class="aide">Il le reçoit en notification (s'il les a activées) et dans l'app à la prochaine ouverture. 180 caractères au plus.</p>
+      <p class="aide">Il le reçoit en notification (s'il les a activées) et dans ton espace BelFit en ligne à la prochaine ouverture. 180 caractères au plus.</p>
       <div id="msgMot" class="msg"></div>
     </div>
 
@@ -1167,7 +1167,7 @@ function confirmerSuppression(d, btn) {
   dlg.setAttribute('aria-labelledby', 'confirmeTitre');
   const titre = el('p', 'confirme-titre', 'Supprimer ' + qui + ' de ton espace coach ?');
   titre.id = 'confirmeTitre';
-  const txt = el('p', 'confirme-txt', 'Son programme actuel sera retiré de son application. Son compte BelFit n\'est pas supprimé.');
+  const txt = el('p', 'confirme-txt', 'Son programme actuel sera retiré de son espace BelFit en ligne. Son compte BelFit n\'est pas supprimé.');
   const msg = el('div', 'msg');
   const non = el('button', 'annuler', 'Annuler'); non.type = 'button';
   const oui = el('button', 'supprimer', 'Supprimer'); oui.type = 'button';
@@ -1664,7 +1664,7 @@ $('btnMot').addEventListener('click', () => {
     if (d && d.ok) {
       const n = d.notif || {};
       afficher(m, n.envoyes > 0 ? 'Envoyé. Notification reçue sur ' + n.envoyes + (n.envoyes > 1 ? ' téléphones.' : ' téléphone.')
-        : 'Envoyé. Il n\'a pas activé les notifications : il le verra à la prochaine ouverture de l\'app.', true);
+        : 'Envoyé. Il n\'a pas activé les notifications : il le verra à la prochaine ouverture de ton espace BelFit en ligne.', true);
       $('motTexte').value = '';
     } else afficher(m, d && d.motif === 'introuvable' ? 'Aucun compte à ce nom.' : 'Échec. Réessaie.', false);
   }).catch((e) => { if (e.message !== 'code') afficher(m, 'Réseau indisponible.', false); }).finally(() => { b.disabled = false; });
@@ -1781,8 +1781,8 @@ $('btnEnvoi').addEventListener('click', () => {
   b.disabled = true; b.textContent = 'Envoi…';
   appel('deposer', { client, note: $('note').value.trim(), ...extra })   /* 20/11 : langue = celle du compte du client, lue par le serveur */.then((d) => {
     if (d && d.ok) {
-      afficher(msg, d.mailEnvoye ? 'Programme envoyé : dans l\'app et par e-mail.'
-        : 'Programme déposé dans l\'app. L\'e-mail n\'a pas pu partir, le client le voit quand même.', true);
+      afficher(msg, d.mailEnvoye ? 'Programme envoyé : dans ton espace BelFit en ligne et par e-mail.'
+        : 'Programme déposé dans ton espace BelFit en ligne. L\'e-mail n\'a pas pu partir, le client le voit quand même.', true);
       if (choisi) { jeterBrouillon(choisi.uid); majBrouillonBarre(); }
       chargerDossiers();
     } else {
@@ -2027,7 +2027,7 @@ function dessinerQuestEnt() {
   const ouvrirBt = (lib) => {
     const b = el('button', 'second', lib);
     b.addEventListener('click', () => {
-      if (!confirm(lib + ' pour ' + (d.email || 'ce client') + ' ? Il reçoit un e-mail et le questionnaire s\'ouvre dans son app.')) return;
+      if (!confirm(lib + ' pour ' + (d.email || 'ce client') + ' ? Il reçoit un e-mail et le questionnaire s\'ouvre dans son espace BelFit en ligne.')) return;
       b.disabled = true;
       appel('ouvrirQuestEnt', { client: 'uid:' + d.uid }).then((r) => {
         if (r && r.ok) { d.questEntOuvert = r.ouvertLe; afficher(msg, r.mailEnvoye ? 'Questionnaire ouvert. Le client a reçu un e-mail.' : 'Questionnaire ouvert. L\'e-mail n\'est pas parti : préviens-le toi-même.', true); dessinerQuestEnt(); }
@@ -2350,7 +2350,7 @@ $('entEnvoi').addEventListener('click', () => {
   b.disabled = true; b.textContent = 'Envoi…';
   appel('deposerEntrainement', { client, seances, note: $('entNote').value.trim() }).then((d) => {
     if (d && d.ok) {
-      afficher(msg, d.mailEnvoye ? 'Programme envoyé : dans l\'app et par e-mail.' : 'Programme déposé dans l\'app. L\'e-mail n\'a pas pu partir, le client le voit quand même.', true);
+      afficher(msg, d.mailEnvoye ? 'Programme envoyé : dans ton espace BelFit en ligne et par e-mail.' : 'Programme déposé dans ton espace BelFit en ligne. L\'e-mail n\'a pas pu partir, le client le voit quand même.', true);
       try { localStorage.removeItem(CLE_ENT_COURANT); } catch (e) { /* rien */ }
       // 22/11 Raci : apres un envoi a un e-mail tape, le client est rattache TOUT DE
       // SUITE (sinon le programme restait a l'ecran sans destinataire et passait au
