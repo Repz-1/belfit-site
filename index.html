@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <script src="/analytics.js"></script>
-<script src="/i18n-strings.js?v=48"></script>
+<script src="/i18n-strings.js?v=49"></script>
 <script src="/i18n.js?v=5"></script>
   <meta charset="utf-8">
   <meta property="og:type" content="website">
@@ -719,7 +719,113 @@
     @keyframes cm-pop { from { transform: scale(.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
     .cm-merci h2 { margin: 0 0 .3rem; } .cm-merci p { color: var(--text-muted); margin: 0 0 1.1rem; }
     .cm-note { margin: 0; font-size: 0.75rem; color: var(--text-muted); text-align: center; }
+
+    /* 01/2027 : lien « En savoir plus » sous chaque carte d'offre */
+    .offer-card .offer-more { display: block; margin-top: 0.9rem; text-align: center; font-weight: 700; font-size: 0.92rem; }
+
+    /* 01/2027 : section « Ton coach » (masquee tant que le contenu n'est pas rempli) */
+    .coach-grid { display: grid; gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+    @media (min-width: 768px) { .coach-grid { grid-template-columns: 280px 1fr; align-items: start; } }
+    .coach-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); background: var(--bg-soft); }
+    .coach-bio { color: var(--text-muted); font-size: 1.02rem; white-space: pre-line; }
+    .coach-insta { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 1rem; font-weight: 700; }
+    .coach-avis { display: grid; gap: 1rem; margin-top: 1.75rem; max-width: 900px; margin-inline: auto; }
+    @media (min-width: 768px) { .coach-avis { grid-template-columns: repeat(3, 1fr); } }
+    .coach-avis.deux { grid-template-columns: 1fr; }
+    @media (min-width: 768px) { .coach-avis.deux { grid-template-columns: repeat(2, 1fr); } }
+    .avis-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.25rem; box-shadow: var(--shadow); margin: 0; }
+    .avis-card blockquote { color: var(--text); font-size: 0.95rem; margin: 0 0 0.6rem; }
+    .avis-card figcaption { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; }
+    .coach-apercu { max-width: 900px; margin: 0 auto 1.25rem; padding: 0.6rem 1rem; border: 2px dashed var(--accent); border-radius: var(--radius-sm); color: var(--accent); font-weight: 800; text-align: center; }
   </style>
+  <!-- Donnees structurees (01/2027) : pas d'adresse postale, en attente de Raci. -->
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "Organization",
+    "ProfessionalService"
+   ],
+   "@id": "https://www.belfit.be/#organisation",
+   "name": "BelFit",
+   "url": "https://www.belfit.be/",
+   "logo": "https://www.belfit.be/belfit-logo-bf.png",
+   "email": "contact@belfit.be",
+   "sameAs": [
+    "https://www.instagram.com/belfit.official/"
+   ]
+  },
+  {
+   "@type": "Service",
+   "@id": "https://www.belfit.be/#coaching-nutrition",
+   "name": "Coaching nutrition personnalisé",
+   "serviceType": "Coaching nutrition personnalisé",
+   "description": "Chaque mois de coaching comprend un plan alimentaire personnalisé, construit par un coach à partir de ton questionnaire alimentation, et plusieurs ajustements de ce plan pendant le mois.",
+   "url": "https://www.belfit.be/coaching-nutrition",
+   "provider": {
+    "@id": "https://www.belfit.be/#organisation"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Belgique"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "80",
+    "priceCurrency": "EUR",
+    "url": "https://www.belfit.be/coaching-nutrition",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://www.belfit.be/#programme-entrainement",
+   "name": "Programme d'entraînement personnalisé",
+   "serviceType": "Programme d'entraînement personnalisé",
+   "description": "Un programme sur mesure écrit par un coach à partir de ton questionnaire entraînement : tes séances, les exercices, le nombre de séries et de répétitions.",
+   "url": "https://www.belfit.be/programme-entrainement",
+   "provider": {
+    "@id": "https://www.belfit.be/#organisation"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Belgique"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "80",
+    "priceCurrency": "EUR",
+    "url": "https://www.belfit.be/programme-entrainement",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://www.belfit.be/#pack-nutrition-entrainement",
+   "name": "Pack alimentation + entraînement",
+   "serviceType": "Pack alimentation + entraînement",
+   "description": "Un mois de coaching alimentaire, avec tout ce qu'il comprend, et un programme d'entraînement, aux mêmes conditions.",
+   "url": "https://www.belfit.be/pack-nutrition-entrainement",
+   "provider": {
+    "@id": "https://www.belfit.be/#organisation"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Belgique"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "130",
+    "priceCurrency": "EUR",
+    "url": "https://www.belfit.be/pack-nutrition-entrainement",
+    "availability": "https://schema.org/InStock"
+   }
+  }
+ ]
+}
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -785,6 +891,7 @@
               <li>Accès à l’app BelFit</li>
             </ul>
             <a class="btn btn-accent" href="/v2/">Commencer, 80&nbsp;€</a>
+<a class="offer-more" href="/coaching-nutrition">En savoir plus</a>
           </article>
 <article class="offer-card">
 <h3>Programme d’entraînement</h3>
@@ -798,6 +905,7 @@
 <li>Séances, charges et répétitions suivies dans l’app</li>
 </ul>
 <a class="btn btn-secondary" href="/v2/?onglet=premium">Choisir, 80&nbsp;€</a>
+<a class="offer-more" href="/programme-entrainement">En savoir plus</a>
 </article>
 <article class="offer-card">
 <h3>Pack alimentation + entraînement</h3>
@@ -811,6 +919,7 @@
 <li>Les deux questionnaires dans l’application</li>
 </ul>
 <a class="btn btn-secondary" href="/v2/?onglet=premium">Choisir, 130&nbsp;€</a>
+<a class="offer-more" href="/pack-nutrition-entrainement">En savoir plus</a>
 </article>
         </div>
       </div>
@@ -864,6 +973,31 @@
       </div>
     </section>
 
+
+    <!-- ============================================================
+         01/2027 : section « Ton coach » (photo, bio, avis clients, Instagram).
+         Elle reste MASQUEE (non affichee) tant que le contenu reel n'est pas
+         rempli dans /ton-coach.js. Rien a modifier ici.
+         ============================================================ -->
+    <section id="ton-coach" hidden aria-labelledby="ton-coach-titre">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="ton-coach-titre" data-i18n="tc_titre">Ton coach</h2>
+        </div>
+        <div class="coach-apercu" id="ton-coach-apercu" hidden></div>
+        <div class="coach-grid">
+          <img class="coach-photo" id="ton-coach-photo" alt="" width="280" height="350" hidden>
+          <div>
+            <p class="coach-bio" id="ton-coach-bio"></p>
+            <a class="coach-insta" href="https://www.instagram.com/belfit.official/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+              <span data-i18n="tc_insta">Suivre BelFit sur Instagram</span>
+            </a>
+          </div>
+        </div>
+        <div class="coach-avis" id="ton-coach-avis"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -882,6 +1016,7 @@
           <a href="/cgv.html">Conditions générales (CGV)</a>
           <a href="/confidentialite.html">Confidentialité</a>
           <a href="/mentions-legales.html">Mentions légales</a>
+          <a href="https://www.instagram.com/belfit.official/" target="_blank" rel="noopener">Instagram</a>
           <a href="#cookies" data-gerer-cookies>Gérer mes cookies</a>
           <a href="mailto:contact@belfit.be">contact@belfit.be</a>
         </nav>
@@ -977,6 +1112,48 @@
           .catch(secours)
           .then(function () { btn.disabled = false; btn.textContent = T('ix_envoyer'); });
       });
+    })();
+  </script>
+  <script src="/ton-coach.js"></script>
+  <script>
+    /* 01/2027 : affiche « Ton coach » seulement si photo, bio et 2 ou 3 avis sont remplis. */
+    (function () {
+      var c = window.BELFIT_TON_COACH;
+      var sec = document.getElementById('ton-coach');
+      if (!c || !sec) return;
+      function txt(v, l) { if (!v) return ''; if (typeof v === 'string') return v.trim(); return String(v[l] || v.fr || '').trim(); }
+      function langue() { return (window.BELFIT_I18N && BELFIT_I18N.getLang()) || 'fr'; }
+      function rendre() {
+        var l = langue();
+        // Apercu pour captures : seulement si une page de test locale definit window.BELFIT_TON_COACH_APERCU.
+        var apercu = !c.publier && window.BELFIT_TON_COACH_APERCU;
+        var src = c.publier ? c : (apercu ? window.BELFIT_TON_COACH_APERCU : null);
+        if (!src) { sec.hidden = true; return; }
+        var bio = txt(src.bio, l);
+        var avis = (src.avis || []).filter(function (a) { return txt(a && a.texte, l); });
+        if (!src.photo || !bio || avis.length < 2) { sec.hidden = true; return; }
+        avis = avis.slice(0, 3);
+        var img = document.getElementById('ton-coach-photo');
+        img.src = src.photo; img.alt = txt(src.photoAlt, l) || ''; img.hidden = false;
+        document.getElementById('ton-coach-bio').textContent = bio;
+        var box = document.getElementById('ton-coach-avis');
+        box.innerHTML = '';
+        box.classList.toggle('deux', avis.length === 2);
+        avis.forEach(function (a) {
+          var f = document.createElement('figure'); f.className = 'avis-card';
+          var q = document.createElement('blockquote'); q.textContent = '« ' + txt(a.texte, l) + ' »';
+          f.appendChild(q);
+          var nom = txt(a.prenom, l);
+          if (nom) { var fc = document.createElement('figcaption'); fc.textContent = nom; f.appendChild(fc); }
+          box.appendChild(f);
+        });
+        var bandeau = document.getElementById('ton-coach-apercu');
+        bandeau.hidden = !apercu;
+        if (apercu) bandeau.textContent = window.BELFIT_TON_COACH_APERCU.bandeau || '';
+        sec.hidden = false;
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rendre); else rendre();
+      window.addEventListener('langchange', rendre);
     })();
   </script>
 </body>
