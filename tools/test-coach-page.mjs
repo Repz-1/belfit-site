@@ -40,7 +40,8 @@ try {
   await p.locator('.prog-onglets [role=tab]').first().tap(); await p.waitForTimeout(500);
   const t2 = await p.locator('.pg-coach').innerText();
   ok(/Mon plan/.test(t2) && /34 jours/.test(t2), 'avec plan : carte « Mon plan » + ancienneté (34 jours)');
-  ok(!/TARIFS/.test(t2) && !/80 €/.test(t2), 'avec plan : plus de tarifs dans « Ton programme »');
+  ok(!/TARIFS/.test(t2) && await p.locator('.pg-coach [data-tarifs="recu"]').count() === 0, 'avec plan : pas de tarif du premier plan nutrition dans « Ton programme »');
+  ok(/80 €/.test(t2) && /130 €/.test(t2), 'avec plan : entraînement 80 € et pack 130 € disponibles');
   await p.locator('.cp-bt', { hasText: 'Voir mon plan' }).tap(); await p.waitForTimeout(500);
   ok(await p.locator('.pg-prog').count() === 1, 'plan ouvert');
   await p.context().close();

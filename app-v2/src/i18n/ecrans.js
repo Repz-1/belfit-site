@@ -16,9 +16,8 @@ const X = {
   'ALIMENTATION': ['NUTRITION', 'VOEDING'], 'Alimentation': ['Nutrition', 'Voeding'],
   'Accès terminé le {d}': ['Access ended on {d}', 'Toegang beëindigd op {d}'], 'Accès terminé': ['Access ended', 'Toegang beëindigd'],
   'Tes anciens repas restent consultables': ['Your previous meals can still be viewed', 'Je vorige maaltijden blijven raadpleegbaar'],
-  'Entraînement offert': ['Training included free', 'Training gratis inbegrepen'],
   'Tu remplis un questionnaire personnalisé': ['You fill in a personalised questionnaire', 'Je vult een persoonlijke vragenlijst in'],
-  'Ton plan repas sur mesure, livré sous 48 h': ['Your tailor-made meal plan, delivered within 48 h', 'Je maaltijdplan op maat, geleverd binnen 48 u'],
+  "Ton plan repas sur mesure, livré sous 48 h si tu envoies ton questionnaire dans le mois qui suit ton paiement ; sinon, entre 48 h et 2 semaines": ["Your tailor-made meal plan, delivered within 48 h if you send your questionnaire within the month following your payment; otherwise, between 48 h and 2 weeks", "Je maaltijdplan op maat, geleverd binnen 48 u als je je vragenlijst binnen de maand na je betaling verstuurt; anders tussen 48 u en 2 weken"],
   'Reprendre mon programme': ['Resume my programme', 'Mijn programma hervatten'], 'Débloquer mon programme': ['Unlock my programme', 'Mijn programma ontgrendelen'],
 
   // ---- cadran sans plan (store/cadran-attente.js)
@@ -79,7 +78,8 @@ const X = {
   "Ton plan reste consultable dans ton espace BelFit en ligne.": ['Your plan remains available in your online BelFit space.', 'Je plan blijft raadpleegbaar in je online BelFit-omgeving.'],
   'Accès nutrition terminé le {d}.': ['Nutrition access ended on {d}.', 'Toegang tot voeding beëindigd op {d}.'],
   'Bientôt disponible': ['Available soon', 'Binnenkort beschikbaar'],
-  "Ton plan est en préparation, livré dans ton espace BelFit en ligne sous 48 h.": ['Your plan is being prepared and will be delivered in your online BelFit space within 48 h.', 'Je plan wordt opgesteld en binnen 48 u in je online BelFit-omgeving geleverd.'],
+  "Ton plan est en préparation, livré dans ton espace BelFit en ligne. Livraison sous 48 h si tu as envoyé ton questionnaire dans le mois qui suit ton paiement ; sinon, entre 48 h et 2 semaines.": ["Your plan is being prepared and will be delivered in your online BelFit space. Delivery within 48 h if you sent your questionnaire within the month following your payment; otherwise, between 48 h and 2 weeks.", "Je plan wordt opgesteld en in je online BelFit-omgeving geleverd. Levering binnen 48 u als je je vragenlijst binnen de maand na je betaling verstuurd hebt; anders tussen 48 u en 2 weken."],
+  "80 € pour un mois, sans abonnement.": ["€80 for one month, no subscription.", "€ 80 voor één maand, zonder abonnement."],
 
   // ---- S'entrainer : Mes seances
   'Mes séances': ['My workouts', 'Mijn trainingen'], '+ Créer': ['+ Create', '+ Maken'], '+ Créer une séance': ['+ Create a workout', '+ Training maken'],

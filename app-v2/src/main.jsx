@@ -7,6 +7,7 @@ import './store/langue-compte.js';
 // (coach=questionnaire). Le code invitation est memorise ici, seul
 // ce parametre est retire, le reste de l'adresse reste lisible.
 import './services/invitation.js';
+import './services/offre-choisie.js';
 import { BandeauMaj } from './components/BandeauMaj.jsx';
 import { surveillerMiseAJour } from './services/mise-a-jour.js';
 import { render } from 'preact';

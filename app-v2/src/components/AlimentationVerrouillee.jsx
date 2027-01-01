@@ -24,8 +24,8 @@ export function AlimentationVerrouillee({ cause = 'jamais', fin = null, commande
   // sans titre, toujours avec le bouton d'achat (jamais « Bientot disponible ») :
   // il mene a l'onglet de l'offre (parcours Mollie existant).
   const puces = expire
-    ? [fin ? tx('Accès terminé le {d}', { d: fin }) : tx('Accès terminé'), tx('Tes anciens repas restent consultables'), tx('Entraînement offert')]
-    : [tx('Tu remplis un questionnaire personnalisé'), tx('Ton plan repas sur mesure, livré sous 48 h'), tx('Entraînement offert')];
+    ? [fin ? tx('Accès terminé le {d}', { d: fin }) : tx('Accès terminé'), tx('Tes anciens repas restent consultables')]
+    : [tx('Tu remplis un questionnaire personnalisé'), tx('Ton plan repas sur mesure, livré sous 48 h si tu envoies ton questionnaire dans le mois qui suit ton paiement ; sinon, entre 48 h et 2 semaines')];
   return (
     <div class="vr-carte vr-bulle" role="region" aria-label={tx('Alimentation')}>
       {puces.length > 0 && <ol class="vr-puces">{puces.map(t => <li key={t}>{t}</li>)}</ol>}
