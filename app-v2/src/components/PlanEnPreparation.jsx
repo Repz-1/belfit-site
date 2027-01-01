@@ -1,6 +1,6 @@
 // Ecran « Ton plan arrive » (26/09, maquette validee par Raci) : ce que
 // voit le client entre l'envoi du questionnaire et la livraison du plan.
-// Heure limite = envoi + 48 h (si le questionnaire est arrive dans le
+// Heure limite = envoi + 72 h (si le questionnaire est arrive dans le
 // mois suivant le paiement ; sinon, la file, sans heure promise).
 import { tx, locale } from '../i18n/ecrans.js';
 import { tq } from '../i18n/questionnaire.js';
@@ -11,7 +11,7 @@ import { ongletActif } from './BottomNav.jsx';
 import { finDelaiQuestionnaire } from '../store/coach.js';
 import { APP_ANDROID, MSG_INACTIF } from '../services/app-android.js';
 
-const H48 = 48 * 3600 * 1000;
+const H48 = 72 * 3600 * 1000;
 const MAIL = 'contact@belfit.be';
 
 function quand(iso) {

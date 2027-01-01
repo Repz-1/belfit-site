@@ -250,10 +250,12 @@ export function CoachPage() {
     <div class="cp-carte cp-recu cp-offre cp-offre-ent" data-tarifs="entrainement">
       <div class={classeOffre('entrainement', 'cp-offre-part')} data-offre="entrainement">
         <div class="cp-recu-l cp-offre-ligne"><span><b>{t('cp_prod_ent')}</b><small>{t('cp_prod_ent_sous')}</small></span><span class="cp-prix cp-prix--petit">{PRIX.entrainement} €</span></div>
+        {!APP_ANDROID && <p class="cp-recu-m cp-offre-mensuel">{t("cp_prix_note_mois")}</p>}
         {commandesOuvertes() && paiementOuvert.value && <button class="cp-bt cp-bt--bleu" onClick={() => ouvrirAchat('entrainement')}>{t('cp_prod_choisir')}</button>}
       </div>
       <div class={classeOffre('pack', 'cp-offre-part')} data-offre="pack">
         <div class="cp-recu-l cp-offre-ligne"><span><b>{t('cp_prod_pack')}</b><small>{pr ? t('cp_pack_existant') : t('cp_prod_pack_sous')}</small></span><span class="cp-prix cp-prix--petit">{PRIX.pack} €</span></div>
+        {!APP_ANDROID && <p class="cp-recu-m cp-offre-mensuel">{t("cp_prix_note_mois")}</p>}
         {commandesOuvertes() && paiementOuvert.value && <button class="cp-bt cp-bt--vert" onClick={() => ouvrirAchat('pack')}>{t('cp_prod_choisir')}</button>}
       </div>
       {!paiementOuvert.value && <p class="cp-recu-m">{t('cp_prod_contact')}</p>}
@@ -354,10 +356,10 @@ export function CoachPage() {
       {vue === 'programme' && !(APP_ANDROID && !pr && !occupe) && (<>
 
       {/* 25/10 : plus d'avatar-icone ni de photo de salle (aucun vrai portrait dans le depot).
-          Les 3 « preuves » deviennent une carte : le delai (48 h) en gros, deux garanties en lignes. */}
+          Les 3 « preuves » deviennent une carte : le delai (72 h) en gros, deux garanties en lignes. */}
       {!pr && !occupe && (
         <div class="cp-carte cp-preuve">
-          <p class="cp-preuve-t"><b>48&nbsp;h</b><span>{t('cp_preuve_h')}</span></p>
+          <p class="cp-preuve-t"><b>72&nbsp;h</b><span>{t('cp_preuve_h')}</span></p>
           <ul class="cp-preuve-l">
             <li><span class="cp-coche" aria-hidden="true">✓</span>{t('cp_preuve_1')}</li>
             <li><span class="cp-coche" aria-hidden="true">✓</span>{t('cp_preuve_2')}</li>

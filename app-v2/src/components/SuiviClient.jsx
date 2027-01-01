@@ -151,7 +151,7 @@ export function SuiviClient({ onContinuer, onNouveau }) {
               : <button class="cp-bt cp-bt--gris" disabled>{tx('Bientôt disponible')}</button>}
           </>
         ) : (
-          <p class="cp-txt">{tx("Ton plan est en préparation, livré dans ton espace BelFit en ligne. Livraison sous 48 h si tu as envoyé ton questionnaire dans le mois qui suit ton paiement ; sinon, entre 48 h et 2 semaines.")}</p>
+          <p class="cp-txt">{tx("Ton plan est en préparation, livré dans ton espace BelFit en ligne. Livraison sous 72 h.")}</p>
         )}
       </div>}
     </div>
