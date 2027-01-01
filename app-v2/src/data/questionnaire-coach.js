@@ -191,7 +191,7 @@ export const CONSENTEMENTS = [
   { id: 'k2', requis: true,
     texte: "Je comprends que ce n'est pas un avis médical. Je dois signaler une pathologie, une grossesse ou un traitement." },
   { id: 'k3', requis: true, liens: [['CGV', 'cgv'], ['FAQ', 'faq']],
-    texte: "Je demande à recevoir mon plan tout de suite. Une fois livré, je perds mon droit de rétractation de 14 jours. Remboursement\u00A0: voir FAQ." },
+    texte: "Je souhaite recevoir mon plan dès qu'il est prêt. J'ai compris qu'une fois reçu, il n'est plus remboursable." },
 ];
 
 /** Vrai si une reponse demande l'avis d'un medecin avant le plan. */

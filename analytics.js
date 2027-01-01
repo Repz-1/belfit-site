@@ -89,21 +89,21 @@
   var TEXTES = {
     fr: {
       titre: 'Mesure d’audience',
-      txt: "BelFit mesure l'audience seulement si tu es d'accord. Pas de publicité.",
+      txt: "Cookies d'audience, sans pub.",
       lien: 'Confidentialité',
       non: 'Refuser',
       oui: 'Accepter'
     },
     en: {
       titre: 'Audience measurement',
-      txt: 'BelFit measures audience only if you agree. No ads.',
+      txt: 'Audience cookies, no ads.',
       lien: 'Privacy',
       non: 'Decline',
       oui: 'Accept'
     },
     nl: {
       titre: 'Bezoekersmeting',
-      txt: 'BelFit meet het bezoek alleen als je akkoord gaat. Geen reclame.',
+      txt: 'Bezoekerscookies, geen reclame.',
       lien: 'Privacy',
       non: 'Weigeren',
       oui: 'Aanvaarden'

@@ -44,9 +44,9 @@ const Q = {
   'Je comprends que ce n\'est pas un avis médical. Je dois signaler une pathologie, une grossesse ou un traitement.':
     ['I understand that this is not medical advice. I must report any medical condition, pregnancy or treatment.',
       'Ik begrijp dat dit geen medisch advies is. Ik moet een aandoening, zwangerschap of behandeling melden.'],
-  'Je demande à recevoir mon plan tout de suite. Une fois livré, je perds mon droit de rétractation de 14 jours. Remboursement : voir FAQ.':
-    ['I ask to receive my plan straight away. Once it is delivered, I lose my 14-day right of withdrawal. Refund: see FAQ.',
-      'Ik vraag om mijn plan meteen te ontvangen. Zodra het geleverd is, verlies ik mijn herroepingsrecht van 14 dagen. Terugbetaling: zie FAQ.'],
+  'Je souhaite recevoir mon plan dès qu\'il est prêt. J\'ai compris qu\'une fois reçu, il n\'est plus remboursable.':
+    ['I\'d like to receive my plan as soon as it\'s ready. I understand that once received, it can no longer be refunded.',
+      'Ik wil mijn plan ontvangen zodra het klaar is. Ik begrijp dat het na ontvangst niet meer terugbetaald kan worden.'],
 
   // ---- bilan du mois (ancien parcours, encore lisible)
   'Ton bilan du mois': ['Your monthly review', 'Je maandelijkse evaluatie'], 'Ton bilan': ['Your review', 'Je evaluatie'],
