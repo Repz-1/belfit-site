@@ -89,30 +89,24 @@
   var TEXTES = {
     fr: {
       titre: 'Mesure d’audience',
-      txt: 'BelFit mesure l’audience du site seulement si tu es d’accord. Rien n’est envoyé à Google avant ton choix. Pas de publicité.',
-      lien: 'Politique de confidentialité',
+      txt: "BelFit mesure l'audience seulement si tu es d'accord. Pas de publicité.",
+      lien: 'Confidentialité',
       non: 'Refuser',
-      oui: 'Accepter',
-      etat_oui: 'Choix actuel : accepté.',
-      etat_non: 'Choix actuel : refusé.'
+      oui: 'Accepter'
     },
     en: {
       titre: 'Audience measurement',
-      txt: 'BelFit measures site traffic only if you agree. Nothing is sent to Google before your choice. No advertising.',
-      lien: 'Privacy policy',
+      txt: 'BelFit measures audience only if you agree. No ads.',
+      lien: 'Privacy',
       non: 'Decline',
-      oui: 'Accept',
-      etat_oui: 'Current choice: accepted.',
-      etat_non: 'Current choice: declined.'
+      oui: 'Accept'
     },
     nl: {
       titre: 'Bezoekersmeting',
-      txt: 'BelFit meet het bezoek aan de site enkel als je akkoord gaat. Er wordt niets naar Google gestuurd voor jouw keuze. Geen reclame.',
-      lien: 'Privacybeleid',
+      txt: 'BelFit meet het bezoek alleen als je akkoord gaat. Geen reclame.',
+      lien: 'Privacy',
       non: 'Weigeren',
-      oui: 'Aanvaarden',
-      etat_oui: 'Huidige keuze: aanvaard.',
-      etat_non: 'Huidige keuze: geweigerd.'
+      oui: 'Aanvaarden'
     }
   };
 
@@ -141,11 +135,8 @@
     bandeau.setAttribute('role', 'dialog');
     var T = TEXTES[langue()];
     bandeau.setAttribute('aria-label', T.titre);
-    var etat = forcer && (c === 'accepte' || c === 'refuse')
-      ? '<span class="bf-analytics-etat">' + (c === 'accepte' ? T.etat_oui : T.etat_non) + '</span> '
-      : '';
     bandeau.innerHTML =
-      '<p>' + etat + T.txt + ' <a href="/confidentialite.html">' + T.lien + '</a></p>' +
+      '<p>' + T.txt + ' <a href="/confidentialite.html">' + T.lien + '</a></p>' +
       '<div class="bf-analytics-actions">' +
       '<button type="button" data-choix="refuse">' + T.non + '</button>' +
       '<button type="button" data-choix="accepte">' + T.oui + '</button>' +
@@ -197,7 +188,6 @@
     'border-radius:16px;box-shadow:0 8px 32px rgba(22,19,15,.16);padding:14px 14px 12px;' +
     'font-family:Satoshi,Manrope,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}' +
     '.bf-analytics p{margin:0 0 12px;font-size:13.5px;line-height:1.45;font-weight:500}' +
-    '.bf-analytics-etat{font-weight:700;color:#8F6200}' +
     '.bf-analytics a{color:#8F6200;font-weight:700}' +
     '.bf-analytics-actions{display:flex;gap:8px;justify-content:flex-end}' +
     '.bf-analytics button{font:inherit;font-size:14px;font-weight:700;border-radius:12px;padding:10px 14px;cursor:pointer}' +
