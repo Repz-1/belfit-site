@@ -1,4 +1,6 @@
 import { useState, useRef, useEffect } from 'preact/hooks';
+import { ageMineur, MESSAGE_AGE_MINIMUM } from '../data/questionnaire-coach.js';
+import { tq as traduireAge } from '../i18n/questionnaire.js';
 import { calculerBesoins } from '../data/tdee.js';
 import { setObjectifs, calculBaseFait, poidsCalcul, objectifs, profilBesoins } from '../store/journal.js';
 import '../styles/besoins.css';
@@ -289,6 +291,7 @@ export function Besoins() {
   };
 
   const valider = () => {
+    if (ageMineur(f.age)) return;
     if (ecritureBloquee()) return;   // alimentation fermee : calcul consultable, pas applicable
     setEnvoi(true);
     if (mode === 'manuel') {
@@ -352,7 +355,8 @@ export function Besoins() {
                 {f.taille} cm
               </button>
             </div>
-            {roue === 'age' && <Roue key="age" min={16} max={80} pas={1} valeur={+f.age} unite="ans" onChange={(v) => maj('age', v)} />}
+            {roue === 'age' && <Roue key="age" min={18} max={80} pas={1} valeur={+f.age} unite="ans" onChange={(v) => maj('age', v)} />}
+            {ageMineur(f.age) && <p role="status">{traduireAge(MESSAGE_AGE_MINIMUM)}</p>}
             {roue === 'poids' && <Roue key="poids" min={40} max={180} pas={1} valeur={+f.poids} unite="kg" onChange={(v) => maj('poids', v)} />}
             {roue === 'taille' && <Roue key="taille" min={140} max={210} pas={1} valeur={+f.taille} unite="cm" onChange={(v) => maj('taille', v)} />}
 

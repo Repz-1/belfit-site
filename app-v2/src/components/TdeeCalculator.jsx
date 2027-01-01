@@ -1,4 +1,6 @@
 import { useState, useRef } from 'preact/hooks';
+import { ageMineur, MESSAGE_AGE_MINIMUM } from '../data/questionnaire-coach.js';
+import { tq as traduireAge } from '../i18n/questionnaire.js';
 import { calculerBesoins, NIVEAUX_ACTIVITE, INTENSITES, OBJECTIFS } from '../data/tdee.js';
 import { setObjectifs, calculBaseFait, poidsCalcul, objectifs, profilBesoins } from '../store/journal.js';
 import { estPremium } from './PremiumPage.jsx';
@@ -259,7 +261,8 @@ export function TdeeCalculator({ montre, fermer, retour }) {
   // juger un corps, seulement d'attraper une frappe qui a derape.
   const partProt = r.kcal ? (r.prot * 4) / r.kcal : 0;
   const alerte =
-    (+f.poids < 30 || +f.poids > 250) ? 'Poids inhabituel : vérifie la valeur saisie.'
+    ageMineur(f.age) ? traduireAge(MESSAGE_AGE_MINIMUM)
+      : (+f.poids < 30 || +f.poids > 250) ? 'Poids inhabituel : vérifie la valeur saisie.'
       : (+f.taille < 120 || +f.taille > 230) ? 'Taille inhabituelle : vérifie la valeur saisie.'
         : (+f.age < 14 || +f.age > 100) ? 'Âge inhabituel : vérifie la valeur saisie.'
           // Seuil a 30 % : le cas reel de Raci (147 kg au lieu de 97)
@@ -274,6 +277,7 @@ export function TdeeCalculator({ montre, fermer, retour }) {
   const macrosVides = mode === 'manuel' && kcalVise > 0 && kcalMacros === 0;
 
   const appliquer = () => {
+    if (ageMineur(f.age)) return;
     if (macrosVides) return;
     if (ecritureBloquee()) return;   // alimentation fermee : calcul consultable, pas applicable
     if (mode === 'manuel') {
@@ -397,7 +401,7 @@ export function TdeeCalculator({ montre, fermer, retour }) {
               </select>
             </label>
             <label class="bs-p">
-              <input type="number" value={f.age} style={{ width: larg(f.age) }}
+              <input type="number" min="18" value={f.age} style={{ width: larg(f.age) }}
                 onInput={e => num('age', e.currentTarget.value)} />
               <i>ans</i>
             </label>

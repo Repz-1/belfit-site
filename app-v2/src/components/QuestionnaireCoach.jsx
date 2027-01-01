@@ -12,7 +12,7 @@ import { Icone } from './IconesCoach.jsx';
 import { useRetour } from '../services/retour.js';
 import { profilBesoins, poidsCalcul } from '../store/journal.js';
 import { tq } from '../i18n/questionnaire.js';
-import { PREMIER_PLAN, MISE_A_JOUR, CONSENTEMENTS, LIENS_LEGAUX, repondue, lisible, dateLisible, alerteSante, allergieGrave, optionsDe , optionsAliments } from '../data/questionnaire-coach.js';
+import { ageMineur, MESSAGE_AGE_MINIMUM, PREMIER_PLAN, MISE_A_JOUR, CONSENTEMENTS, LIENS_LEGAUX, repondue, lisible, dateLisible, alerteSante, allergieGrave, optionsDe , optionsAliments } from '../data/questionnaire-coach.js';
 import { NOMS_ALIMENTS } from '../data/aliments.js';
 import { QUESTIONNAIRE_ENTRAINEMENT, CONSENTEMENTS_ENTRAINEMENT, alerteSanteEntrainement } from '../data/questionnaire-entrainement.js';
 import { photosQuestionnaire, reduirePhoto, poserPhoto, chargerPhotos } from '../services/photos-questionnaire.js';
@@ -340,7 +340,9 @@ function Question({ q, rep, toutes, maj, erreur }) {
       {q.id === 'reaction' && allergieGrave(toutes) && (
         <div class="qc-alerte-rouge"><Icone nom="shield-check" taille={16} /><span>{tq('Gonflement ou malaise\u00A0: cet aliment sera exclu à 100 % de ton plan, sans substitut risqué.')}</span></div>
       )}
-      {erreur && <p class="qc-err">{tq('Réponds à cette question pour continuer.')}</p>}
+      {q.id === 'age' && ageMineur(r)
+        ? <p class="qc-err" role="status">{tq(MESSAGE_AGE_MINIMUM)}</p>
+        : erreur && <p class="qc-err">{tq('Réponds à cette question pour continuer.')}</p>}
     </div>
   );
 }
@@ -475,6 +477,7 @@ export function QuestionnaireCoach({ type, onFermer, onTermine, precedentes = nu
   // ----- Recapitulatif + consentements K -----
   if (vue === 'recap') {
     const manqueK = CONSENTS.filter(c => c.requis && !consent[c.id]);
+    const mineur = ageMineur(rep.age);
     return (
       <div class="pg-coach pg-qc">
         <Entete sansBandeau retour={() => ouvrir(sections.length - 1)} />
@@ -497,6 +500,7 @@ export function QuestionnaireCoach({ type, onFermer, onTermine, precedentes = nu
             </div>
           );
         })}
+        {mineur && <p class="qc-err" role="status">{tq(MESSAGE_AGE_MINIMUM)}</p>}
         {alerteDe(type, rep) && <p class="qc-alerte">{tq(ENT(type) ? 'Tu as signalé un point de santé. Demande l\u2019accord de ton médecin avant de commencer ton programme.' : 'Tu as signalé un point de santé. Montre ton plan à ton médecin avant de le commencer.')}</p>}
         <div class="qc-carte">
           {CONSENTS.map(c => {
@@ -511,8 +515,8 @@ export function QuestionnaireCoach({ type, onFermer, onTermine, precedentes = nu
             );
           })}
         </div>
-        <button class={'qc-cta' + (manqueK.length ? ' qc-cta--gris' : '')} disabled={manqueK.length > 0}
-          onClick={() => { if (!manqueK.length && CONSENTS.filter(c => c.requis).every(c => consent[c.id] === true)) { envoye.current = true; onTermine(nettoyer(), alerteDe(type, rep), { allergieGrave: ENT(type) ? false : allergieGrave(rep), consentements: consent }); } }}>{tq('Envoyer à mon coach')}</button>
+        <button class={'qc-cta' + (manqueK.length || mineur ? ' qc-cta--gris' : '')} disabled={manqueK.length > 0 || mineur}
+          onClick={() => { if (!manqueK.length && !mineur && CONSENTS.filter(c => c.requis).every(c => consent[c.id] === true)) { envoye.current = true; onTermine(nettoyer(), alerteDe(type, rep), { allergieGrave: ENT(type) ? false : allergieGrave(rep), consentements: consent }); } }}>{tq('Envoyer à mon coach')}</button>
         <p class="qc-note">{tq(ENT(type) ? "Ton coach te renverra ton programme d'entraînement dans l'app." : "Tu recevras ton plan dans l'app et par e-mail.")}</p>
       </div>
     );
