@@ -53,6 +53,9 @@
     root.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
       el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
     });
+    root.querySelectorAll('[data-annee]').forEach(function (el) {
+      el.textContent = String(new Date().getFullYear());
+    });
   }
 
   // 20/11 : selecteur FR / EN / NL. Toute page qui contient un element

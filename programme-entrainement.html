@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <script src="/analytics.js"></script>
-<script src="/i18n-strings.js?v=55"></script>
-<script src="/i18n.js?v=5"></script>
+<script src="/i18n-strings.js?v=56"></script>
+<script src="/i18n.js?v=6"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="ope_title">Programme d&#x27;entraînement personnalisé en ligne — BelFit</title>
@@ -793,7 +793,26 @@
     .op-faq details p { margin-bottom: 0.5rem; }
     .op-autres { display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; margin-top: 0.5rem; }
     .op-autres a { font-weight: 700; }
-  </style>
+
+    /* 01/2027 : apercu des exercices, avec les photos de l'espace client */
+    .exo-bloc { max-width: 980px; margin: 0 auto; }
+    .exo-bloc > .section-title, .exo-bloc > .section-intro { text-align: center; }
+    .exo-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1.4rem; }
+    .exo-apercu { margin: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+    .exo-anim { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--bg-soft); }
+    .exo-anim img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .exo-anim .exo-anim-b { opacity: 0; animation: exo-boucle 3s ease-in-out infinite; }
+    .exo-apercu figcaption { padding: 0.6rem 0.65rem; font-size: 0.85rem; font-weight: 700; line-height: 1.3; color: var(--text); text-align: center; }
+    .exo-bloc .exo-caption { margin: 0.8rem 0 0; text-align: center; color: var(--text-muted); font-size: 0.85rem; }
+    .exo-details { margin: 1.4rem auto 0; max-width: 760px; padding-left: 1.2rem; color: var(--text-muted); }
+    .exo-details li + li { margin-top: 0.5rem; }
+    .exo-bloc .section-intro { color: var(--text-muted); max-width: 680px; margin-left: auto; margin-right: auto; }
+    @keyframes exo-boucle { 0%, 38% { opacity: 0; } 50%, 88% { opacity: 1; } 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .exo-anim .exo-anim-b { animation: none; opacity: 0; } }
+    @media (min-width: 860px) { .exo-grille { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .value-strip { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin: 0 auto; }
+    .hero-ctas { margin-bottom: 0; }
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -819,8 +838,9 @@
 <div class="op-price-card"><div class="price"><span class="price-amount">80&nbsp;€</span><span class="price-note" data-i18n="ope_pnote">/ mois, sans abonnement</span></div>
 <div class="op-ctas"><a class="btn btn-accent" href="/v2/?onglet=coach&amp;offre=entrainement" data-i18n="ope_cta">Choisir, 80 €</a></div></div>
 </div></section>
+<section class="op-section" id="exercices"><div class="wrap"><div class="exo-bloc" data-i18n-html="ope_exo"><h2 class="section-title">Vois chaque mouvement</h2><p class="section-intro">Dans ton espace BelFit, deux images par exercice s’enchaînent pour te montrer le mouvement. Tu peux les ouvrir en grand.</p><div class="exo-grille"><figure class="exo-apercu"><div class="exo-anim"><img src="/img/exercices/Barbell_Full_Squat/0-240.webp?v=1" width="360" height="240" alt="Squat (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Barbell_Full_Squat/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption>Squat (Barre)</figcaption></figure><figure class="exo-apercu"><div class="exo-anim"><img src="/img/exercices/Barbell_Bench_Press_-_Medium_Grip/0-240.webp?v=1" width="360" height="240" alt="Développé Couché (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Barbell_Bench_Press_-_Medium_Grip/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption>Développé Couché (Barre)</figcaption></figure><figure class="exo-apercu"><div class="exo-anim"><img src="/img/exercices/Bent_Over_Barbell_Row/0-240.webp?v=1" width="360" height="240" alt="Rowing Penché (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Bent_Over_Barbell_Row/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption>Rowing Penché (Barre)</figcaption></figure><figure class="exo-apercu"><div class="exo-anim"><img src="/img/exercices/Barbell_Curl/0-240.webp?v=1" width="360" height="240" alt="Curl Biceps (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Barbell_Curl/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption>Curl Biceps (Barre)</figcaption></figure></div><p class="exo-caption">Exemples d’exercices. Ton programme est écrit pour toi.</p></div></div></section>
 <section class="op-section"><div class="wrap"><div class="op-card"><h2 data-i18n="op_t_pourqui">Pour qui ?</h2><ul data-i18n-html="ope_pourqui"><li>BELFIT est réservé aux adultes : il faut avoir 18 ans ou plus pour commander et pour l&#x27;utiliser.</li><li>Le coaching n&#x27;est pas un service médical et ne remplace pas l&#x27;avis d&#x27;un médecin.</li></ul></div></div></section>
-<section class="op-section"><div class="wrap"><div class="op-card"><h2 data-i18n="op_t_recois">Ce que tu reçois</h2><div data-i18n-html="ope_recois"><ul><li>Un programme sur mesure écrit par ton coach : tes séances, les exercices, le nombre de séries et de répétitions</li><li>Le suivi de tes séances dans l&#x27;onglet Entraînement de ton espace BelFit en ligne, où tu notes tes charges et tes répétitions</li><li>Ton programme livré dans l&#x27;onglet Entraînement de ton espace BelFit en ligne, avec un e-mail à la livraison</li></ul><p style="margin-top:0.9rem">Les photos demandées dans le questionnaire entraînement sont facultatives.</p></div></div></div></section>
+<section class="op-section"><div class="wrap"><div class="op-card"><h2 data-i18n="op_t_recois">Ce que tu reçois</h2><div data-i18n-html="ope_recois"><ul><li>Un programme sur mesure écrit par ton coach : tes séances, les exercices, le nombre de séries et de répétitions, et les consignes de ton coach</li><li>Des images animées, en boucle, pour voir le mouvement de chaque exercice, en petit ou en plein écran</li><li>Le suivi de tes séances dans l’onglet Entraînement : tu coches tes séries, tu notes tes poids et tes répétitions, et tout est enregistré automatiquement</li><li>Ce que tu as fait la dernière fois et l’historique de tes séances</li><li>Ton programme livré dans l’onglet Entraînement de ton espace BelFit en ligne, avec un e-mail à la livraison</li></ul><p style="margin-top:0.9rem">Les photos demandées dans le questionnaire entraînement sont facultatives.</p></div></div></div></section>
 <section class="op-section"><div class="wrap"><div class="op-card"><h2 data-i18n="op_t_comment">Comment ça marche, étape par étape</h2><ol class="op-steps" data-i18n-html="ope_etapes"><li><span>Tu choisis le programme d&#x27;entraînement et tu paies. Tu paies en ligne par Bancontact ou par carte bancaire (via Mollie), ou par virement bancaire sur invitation de ton coach.</span></li><li><span>Tu remplis le questionnaire entraînement dans ton espace BelFit en ligne. Tes réponses sont enregistrées au fur et à mesure sur ton appareil, et ne sont envoyées en ligne que lorsque tu donnes ton accord et envoies le questionnaire.</span></li><li><span>Ton coach écrit ton programme à partir de tes réponses.</span></li><li><span>Ton programme arrive dans l&#x27;onglet Entraînement de ton espace BelFit en ligne, et tu reçois un e-mail.</span></li></ol></div></div></section>
 <section class="op-section"><div class="wrap"><div class="op-card"><h2 data-i18n="op_t_delai">Le délai</h2><div data-i18n-html="ope_delai"><p>Livraison sous 72 h après l’envoi de ton questionnaire.</p><p>Si tu paies par virement, la livraison se fait dans les 72 heures après la réception du virement.</p></div></div></div></section>
 <section class="op-section" id="faq"><div class="wrap"><div class="op-card op-faq"><h2 data-i18n="op_t_faq">Questions fréquentes</h2><div data-i18n-html="ope_faq"><details open><summary>C&#x27;est un abonnement ?</summary><div><p>80 € / mois, sans abonnement.</p><p>Ce n&#x27;est pas un abonnement : rien n&#x27;est prélevé automatiquement, c&#x27;est toi qui décides de continuer.</p><p>Chaque achat se paie séparément.</p></div></details><details><summary>Est-ce que je peux être remboursé ?</summary><div><p>Oui, tant que ton plan ou ton programme n&#x27;a pas été livré : écris-nous dans les 14 jours qui suivent ton achat et tu es remboursé en entier.</p><p>Si BelFit ne livre pas ton plan ou ton programme, par exemple parce que ton coach ne peut pas le construire (notamment si ta situation demande d'abord un suivi médical), tu es remboursé en entier (80 €). Pour le pack, consulte les <a href="/cgv.html#cgv">conditions de vente</a>.</p></div></details><details><summary>Et le droit de rétractation ?</summary><div><p>Tu disposes de 14 jours à compter de ton achat pour te rétracter, sans avoir à te justifier.</p><p>Avant de payer, tu demandes expressément à recevoir ton plan ou ton programme sans attendre la fin de ce délai, et tu reconnais perdre ton droit de rétractation une fois livré. Après la livraison, le droit de rétractation ne s&#x27;applique donc plus.</p></div></details><details><summary>À partir de quel âge ?</summary><div><p>Il faut avoir 18 ans ou plus pour commander et pour utiliser BELFIT, qui est réservé aux adultes.</p></div></details><p style="margin-top:1rem"><a href="/cgv.html">Lire les conditions de vente et la FAQ complète</a></p></div></div></div></section>

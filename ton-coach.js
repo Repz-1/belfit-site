@@ -12,12 +12,16 @@
  * masquee meme si "publier" vaut true.
  */
 window.BELFIT_TON_COACH = {
-  publier: false,
+  publier: true,
 
   // Photo de Raci.
   photo: "/img/ton-coach-raci.jpg",
   photoAlt: { fr: "Raci, coach BelFit", en: "Raci, BelFit coach", nl: "Raci, BelFit-coach" },
-  bio: { fr: "", en: "", nl: "" },
+  bio: {
+    fr: "Raci, fondateur de BelFit\nPassionné de musculation et de nutrition, j’ai construit un parcours solide depuis plus de 20 ans, en ajustant et en appliquant ce qui fonctionne vraiment au quotidien.\nCe que j’aime avant tout, c’est le partage.\nAujourd’hui, avec BelFit, je mets cette expérience au service de plans nutritionnels personnalisés, d’un suivi entraînement adapté et d’un accompagnement simple et concret.",
+    en: "Raci, founder of BelFit\nPassionate about weight training and nutrition, I have built a solid background over more than 20 years, adjusting and applying what really works in everyday life.\nWhat I love above all is sharing.\nToday, with BelFit, I use this experience to provide personalised nutrition plans, tailored training monitoring and simple, practical support.",
+    nl: "Raci, oprichter van BelFit\nAls liefhebber van krachttraining en voeding heb ik in meer dan 20 jaar een solide parcours opgebouwd, door aan te passen en toe te passen wat echt werkt in het dagelijks leven.\nWat ik vooral leuk vind, is delen.\nVandaag stel ik met BelFit deze ervaring ten dienste van persoonlijke voedingsplannen, een aangepaste opvolging van de training en een eenvoudige, concrete begeleiding."
+  },
   // Vrais avis transmis par Raci : citations exactes, gardees en francais dans toutes les langues.
   // Ne pas les traduire ni les corriger.
   avis: [

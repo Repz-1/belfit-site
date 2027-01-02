@@ -55,7 +55,14 @@ for (const langue of ['nl', 'en']) {
     p.on('pageerror', (e) => erreurs.push(e.message));
     await p.goto('http://127.0.0.1:' + PORT + page, { waitUntil: 'domcontentloaded', timeout: 20000 });
     await p.waitForTimeout(600);
-    const texte = await p.evaluate(() => document.body.innerText);
+    const texte = await p.evaluate(() => {
+      let texte = document.body.innerText;
+      // Les avis clients restent volontairement dans leur langue d'origine (français).
+      for (const q of document.querySelectorAll('#ton-coach-avis blockquote[lang="fr"]')) {
+        texte = texte.replace(q.innerText, '');
+      }
+      return texte;
+    });
     const htmlLang = await p.evaluate(() => document.documentElement.lang || '');
     const fautes = [];
     let m;

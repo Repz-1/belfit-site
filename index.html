@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <script src="/analytics.js"></script>
-<script src="/i18n-strings.js?v=55"></script>
-<script src="/i18n.js?v=5"></script>
+<script src="/i18n-strings.js?v=56"></script>
+<script src="/i18n.js?v=6"></script>
   <meta charset="utf-8">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.belfit.be/">
@@ -742,7 +742,30 @@
     .avis-card blockquote { color: var(--text); font-size: 0.95rem; margin: 0 0 0.6rem; }
     .avis-card figcaption { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; }
     .coach-apercu { max-width: 900px; margin: 0 auto 1.25rem; padding: 0.6rem 1rem; border: 2px dashed var(--accent); border-radius: var(--radius-sm); color: var(--accent); font-weight: 800; text-align: center; }
-  </style>
+
+    /* 01/2027 : apercu des exercices, avec les photos de l'espace client */
+    .exo-bloc { max-width: 980px; margin: 0 auto; }
+    .exo-bloc > .section-title, .exo-bloc > .section-intro { text-align: center; }
+    .exo-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1.4rem; }
+    .exo-apercu { margin: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+    .exo-anim { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--bg-soft); }
+    .exo-anim img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .exo-anim .exo-anim-b { opacity: 0; animation: exo-boucle 3s ease-in-out infinite; }
+    .exo-apercu figcaption { padding: 0.6rem 0.65rem; font-size: 0.85rem; font-weight: 700; line-height: 1.3; color: var(--text); text-align: center; }
+    .exo-bloc .exo-caption { margin: 0.8rem 0 0; text-align: center; color: var(--text-muted); font-size: 0.85rem; }
+    .exo-details { margin: 1.4rem auto 0; max-width: 760px; padding-left: 1.2rem; color: var(--text-muted); }
+    .exo-details li + li { margin-top: 0.5rem; }
+    .exo-bloc .section-intro { color: var(--text-muted); max-width: 680px; margin-left: auto; margin-right: auto; }
+    @keyframes exo-boucle { 0%, 38% { opacity: 0; } 50%, 88% { opacity: 1; } 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .exo-anim .exo-anim-b { animation: none; opacity: 0; } }
+    @media (min-width: 860px) { .exo-grille { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media all { }
+    div.value-strip { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin: 0 auto; }
+    .hero-ctas { margin-bottom: 0; }
+    .coach-bio-nom { display: block; color: var(--text); font-size: 1.3rem; margin-bottom: 0.9rem; }
+    .coach-bio-ligne { display: block; margin-bottom: 0.8rem; }
+    .coach-bio-ligne:last-child { margin-bottom: 1rem; }
+</style>
   <!-- Donnees structurees (01/2027) : pas d'adresse postale, en attente de Raci. -->
   <script type="application/ld+json">
 {
@@ -841,7 +864,7 @@
       </a>
       <nav data-i18n-aria="ix_nav_aria" class="nav" aria-label="Navigation principale">
         <a data-i18n="ix_nav1" class="nav-link" href="#offre">Offres</a>
-        <a class="nav-link" href="#processus" data-i18n="ix_nav2">Processus</a>
+        <a class="nav-link" href="#processus" data-i18n="ix_nav2">Comment ça marche</a>
         <div data-langues></div>
       </nav>
     </div>
@@ -850,119 +873,101 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <img class="hero-logo" src="belfit-logo-bf.png" width="180" height="74" alt="BelFit">
-        <div data-i18n="ix_eyebrow" class="eyebrow">Coaching nutrition et entraînement</div>
         <h1 data-i18n="ix_h1">Ton alimentation et ton entraînement, sur mesure</h1>
         <p data-i18n="ix_lead" class="hero-lead">Ton coach prépare ton plan alimentaire, ton programme d’entraînement, ou les deux. Tu retrouves tout dans ton espace BelFit en ligne.</p>
         <div class="hero-ctas">
-          <a data-i18n="ix_ouvrir" class="btn btn-primary" href="/v2/">Ouvrir mon espace</a>
-          <a data-i18n="ix_acheter" class="btn btn-secondary" href="#offre">Voir les offres</a>
+          <a data-i18n="ix_acheter" class="btn btn-accent" href="#offre">Voir les offres</a>
+        <a data-i18n="ix_ouvrir" class="btn btn-secondary" href="/v2/">Ouvrir mon espace</a>
           <a data-i18n="ix_contacter" class="btn btn-ghost" href="mailto:contact@belfit.be" data-contact>Contacter</a>
         </div>
       </div>
     </section>
 
     <section data-i18n-html="ix_offre" id="offre">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-label">Offres</p>
-          <h2 class="section-title">Trois offres claires, sans abonnement</h2>
-          <p class="section-intro">
+<div class="wrap">
+<div class="section-head">
+<h2 class="section-title">Trois offres, sans abonnement</h2>
+<p class="section-intro">
             Choisis un mois de coaching alimentaire avec ajustements, un programme d’entraînement, ou les deux ensemble.
           </p>
-        </div>
-
-        <div class="offer-grid trio">
-          <article class="offer-card featured">
-            <h3>Coaching nutrition</h3>
-            <div class="price">
-              <span class="price-amount">80&nbsp;€</span>
-              <span class="price-note">/ mois, sans abonnement</span>
-            </div>
-            <ul>
-              <li>Plan nutrition personnalisé</li>
-              <li>Ajustements de ton plan inclus pendant le mois</li>
-              <li>Livraison sous 72 h</li>
-              <li>Accès à ton espace BelFit en ligne</li>
-            </ul>
-            <a class="btn btn-accent" href="/v2/?onglet=coach&amp;offre=plan">Commencer, 80&nbsp;€</a>
-<a class="offer-more" href="/coaching-nutrition">Voir le détail</a>
-          </article>
-<article class="offer-card">
-<h3>Programme d’entraînement</h3>
+</div>
+<div class="offer-grid trio">
+<article class="offer-card featured">
+<h3>Coaching nutrition</h3>
 <div class="price">
-<span class="price-amount">80&nbsp;€</span>
+<span class="price-amount">80 €</span>
 <span class="price-note">/ mois, sans abonnement</span>
 </div>
 <ul>
-<li>Programme sur mesure écrit par ton coach</li>
-<li>Séances, charges et répétitions suivies dans ton espace BelFit en ligne</li>
+<li>Plan nutrition personnalisé</li>
+<li>Ajustements de ton plan inclus pendant le mois</li>
+<li>Livraison sous 72 h</li>
+<li>Accès à ton espace BelFit en ligne</li>
 </ul>
-<a class="btn btn-secondary" href="/v2/?onglet=coach&amp;offre=entrainement">Choisir, 80&nbsp;€</a>
+<a class="btn btn-accent" href="/v2/?onglet=coach&amp;offre=plan">Commencer, 80 €</a>
+<a class="offer-more" href="/coaching-nutrition">Voir le détail</a>
+</article>
+<article class="offer-card">
+<h3>Programme d’entraînement</h3>
+<div class="price">
+<span class="price-amount">80 €</span>
+<span class="price-note">/ mois, sans abonnement</span>
+</div>
+<ul><li>Un programme sur mesure : exercices, séries et répétitions</li><li>Des images animées pour voir les mouvements</li><li>Ton suivi : coche tes séries et note tes poids et répétitions</li></ul>
+<a class="btn btn-secondary" href="/v2/?onglet=coach&amp;offre=entrainement">Choisir, 80 €</a>
 <a class="offer-more" href="/programme-entrainement">Voir le détail</a>
 </article>
 <article class="offer-card">
 <h3>Pack alimentation + entraînement</h3>
 <div class="price">
-<span class="price-amount">130&nbsp;€</span>
+<span class="price-amount">130 €</span>
 <span class="price-note">/ mois, sans abonnement</span>
 </div>
 <ul>
 <li>Plan nutrition personnalisé, ajustements inclus pendant le mois</li>
 <li>Programme d’entraînement sur mesure</li>
 </ul>
-<a class="btn btn-secondary" href="/v2/?onglet=coach&amp;offre=pack">Choisir, 130&nbsp;€</a>
+<a class="btn btn-secondary" href="/v2/?onglet=coach&amp;offre=pack">Choisir, 130 €</a>
 <a class="offer-more" href="/pack-nutrition-entrainement">Voir le détail</a>
 </article>
-        </div>
-      </div>
-    </section>
+</div>
+</div>
+</section>
 
 
+    <section id="exercices" style="padding-top:0"><div class="wrap"><div class="exo-bloc" data-i18n-html="ix_exo"><h2 class="section-title">Vois chaque mouvement</h2><p class="section-intro">Dans ton espace BelFit, deux images par exercice s’enchaînent pour te montrer le mouvement. Tu peux les ouvrir en grand.</p><div class="exo-grille"><figure class="exo-apercu"><div class="exo-anim"><img src="/img/exercices/Barbell_Full_Squat/0-240.webp?v=1" width="360" height="240" alt="Squat (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Barbell_Full_Squat/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption>Squat (Barre)</figcaption></figure><figure class="exo-apercu"><div class="exo-anim"><img src="/img/exercices/Barbell_Bench_Press_-_Medium_Grip/0-240.webp?v=1" width="360" height="240" alt="Développé Couché (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Barbell_Bench_Press_-_Medium_Grip/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption>Développé Couché (Barre)</figcaption></figure><figure class="exo-apercu"><div class="exo-anim"><img src="/img/exercices/Bent_Over_Barbell_Row/0-240.webp?v=1" width="360" height="240" alt="Rowing Penché (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Bent_Over_Barbell_Row/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption>Rowing Penché (Barre)</figcaption></figure><figure class="exo-apercu"><div class="exo-anim"><img src="/img/exercices/Barbell_Curl/0-240.webp?v=1" width="360" height="240" alt="Curl Biceps (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Barbell_Curl/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption>Curl Biceps (Barre)</figcaption></figure></div><p class="exo-caption">Exemples d’exercices. Ton programme est écrit pour toi.</p></div></div></section>
     <section data-i18n-html="ix_processus" id="processus">
-      <div class="wrap">
-        <div class="process">
-          <div class="section-head">
-            <p class="section-label">Processus</p>
-            <h2 class="section-title">En 3 étapes</h2>
-            <p class="section-intro">Simple, rapide, sans abonnement.</p>
-          </div>
-          <ol class="steps">
-            <li class="step">
-              <div class="step-num" aria-hidden="true"></div>
-              <h3>Choisis ton offre et paie une seule fois</h3>
-            </li>
-            <li class="step">
-              <div class="step-num" aria-hidden="true"></div>
-              <h3>Remplis le questionnaire</h3>
-            </li>
-            <li class="step">
-              <div class="step-num" aria-hidden="true"></div>
-              <h3>Reçois ton plan ou ton programme</h3>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
+<div class="wrap">
+<div class="process">
+<div class="section-head">
+<h2 class="section-title">En 3 étapes</h2>
+</div>
+<ol class="steps">
+<li class="step">
+<div aria-hidden="true" class="step-num"></div>
+<h3>Choisis ton offre et paie une seule fois</h3>
+</li>
+<li class="step">
+<div aria-hidden="true" class="step-num"></div>
+<h3>Remplis le questionnaire</h3>
+</li>
+<li class="step">
+<div aria-hidden="true" class="step-num"></div>
+<h3>Reçois ton plan ou ton programme</h3>
+</li>
+</ol>
+</div>
+</div>
+</section>
 
     <section>
       <div class="wrap">
         <div data-i18n-html="ix_valeurs" class="value-strip">
-          <div class="value-item">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
-            <h3>Personnalisé</h3>
-            <p>Un plan ou un programme fait pour toi, pas un PDF générique.</p>
-          </div>
-          <div class="value-item">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
-            <h3>Espace en ligne</h3>
-            <p>Questionnaire et suivi directement dans BelFit.</p>
-          </div>
-          <div class="value-item">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div>
-            <h3>Sans abonnement</h3>
-          </div>
-        </div>
+<div class="value-item">
+<div aria-hidden="true" class="icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></div>
+<h3>Personnalisé</h3>
+<p>Un plan ou un programme fait pour toi, pas un PDF générique.</p>
+</div></div>
       </div>
     </section>
 
@@ -1001,9 +1006,6 @@
             <img src="belfit-logo-bf.png" width="36" height="15" alt="">
             <span>BelFit</span>
           </div>
-          <p data-i18n="ix_footer_copy" class="footer-copy">
-            Coaching fitness & nutrition. Plans alimentaires et programmes d’entraînement personnalisés, livrés via ton espace BelFit en ligne.
-          </p>
         </div>
         <nav data-i18n-html="ix_footer_liens" class="footer-links" aria-label="Liens légaux">
           <a href="/cgv.html">Conditions générales (CGV)</a>
@@ -1015,9 +1017,9 @@
         </nav>
       </div>
       <div data-i18n-html="ix_footer_meta" class="footer-meta">
-        <span>© 2026 BelFit · BCE/TVA BE 0767.899.411</span>
-        <span>Coaching nutrition et entraînement · Belgique</span>
-      </div>
+<span>© <span data-annee>2027</span> BelFit · BCE/TVA BE 0767.899.411</span>
+<span>Belgique</span>
+</div>
     </div>
   </footer>
 
@@ -1128,13 +1130,20 @@
         avis = avis.slice(0, 3);
         var img = document.getElementById('ton-coach-photo');
         img.src = src.photo; img.alt = txt(src.photoAlt, l) || ''; img.hidden = false;
-        document.getElementById('ton-coach-bio').textContent = bio;
+        var bioEl = document.getElementById('ton-coach-bio');
+        bioEl.textContent = '';
+        bio.split(/\n+/).forEach(function (ligne, i) {
+          var el = document.createElement(i === 0 ? 'strong' : 'span');
+          el.className = i === 0 ? 'coach-bio-nom' : 'coach-bio-ligne';
+          el.textContent = ligne;
+          bioEl.appendChild(el);
+        });
         var box = document.getElementById('ton-coach-avis');
         box.innerHTML = '';
         box.classList.toggle('deux', avis.length === 2);
         avis.forEach(function (a) {
           var f = document.createElement('figure'); f.className = 'avis-card';
-          var q = document.createElement('blockquote'); q.textContent = '« ' + txt(a.texte, l) + ' »';
+          var q = document.createElement('blockquote'); q.lang = 'fr'; q.textContent = '« ' + txt(a.texte, l) + ' »';
           f.appendChild(q);
           var nom = txt(a.prenom, l);
           if (nom) { var fc = document.createElement('figcaption'); fc.textContent = nom; f.appendChild(fc); }
