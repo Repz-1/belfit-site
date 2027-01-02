@@ -68,7 +68,7 @@ async function identite(uid, {email, reponses} = {}) {
 
 /** 1) Paiement confirme par Mollie (appele par traiterPaiement). Ne jette jamais. */
 // 29/11 : produit precise dans le sujet (plan alimentaire par defaut).
-const PRODUIT_LIB = {entrainement: " (programme d'entraînement)", pack: " (pack alimentation + entraînement)"};
+const PRODUIT_LIB = {entrainement: " (programme d'entraînement)", pack: " (Nutrition + entraînement)"};
 async function alertePaiement(p, {uid, email} = {}, deps = {}) {
   try {
     const id = await identite(uid, {email});

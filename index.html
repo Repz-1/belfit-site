@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <script src="/analytics.js"></script>
-<script src="/i18n-strings.js?v=57"></script>
+<script src="/i18n-strings.js?v=59"></script>
 <script src="/i18n.js?v=6"></script>
   <meta charset="utf-8">
   <meta property="og:type" content="website">
@@ -38,6 +38,9 @@
     (function () {
       var l = window.location;
       var ancresPage = { '#offre': 1, '#processus': 1 };
+      // 02/01/2027 : les offres ont leur propre page. L’ancien bloc des étapes est supprimé.
+      var pagesAncres = { '#offre': '/offres', '#processus': '/' };
+      if (pagesAncres[l.hash] && !l.search) { l.replace(pagesAncres[l.hash]); return; }
       var installee = false;
       try {
         installee = window.navigator.standalone === true ||
@@ -916,8 +919,8 @@
   {
    "@type": "Service",
    "@id": "https://www.belfit.be/#pack-nutrition-entrainement",
-   "name": "Pack alimentation + entraînement",
-   "serviceType": "Pack alimentation + entraînement",
+   "name": "Nutrition + entraînement",
+   "serviceType": "Nutrition + entraînement",
    "description": "Un mois de coaching alimentaire, avec tout ce qu'il comprend, et un programme d'entraînement, aux mêmes conditions. 130 € / mois, sans abonnement.",
    "url": "https://www.belfit.be/pack-nutrition-entrainement",
    "provider": {
@@ -947,8 +950,7 @@
         <span class="brand-word">BelFit</span>
       </a>
       <nav data-i18n-aria="ix_nav_aria" class="nav" aria-label="Navigation principale">
-        <a data-i18n="ix_nav1" class="nav-link" href="#offre">Offres</a>
-        <a class="nav-link" href="#processus" data-i18n="ix_nav2">Comment ça marche</a>
+        <a data-i18n="ix_nav1" class="nav-link" href="/offres">Offres</a>
         <div data-langues></div>
       </nav>
     </div>
@@ -961,17 +963,16 @@
           <h1><span data-i18n="va_h1a">Ton alimentation et ton entraînement,</span> <em data-i18n="va_h1b">sur mesure</em></h1>
           <p data-i18n="ix_lead" class="hero-lead">Ton coach prépare ton plan alimentaire, ton programme d’entraînement, ou les deux. Tu retrouves tout dans ton espace BelFit en ligne.</p>
           <div class="hero-ctas">
-            <a data-i18n="ix_acheter" class="btn btn-accent" href="#offre">Voir les offres</a>
+            <a data-i18n="ix_acheter" class="btn btn-accent" href="/offres">Voir les offres</a>
             <a data-i18n="ix_ouvrir" class="btn btn-secondary" href="/v2/">Ouvrir mon espace</a>
             <a data-i18n="ix_contacter" class="btn btn-ghost" href="mailto:contact@belfit.be" data-contact>Contacter</a>
           </div>
         </div>
         <div class="mq-hero-visuel">
           <div class="mq-scene">
-            <figure class="tel t2"><img src="/img/accueil/02-plan.webp" width="390" height="844" alt="Plan nutrition dans l’espace BelFit (données d’exemple)" loading="lazy" decoding="async"></figure>
+            <figure class="tel t2"><img src="/img/accueil/02-journal.webp" width="390" height="844" alt="Journal alimentaire avec le cadran de calories et les repas du jour (données d’exemple)" loading="lazy" decoding="async"></figure>
             <figure class="tel t1"><img src="/img/accueil/03-entrainement-photo.webp" width="390" height="844" alt="Séance d’entraînement avec la photo du mouvement (données d’exemple)" loading="lazy" decoding="async"></figure>
             <figure class="tel t3"><img src="/img/accueil/04-stats.webp" width="390" height="844" alt="Stats et séances passées (données d’exemple)" loading="lazy" decoding="async"></figure>
-            <figure class="mq-ex"><div class="exo-anim"><img src="/img/exercices/Barbell_Full_Squat/0-240.webp?v=1" width="360" height="240" alt="Squat (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Barbell_Full_Squat/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="va_exo1">Squat (Barre)</figcaption></figure>
           </div>
           <p class="mq-legende" data-i18n="va_exemple">Captures de l’espace BelFit avec des données d’exemple.</p>
         </div>
@@ -987,7 +988,7 @@
           <p class="mq-intro" data-i18n="va_n3">Ton coach écrit ton plan à partir de ton questionnaire. Tu le retrouves dans ton espace.</p>
           <ul class="mq-liste"><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 019 9h-9z"/></svg></span><span data-i18n="va_n4">Tes calories et tes macros par jour</span></li><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a3 3 0 006 0V3M7 3v18M17 3c-2 2-2 7 0 9v9"/></svg></span><span data-i18n="va_n5">Tes repas, avec les aliments et les quantités</span></li><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span data-i18n="va_n6">Le mot de ton coach</span></li><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span data-i18n="va_n7">Des ajustements de ton plan pendant le mois</span></li></ul>
         </div>
-        <div class="mq-visuel mq-reveal"><span class="mq-halo" aria-hidden="true"></span><figure class="tel "><img src="/img/accueil/02-plan.webp" width="390" height="844" alt="Plan nutrition : calories, macros et repas (données d’exemple)" loading="lazy" decoding="async"></figure></div>
+        <div class="mq-visuel mq-reveal"><span class="mq-halo" aria-hidden="true"></span><figure class="tel "><img src="/img/accueil/02-journal.webp" width="390" height="844" alt="Journal alimentaire : cadran de calories, petit déjeuner, déjeuner et dîner (données d’exemple)" loading="lazy" decoding="async"></figure></div>
       </div>
       <div class="wrap"><p class="mq-legende" data-i18n="va_exemple">Captures de l’espace BelFit avec des données d’exemple.</p></div>
     </section>
@@ -998,7 +999,6 @@
           <span class="mq-num"><b>2</b> <span data-i18n="va_e1">Ton programme d’entraînement</span></span>
           <h2 data-i18n="va_e2">Chaque exercice, montré en images</h2>
           <p class="mq-intro" data-i18n="va_e3">Ton programme sur mesure, séance par séance, avec le mouvement de chaque exercice.</p>
-          <ul class="mq-liste"><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span data-i18n="va_e4">Tes séances, avec les séries et les répétitions</span></li><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span><span data-i18n="va_e5">Deux images par exercice qui montrent le mouvement</span></li><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span data-i18n="va_e6">Les consignes de ton coach sur chaque exercice</span></li><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg></span><span data-i18n="va_e7">Tu coches tes séries et tu notes tes charges et tes répétitions</span></li></ul>
           <div class="mq-exos"><figure><div class="exo-anim"><img src="/img/exercices/Barbell_Full_Squat/0-240.webp?v=1" width="360" height="240" alt="Squat (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Barbell_Full_Squat/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="va_exo1">Squat (Barre)</figcaption></figure><figure><div class="exo-anim"><img src="/img/exercices/Barbell_Bench_Press_-_Medium_Grip/0-240.webp?v=1" width="360" height="240" alt="Développé Couché (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Barbell_Bench_Press_-_Medium_Grip/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="va_exo2">Développé Couché (Barre)</figcaption></figure><figure><div class="exo-anim"><img src="/img/exercices/Bent_Over_Barbell_Row/0-240.webp?v=1" width="360" height="240" alt="Rowing Penché (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Bent_Over_Barbell_Row/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="va_exo3">Rowing Penché (Barre)</figcaption></figure><figure><div class="exo-anim"><img src="/img/exercices/Barbell_Curl/0-240.webp?v=1" width="360" height="240" alt="Curl Biceps (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Barbell_Curl/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="va_exo4">Curl Biceps (Barre)</figcaption></figure></div>
           <p class="mq-exos-note" data-i18n="va_e8">Exemples d’exercices. Ton programme est écrit pour toi.</p>
         </div>
@@ -1006,95 +1006,6 @@
       </div>
       <div class="wrap"><p class="mq-legende" data-i18n="va_exemple">Captures de l’espace BelFit avec des données d’exemple.</p></div>
     </section>
-
-    <section class="mq-volet" id="suivi">
-      <div class="wrap mq-duo">
-        <div class="mq-reveal">
-          <span class="mq-num"><b>3</b> <span data-i18n="va_s1">Ton suivi</span></span>
-          <h2 data-i18n="va_s2">Ton historique et tes stats</h2>
-          <p class="mq-intro" data-i18n="va_s3">Tu vois tes séances passées et ta progression, au même endroit.</p>
-          <ul class="mq-liste"><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span data-i18n="va_s4">Tes séances passées, semaine par semaine</span></li><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span data-i18n="va_s5">L’évolution de ton poids</span></li><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><span data-i18n="va_s6">Tes calories enregistrées et ta progression</span></li></ul>
-        </div>
-        <div class="mq-visuel mq-reveal"><span class="mq-halo" aria-hidden="true"></span><figure class="tel "><img src="/img/accueil/04-stats.webp" width="390" height="844" alt="Mes séances passées et évolution du poids (données d’exemple)" loading="lazy" decoding="async"></figure></div>
-      </div>
-      <div class="wrap"><p class="mq-legende" data-i18n="va_exemple">Captures de l’espace BelFit avec des données d’exemple.</p></div>
-    </section>
-
-    <section data-i18n-html="ix_offre" id="offre">
-<div class="wrap">
-<div class="section-head">
-<h2 class="section-title">Trois offres, sans abonnement</h2>
-<p class="section-intro">
-            Choisis un mois de coaching alimentaire avec ajustements, un programme d’entraînement, ou les deux ensemble.
-          </p>
-</div>
-<div class="offer-grid trio">
-<article class="offer-card featured">
-<h3>Coaching nutrition</h3>
-<div class="price">
-<span class="price-amount">80 €</span>
-<span class="price-note">/ mois, sans abonnement</span>
-</div>
-<ul>
-<li>Plan nutrition personnalisé</li>
-<li>Ajustements de ton plan inclus pendant le mois</li>
-<li>Livraison sous 72 h</li>
-<li>Accès à ton espace BelFit en ligne</li>
-</ul>
-<a class="btn btn-accent" href="/v2/?onglet=coach&amp;offre=plan">Commencer, 80 €</a>
-<a class="offer-more" href="/coaching-nutrition">Voir le détail</a>
-</article>
-<article class="offer-card">
-<h3>Programme d’entraînement</h3>
-<div class="price">
-<span class="price-amount">80 €</span>
-<span class="price-note">/ mois, sans abonnement</span>
-</div>
-<ul><li>Un programme sur mesure : exercices, séries et répétitions</li><li>Des images animées pour voir les mouvements</li><li>Ton suivi : coche tes séries et note tes poids et répétitions</li></ul>
-<a class="btn btn-secondary" href="/v2/?onglet=coach&amp;offre=entrainement">Choisir, 80 €</a>
-<a class="offer-more" href="/programme-entrainement">Voir le détail</a>
-</article>
-<article class="offer-card">
-<h3>Pack alimentation + entraînement</h3>
-<div class="price">
-<span class="price-amount">130 €</span>
-<span class="price-note">/ mois, sans abonnement</span>
-</div>
-<ul>
-<li>Plan nutrition personnalisé, ajustements inclus pendant le mois</li>
-<li>Programme d’entraînement sur mesure</li>
-</ul>
-<a class="btn btn-secondary" href="/v2/?onglet=coach&amp;offre=pack">Choisir, 130 €</a>
-<a class="offer-more" href="/pack-nutrition-entrainement">Voir le détail</a>
-</article>
-</div>
-</div>
-</section>
-
-
-    <section data-i18n-html="ix_processus" id="processus">
-<div class="wrap">
-<div class="process">
-<div class="section-head">
-<h2 class="section-title">En 3 étapes</h2>
-</div>
-<ol class="steps">
-<li class="step">
-<div aria-hidden="true" class="step-num"></div>
-<h3>Choisis ton offre et paie une seule fois</h3>
-</li>
-<li class="step">
-<div aria-hidden="true" class="step-num"></div>
-<h3>Remplis le questionnaire</h3>
-</li>
-<li class="step">
-<div aria-hidden="true" class="step-num"></div>
-<h3>Reçois ton plan ou ton programme</h3>
-</li>
-</ol>
-</div>
-</div>
-</section>
 
     <!-- ============================================================
          01/2027 : section « Ton coach » (photo, bio, avis clients, Instagram).

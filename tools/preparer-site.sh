@@ -10,7 +10,7 @@ rm -rf _site && mkdir -p _site
 for f in index.html cgv.html confidentialite.html mentions-legales.html \
          coach.html verification.html reinitialisation.html \
          suppression-compte.html plans.html \
-         coaching-nutrition.html programme-entrainement.html pack-nutrition-entrainement.html ton-coach.js; do
+         coaching-nutrition.html programme-entrainement.html pack-nutrition-entrainement.html ton-coach.js offres.html comment-ca-marche.html; do
   [ -f "$f" ] && cp "$f" _site/
 done
 cp *.png sw.js analytics.js i18n.js i18n-strings.js manifest.json coach.webmanifest CNAME robots.txt sitemap.xml _site/
