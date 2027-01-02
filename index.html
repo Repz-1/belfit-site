@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <script src="/analytics.js"></script>
-<script src="/i18n-strings.js?v=56"></script>
+<script src="/i18n-strings.js?v=57"></script>
 <script src="/i18n.js?v=6"></script>
   <meta charset="utf-8">
   <meta property="og:type" content="website">
@@ -765,7 +765,91 @@
     .coach-bio-nom { display: block; color: var(--text); font-size: 1.3rem; margin-bottom: 0.9rem; }
     .coach-bio-ligne { display: block; margin-bottom: 0.8rem; }
     .coach-bio-ligne:last-child { margin-bottom: 1rem; }
-</style>
+
+    /* 02/01/2027 : accueil « vitrine app » (maquette A choisie par Raci). */
+    .mq-hero{position:relative;overflow:hidden;padding:3rem 0 3.5rem;background:radial-gradient(120% 90% at 85% 10%, rgba(247,181,0,.22), transparent 60%), var(--bg)}
+    .mq-hero-grid{display:grid;gap:1.6rem;align-items:center}
+    @media(min-width:900px){.mq-hero-grid{grid-template-columns:1.05fr .95fr;column-gap:2.5rem;row-gap:0}.mq-hero-texte{grid-column:1;grid-row:1}.mq-puces{grid-column:1;grid-row:2;align-self:start}.mq-hero-visuel{grid-column:2;grid-row:1 / span 2}}
+    .mq-hero h1{font-size:clamp(2.3rem,6vw,3.9rem);font-weight:900;letter-spacing:-.04em;line-height:1.05;margin:0 0 1.1rem;max-width:13ch}
+    .mq-hero h1 em{font-style:normal;color:var(--accent);position:relative;z-index:0}
+    .mq-hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.16em;background:var(--yellow);z-index:-1;border-radius:2px}
+    .mq-hero .hero-lead{margin:0 0 1.8rem;text-align:left;max-width:32rem}
+    .mq-hero .hero-ctas{justify-content:flex-start}
+    .mq-puces{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 0;padding:0;list-style:none}
+    .mq-puces li{background:#fff;border:1px solid var(--border);border-radius:999px;padding:.4rem .85rem;font-size:.88rem;font-weight:700;box-shadow:var(--shadow)}
+    .mq-scene{position:relative;min-height:560px;display:flex;justify-content:center;align-items:flex-start;padding-bottom:2.2rem}
+    .tel{margin:0;background:#16130F;border-radius:38px;padding:9px;box-shadow:0 30px 60px rgba(22,19,15,.28), 0 0 0 1px rgba(255,255,255,.08) inset;width:250px;flex:none}
+    .tel img{display:block;width:100%;height:auto;border-radius:30px}
+    .mq-scene .tel{position:absolute;top:0}
+    .mq-scene .t1{left:50%;transform:translateX(-50%);z-index:3;width:262px}
+    .mq-scene .t2{left:0;top:48px;transform:rotate(-7deg) scale(.86);z-index:2;opacity:.97}
+    .mq-scene .t3{right:0;top:48px;transform:rotate(7deg) scale(.86);z-index:1;opacity:.97}
+    .mq-scene .mq-ex{position:absolute;z-index:4;bottom:0;right:4%;width:150px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(22,19,15,.22);animation:mq-flotte 5s ease-in-out infinite}
+    .mq-scene .mq-ex figcaption{font-size:.75rem;font-weight:700;text-align:center;padding:.4rem}
+    @keyframes mq-flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .mq-legende{font-size:.8rem;color:var(--text-muted);text-align:center;margin:.6rem 0 0}
+    @media(max-width:899px){
+      .mq-hero{padding:1.5rem 0 2.5rem}
+      .mq-hero h1{font-size:2.15rem;margin-bottom:.7rem}
+      .mq-hero .hero-lead{margin-bottom:1rem;font-size:1rem}
+      .mq-hero-grid{gap:1.2rem}
+      .mq-scene{min-height:470px}
+      .mq-scene .t1{width:210px}
+      .mq-scene .t2,.mq-scene .t3{width:180px;top:50px}
+      .mq-scene .t2{left:-30px}.mq-scene .t3{right:-30px}
+      .mq-scene .mq-ex{width:110px;right:2%}
+      .mq-puces{margin-top:.2rem;justify-content:center}
+    }
+    .mq-volet{padding:4.5rem 0}
+    .mq-volet.doux{background:var(--bg-soft)}
+    .mq-duo{display:grid;gap:2.5rem;align-items:center}
+    @media(min-width:860px){.mq-duo{grid-template-columns:1fr 1fr;gap:4rem}.mq-duo.inverse .mq-visuel{order:-1}}
+    .mq-num{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem}
+    .mq-num b{display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--text);color:#fff;font-size:.85rem}
+    .mq-volet h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;letter-spacing:-.03em;line-height:1.1;margin:0 0 .8rem}
+    .mq-volet .mq-intro{color:var(--text-muted);font-size:1.08rem;margin:0 0 1.4rem}
+    .mq-liste{list-style:none;padding:0;margin:0;display:grid;gap:.7rem}
+    .mq-liste li{display:flex;align-items:center;gap:.8rem;font-weight:600}
+    .mq-ic{flex:none;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:12px;background:rgba(247,181,0,.2);color:var(--accent)}
+    .mq-ic svg{width:1.25rem;height:1.25rem}
+    .mq-visuel{display:flex;justify-content:center;position:relative}
+    .mq-visuel .tel{width:270px;position:relative;z-index:1}
+    .mq-visuel .mq-halo{position:absolute;inset:8% 5%;border-radius:50%;background:radial-gradient(circle, rgba(247,181,0,.35), transparent 70%);filter:blur(10px);z-index:0}
+    .mq-exos{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-top:1.5rem}
+    .mq-exos figure{margin:0;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow)}
+    .mq-exos figcaption{font-size:.78rem;font-weight:700;text-align:center;padding:.45rem .3rem}
+    .mq-exos-note{font-size:.8rem;color:var(--text-muted);margin:.6rem 0 0}
+    .mq-reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease}
+    .mq-reveal.vu{opacity:1;transform:none}
+    @media(prefers-reduced-motion:reduce){.mq-reveal{opacity:1;transform:none;transition:none}.mq-scene .mq-ex{animation:none}}
+    #offre{background:var(--bg)}
+
+    /* Ton coach : photo noir et blanc, texte par-dessus a droite, avis en dessous */
+    #ton-coach{background:var(--text);color:#fff;padding:4.5rem 0}
+    #ton-coach .section-title{color:#fff}
+    #ton-coach .coach-grid{position:relative;display:block;max-width:1000px;margin:0 auto;border-radius:28px;overflow:hidden;min-height:620px;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+    #ton-coach .coach-photo{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:32% 15%;border-radius:0;box-shadow:none;filter:grayscale(1) contrast(1.08)}
+    #ton-coach .coach-grid::after{content:"";position:absolute;inset:0;background:linear-gradient(to left, rgba(0,0,0,.92) 0%, rgba(0,0,0,.78) 38%, rgba(0,0,0,.25) 62%, rgba(0,0,0,0) 80%)}
+    #ton-coach .coach-grid>div{position:relative;z-index:2;margin-left:auto;width:50%;padding:3rem 2.6rem;min-height:620px;display:flex;flex-direction:column;justify-content:center}
+    #ton-coach .coach-bio{color:rgba(255,255,255,.9);font-size:1.05rem}
+    #ton-coach .coach-bio-nom{color:#fff;font-size:1.7rem;letter-spacing:-.02em}
+    #ton-coach .coach-bio-nom::before{content:"";display:block;width:3rem;height:4px;background:var(--yellow);border-radius:2px;margin-bottom:1rem}
+    #ton-coach .coach-insta{color:#fff}
+    #ton-coach .coach-avis{max-width:1000px;margin-top:1.5rem}
+    #ton-coach .avis-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:1.5rem 1.4rem 1.3rem;box-shadow:none;position:relative}
+    /* Guillemet dessine en SVG (l'ancien caractere s'affichait comme des lettres) */
+    #ton-coach .avis-card::before{content:"";display:block;width:2.1rem;height:1.6rem;margin-bottom:.6rem;background:var(--yellow);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cpath fill='%23000' d='M27 4H3v22h12c0 8-4 13-12 16l3 6c13-4 21-14 21-28V4zm34 0H37v22h12c0 8-4 13-12 16l3 6c13-4 21-14 21-28V4z'/%3E%3C/svg%3E") left center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cpath fill='%23000' d='M27 4H3v22h12c0 8-4 13-12 16l3 6c13-4 21-14 21-28V4zm34 0H37v22h12c0 8-4 13-12 16l3 6c13-4 21-14 21-28V4z'/%3E%3C/svg%3E") left center/contain no-repeat}
+    #ton-coach .avis-card blockquote{color:rgba(255,255,255,.92);font-size:.98rem;line-height:1.55}
+    #ton-coach .avis-card figcaption{color:var(--yellow);font-weight:800;margin-top:.4rem}
+    @media(max-width:767px){
+      #ton-coach{padding:3rem 0}
+      #ton-coach .coach-grid{min-height:0;border-radius:22px}
+      #ton-coach .coach-photo{position:relative;height:780px;aspect-ratio:auto;object-position:50% 0%}
+      #ton-coach .coach-grid::after{background:linear-gradient(to top, rgba(0,0,0,.95) 0%, rgba(0,0,0,.8) 42%, rgba(0,0,0,0) 72%)}
+      #ton-coach .coach-grid>div{position:absolute;left:0;right:0;bottom:0;width:100%;min-height:0;padding:1.4rem 1.3rem 1.5rem;justify-content:flex-end}
+      #ton-coach .coach-bio{font-size:.95rem}
+      #ton-coach .coach-bio-nom{font-size:1.35rem}
+    }</style>
   <!-- Donnees structurees (01/2027) : pas d'adresse postale, en attente de Raci. -->
   <script type="application/ld+json">
 {
@@ -871,16 +955,69 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="wrap">
-        <h1 data-i18n="ix_h1">Ton alimentation et ton entraînement, sur mesure</h1>
-        <p data-i18n="ix_lead" class="hero-lead">Ton coach prépare ton plan alimentaire, ton programme d’entraînement, ou les deux. Tu retrouves tout dans ton espace BelFit en ligne.</p>
-        <div class="hero-ctas">
-          <a data-i18n="ix_acheter" class="btn btn-accent" href="#offre">Voir les offres</a>
-        <a data-i18n="ix_ouvrir" class="btn btn-secondary" href="/v2/">Ouvrir mon espace</a>
-          <a data-i18n="ix_contacter" class="btn btn-ghost" href="mailto:contact@belfit.be" data-contact>Contacter</a>
+    <section class="mq-hero">
+      <div class="wrap mq-hero-grid">
+        <div class="mq-hero-texte">
+          <h1><span data-i18n="va_h1a">Ton alimentation et ton entraînement,</span> <em data-i18n="va_h1b">sur mesure</em></h1>
+          <p data-i18n="ix_lead" class="hero-lead">Ton coach prépare ton plan alimentaire, ton programme d’entraînement, ou les deux. Tu retrouves tout dans ton espace BelFit en ligne.</p>
+          <div class="hero-ctas">
+            <a data-i18n="ix_acheter" class="btn btn-accent" href="#offre">Voir les offres</a>
+            <a data-i18n="ix_ouvrir" class="btn btn-secondary" href="/v2/">Ouvrir mon espace</a>
+            <a data-i18n="ix_contacter" class="btn btn-ghost" href="mailto:contact@belfit.be" data-contact>Contacter</a>
+          </div>
         </div>
+        <div class="mq-hero-visuel">
+          <div class="mq-scene">
+            <figure class="tel t2"><img src="/img/accueil/02-plan.webp" width="390" height="844" alt="Plan nutrition dans l’espace BelFit (données d’exemple)" loading="lazy" decoding="async"></figure>
+            <figure class="tel t1"><img src="/img/accueil/03-entrainement-photo.webp" width="390" height="844" alt="Séance d’entraînement avec la photo du mouvement (données d’exemple)" loading="lazy" decoding="async"></figure>
+            <figure class="tel t3"><img src="/img/accueil/04-stats.webp" width="390" height="844" alt="Stats et séances passées (données d’exemple)" loading="lazy" decoding="async"></figure>
+            <figure class="mq-ex"><div class="exo-anim"><img src="/img/exercices/Barbell_Full_Squat/0-240.webp?v=1" width="360" height="240" alt="Squat (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Barbell_Full_Squat/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="va_exo1">Squat (Barre)</figcaption></figure>
+          </div>
+          <p class="mq-legende" data-i18n="va_exemple">Captures de l’espace BelFit avec des données d’exemple.</p>
+        </div>
+        <ul class="mq-puces"><li data-i18n="va_puce1">Plan nutrition</li><li data-i18n="va_puce2">Programme d’entraînement</li><li data-i18n="va_puce3">Suivi et stats</li><li data-i18n="va_puce4">Livraison sous 72 h</li></ul>
       </div>
+    </section>
+
+    <section class="mq-volet" id="nutrition">
+      <div class="wrap mq-duo">
+        <div class="mq-reveal">
+          <span class="mq-num"><b>1</b> <span data-i18n="va_n1">Ton plan nutrition</span></span>
+          <h2 data-i18n="va_n2">Un plan alimentaire fait pour toi</h2>
+          <p class="mq-intro" data-i18n="va_n3">Ton coach écrit ton plan à partir de ton questionnaire. Tu le retrouves dans ton espace.</p>
+          <ul class="mq-liste"><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 019 9h-9z"/></svg></span><span data-i18n="va_n4">Tes calories et tes macros par jour</span></li><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a3 3 0 006 0V3M7 3v18M17 3c-2 2-2 7 0 9v9"/></svg></span><span data-i18n="va_n5">Tes repas, avec les aliments et les quantités</span></li><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span data-i18n="va_n6">Le mot de ton coach</span></li><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span data-i18n="va_n7">Des ajustements de ton plan pendant le mois</span></li></ul>
+        </div>
+        <div class="mq-visuel mq-reveal"><span class="mq-halo" aria-hidden="true"></span><figure class="tel "><img src="/img/accueil/02-plan.webp" width="390" height="844" alt="Plan nutrition : calories, macros et repas (données d’exemple)" loading="lazy" decoding="async"></figure></div>
+      </div>
+      <div class="wrap"><p class="mq-legende" data-i18n="va_exemple">Captures de l’espace BelFit avec des données d’exemple.</p></div>
+    </section>
+
+    <section class="mq-volet doux" id="entrainement">
+      <div class="wrap mq-duo inverse">
+        <div class="mq-reveal">
+          <span class="mq-num"><b>2</b> <span data-i18n="va_e1">Ton programme d’entraînement</span></span>
+          <h2 data-i18n="va_e2">Chaque exercice, montré en images</h2>
+          <p class="mq-intro" data-i18n="va_e3">Ton programme sur mesure, séance par séance, avec le mouvement de chaque exercice.</p>
+          <ul class="mq-liste"><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span data-i18n="va_e4">Tes séances, avec les séries et les répétitions</span></li><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span><span data-i18n="va_e5">Deux images par exercice qui montrent le mouvement</span></li><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span data-i18n="va_e6">Les consignes de ton coach sur chaque exercice</span></li><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg></span><span data-i18n="va_e7">Tu coches tes séries et tu notes tes charges et tes répétitions</span></li></ul>
+          <div class="mq-exos"><figure><div class="exo-anim"><img src="/img/exercices/Barbell_Full_Squat/0-240.webp?v=1" width="360" height="240" alt="Squat (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Barbell_Full_Squat/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="va_exo1">Squat (Barre)</figcaption></figure><figure><div class="exo-anim"><img src="/img/exercices/Barbell_Bench_Press_-_Medium_Grip/0-240.webp?v=1" width="360" height="240" alt="Développé Couché (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Barbell_Bench_Press_-_Medium_Grip/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="va_exo2">Développé Couché (Barre)</figcaption></figure><figure><div class="exo-anim"><img src="/img/exercices/Bent_Over_Barbell_Row/0-240.webp?v=1" width="360" height="240" alt="Rowing Penché (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Bent_Over_Barbell_Row/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="va_exo3">Rowing Penché (Barre)</figcaption></figure><figure><div class="exo-anim"><img src="/img/exercices/Barbell_Curl/0-240.webp?v=1" width="360" height="240" alt="Curl Biceps (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Barbell_Curl/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="va_exo4">Curl Biceps (Barre)</figcaption></figure></div>
+          <p class="mq-exos-note" data-i18n="va_e8">Exemples d’exercices. Ton programme est écrit pour toi.</p>
+        </div>
+        <div class="mq-visuel mq-reveal"><span class="mq-halo" aria-hidden="true"></span><figure class="tel "><img src="/img/accueil/03-entrainement-photo.webp" width="390" height="844" alt="Séance : photo du mouvement, consigne du coach, séries et répétitions (données d’exemple)" loading="lazy" decoding="async"></figure></div>
+      </div>
+      <div class="wrap"><p class="mq-legende" data-i18n="va_exemple">Captures de l’espace BelFit avec des données d’exemple.</p></div>
+    </section>
+
+    <section class="mq-volet" id="suivi">
+      <div class="wrap mq-duo">
+        <div class="mq-reveal">
+          <span class="mq-num"><b>3</b> <span data-i18n="va_s1">Ton suivi</span></span>
+          <h2 data-i18n="va_s2">Ton historique et tes stats</h2>
+          <p class="mq-intro" data-i18n="va_s3">Tu vois tes séances passées et ta progression, au même endroit.</p>
+          <ul class="mq-liste"><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span data-i18n="va_s4">Tes séances passées, semaine par semaine</span></li><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span data-i18n="va_s5">L’évolution de ton poids</span></li><li><span class="mq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><span data-i18n="va_s6">Tes calories enregistrées et ta progression</span></li></ul>
+        </div>
+        <div class="mq-visuel mq-reveal"><span class="mq-halo" aria-hidden="true"></span><figure class="tel "><img src="/img/accueil/04-stats.webp" width="390" height="844" alt="Mes séances passées et évolution du poids (données d’exemple)" loading="lazy" decoding="async"></figure></div>
+      </div>
+      <div class="wrap"><p class="mq-legende" data-i18n="va_exemple">Captures de l’espace BelFit avec des données d’exemple.</p></div>
     </section>
 
     <section data-i18n-html="ix_offre" id="offre">
@@ -935,7 +1072,6 @@
 </section>
 
 
-    <section id="exercices" style="padding-top:0"><div class="wrap"><div class="exo-bloc" data-i18n-html="ix_exo"><h2 class="section-title">Vois chaque mouvement</h2><p class="section-intro">Dans ton espace BelFit, deux images par exercice s’enchaînent pour te montrer le mouvement. Tu peux les ouvrir en grand.</p><div class="exo-grille"><figure class="exo-apercu"><div class="exo-anim"><img src="/img/exercices/Barbell_Full_Squat/0-240.webp?v=1" width="360" height="240" alt="Squat (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Barbell_Full_Squat/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption>Squat (Barre)</figcaption></figure><figure class="exo-apercu"><div class="exo-anim"><img src="/img/exercices/Barbell_Bench_Press_-_Medium_Grip/0-240.webp?v=1" width="360" height="240" alt="Développé Couché (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Barbell_Bench_Press_-_Medium_Grip/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption>Développé Couché (Barre)</figcaption></figure><figure class="exo-apercu"><div class="exo-anim"><img src="/img/exercices/Bent_Over_Barbell_Row/0-240.webp?v=1" width="360" height="240" alt="Rowing Penché (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Bent_Over_Barbell_Row/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption>Rowing Penché (Barre)</figcaption></figure><figure class="exo-apercu"><div class="exo-anim"><img src="/img/exercices/Barbell_Curl/0-240.webp?v=1" width="360" height="240" alt="Curl Biceps (Barre)" loading="lazy" decoding="async"><img class="exo-anim-b" src="/img/exercices/Barbell_Curl/1-240.webp?v=1" width="360" height="240" alt="" loading="lazy" decoding="async"></div><figcaption>Curl Biceps (Barre)</figcaption></figure></div><p class="exo-caption">Exemples d’exercices. Ton programme est écrit pour toi.</p></div></div></section>
     <section data-i18n-html="ix_processus" id="processus">
 <div class="wrap">
 <div class="process">
@@ -959,18 +1095,6 @@
 </div>
 </div>
 </section>
-
-    <section>
-      <div class="wrap">
-        <div data-i18n-html="ix_valeurs" class="value-strip">
-<div class="value-item">
-<div aria-hidden="true" class="icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></div>
-<h3>Personnalisé</h3>
-<p>Un plan ou un programme fait pour toi, pas un PDF générique.</p>
-</div></div>
-      </div>
-    </section>
-
 
     <!-- ============================================================
          01/2027 : section « Ton coach » (photo, bio, avis clients, Instagram).
@@ -1157,6 +1281,11 @@
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rendre); else rendre();
       window.addEventListener('langchange', rendre);
     })();
+  </script>
+<script>
+    (function(){var els=document.querySelectorAll('.mq-reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return;}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target);}})},{threshold:.15});
+    els.forEach(function(e){io.observe(e)});})();
   </script>
 </body>
 </html>
