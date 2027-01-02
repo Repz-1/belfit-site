@@ -11,13 +11,16 @@ import { RGPD } from './rgpd.js';
 // ============================================================
 
 const CLE = 'belfit_v2_langue';
+// Les moteurs de recherche indexent toujours la version française.
+const ROBOTS = /googlebot|google-inspectiontool|googleother|bingbot|duckduckbot|yandex|baiduspider|applebot|facebookexternalhit|linkedinbot|twitterbot|slurp|semrush|ahrefs|bot|crawler|spider|lighthouse/i;
 let init = 'fr';
 try {
   // 20/11 : a defaut du choix de l'app, celui fait sur le site (repz_lang,
   // i18n.js) — le client qui a lu belfit.be en neerlandais garde sa langue.
   const sauve = localStorage.getItem(CLE) || localStorage.getItem('repz_lang');
   const nav = (navigator.language || 'fr').slice(0, 2);
-  const choix = sauve || nav;
+  const estRobot = ROBOTS.test(String(navigator.userAgent || ''));
+  const choix = estRobot ? 'fr' : (sauve || nav);
   if (['fr', 'en', 'nl'].includes(choix)) init = choix;
 } catch (e) { /* stockage indisponible */ }
 
@@ -30,6 +33,7 @@ function poserLangHtml(l) {
 poserLangHtml(init);
 
 export function setLangue(l) {
+  if (ROBOTS.test(String(navigator.userAgent || ''))) return;
   langue.value = l;
   poserLangHtml(l);
   try { localStorage.setItem(CLE, l); } catch (e) {}
