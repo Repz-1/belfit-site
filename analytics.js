@@ -110,10 +110,28 @@
     }
   };
 
+  // Les moteurs de recherche indexent toujours la version française.
+  // Les vrais visiteurs gardent leur choix ou la langue de leur téléphone.
+  function estRobot() {
+    try { return /googlebot|google-inspectiontool|googleother|bingbot|duckduckbot|yandex|baiduspider|applebot|facebookexternalhit|linkedinbot|twitterbot|slurp|semrush|ahrefs|bot|crawler|spider|lighthouse/i.test(String(navigator.userAgent || '')); }
+    catch (e) { return false; }
+  }
+
   function langue() {
+    if (estRobot()) return 'fr';
     var l = '';
     try { l = localStorage.getItem('belfit_v2_langue') || localStorage.getItem('repz_lang') || ''; } catch (e) {}
-    if (!l) l = (document && document.documentElement && document.documentElement.lang) || (navigator.language || 'fr');
+    if (!l) {
+      // Le HTML commence toujours en français : sans choix mémorisé,
+      // la langue du navigateur détermine celle du visiteur.
+      if (window.BELFIT_I18N && typeof window.BELFIT_I18N.getLang === 'function') {
+        l = window.BELFIT_I18N.getLang();
+      } else if (window.location && /^\/coach(?:\.html)?$/.test(window.location.pathname)) {
+        l = 'fr';
+      } else {
+        l = navigator.language || 'fr';
+      }
+    }
     l = String(l).slice(0, 2).toLowerCase();
     return TEXTES[l] ? l : 'fr';
   }

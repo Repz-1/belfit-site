@@ -4,7 +4,15 @@
   var LANG_LABELS = { fr: 'Français', en: 'English', nl: 'Nederlands' };
 
   // Détecte la langue : choix mémorisé > langue du téléphone > français par défaut
+  // Les moteurs de recherche indexent toujours la version française.
+  // Les vrais visiteurs gardent leur choix ou la langue de leur téléphone.
+  function estRobot() {
+    try { return /googlebot|google-inspectiontool|googleother|bingbot|duckduckbot|yandex|baiduspider|applebot|facebookexternalhit|linkedinbot|twitterbot|slurp|semrush|ahrefs|bot|crawler|spider|lighthouse/i.test(String(navigator.userAgent || '')); }
+    catch (e) { return false; }
+  }
+
   function detectLang() {
+    if (estRobot()) return 'fr';
     try {
       var saved = localStorage.getItem('repz_lang');
       if (saved && LANGS.indexOf(saved) !== -1) return saved;
@@ -18,7 +26,7 @@
   var current = detectLang();
 
   function setLang(l) {
-    if (LANGS.indexOf(l) === -1) return;
+    if (estRobot() || LANGS.indexOf(l) === -1) return;
     current = l;
     try { localStorage.setItem('repz_lang', l); } catch (e) {}
     document.documentElement.setAttribute('lang', l);
@@ -95,7 +103,7 @@
   // Sync inter-pages / iframes : si la langue change ailleurs, on suit
   try {
     window.addEventListener('storage', function (e) {
-      if (e.key === 'repz_lang' && e.newValue && LANGS.indexOf(e.newValue) !== -1 && e.newValue !== current) {
+      if (!estRobot() && e.key === 'repz_lang' && e.newValue && LANGS.indexOf(e.newValue) !== -1 && e.newValue !== current) {
         current = e.newValue;
         document.documentElement.setAttribute('lang', current);
         applyDom();
