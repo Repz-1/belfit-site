@@ -35,7 +35,7 @@ const JOURS_ACCES = 44;
 const PRODUITS = {
   plan: {montant: "80.00", description: "BelFit - Mois de coaching alimentaire"},
   entrainement: {montant: "80.00", description: "BelFit - Programme d'entrainement"},
-  pack: {montant: "130.00", description: "BelFit - Pack alimentation + entrainement"},
+  pack: {montant: "130.00", description: "BelFit - Nutrition + entrainement"},
 };
 /** Produit demande par le navigateur, sur liste blanche (defaut : plan). */
 function produitDe(x) { return x === "entrainement" || x === "pack" ? x : "plan"; }
@@ -54,9 +54,9 @@ const DESCRIPTIONS = {
     en: "BelFit - Training programme",
   },
   pack: {
-    fr: "BelFit - Pack alimentation + entrainement",
-    nl: "BelFit - Pakket voeding + training",
-    en: "BelFit - Nutrition + training pack",
+    fr: "BelFit - Nutrition + entrainement",
+    nl: "BelFit - Voeding + training",
+    en: "BelFit - Nutrition + training",
   },
 };
 function langueDe(x) {
