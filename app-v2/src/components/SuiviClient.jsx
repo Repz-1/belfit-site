@@ -132,7 +132,7 @@ export function SuiviClient({ onContinuer, onNouveau }) {
             {/* 22/10 Raci : vraie date de fin, d'apres payeLe + 44 jours. */}
             <p class="cp-txt sv-acces">{tx("Accès nutrition jusqu'au {d}.", { d: dateCourte(lim) })}</p>
             {/* 01/11 Raci : 80 € tout le temps ; le mois suivant se rachete a 80 €, nouveau questionnaire. */}
-            {!APP_ANDROID && <p class="cp-txt">{tx("80 € pour un mois, sans abonnement.")}</p>}
+            {!APP_ANDROID && <p class="cp-txt">{tx("80 € / mois, sans abonnement.")}</p>}
             {!APP_ANDROID && (commandesOuvertes()
               ? <button type="button" class="cp-bt cp-bt--or sv-continuer" onClick={onContinuer}>{tx('Reprendre mon programme')}</button>
               : <p class="sv-lien sv-lien--off" aria-disabled="true">{tx('Envie de continuer\u00A0? Le mois suivant (80 €) sera bientôt disponible.')}</p>
@@ -142,7 +142,7 @@ export function SuiviClient({ onContinuer, onNouveau }) {
           <>
             {!APP_ANDROID && <p class="cp-nom">{tx('Un nouveau mois de coaching')}</p>}
             {!APP_ANDROID && <p class="cp-txt">{tx("On repart d'un bilan complet, ajustements inclus pendant le mois.")}</p>}
-            {!APP_ANDROID && <p class="cp-txt">{tx("80 € pour un mois, sans abonnement.")}</p>}
+            {!APP_ANDROID && <p class="cp-txt">{tx("80 € / mois, sans abonnement.")}</p>}
             {APP_ANDROID && !(lim && Date.now() >= lim.getTime()) && <p class="cp-txt">{tx("Ton plan reste consultable dans ton espace BelFit en ligne.")}</p>}
             {/* 22/10 Raci : acces ferme (payeLe reel + 44 j), date discrete. */}
             {lim && Date.now() >= lim.getTime() && <p class="cp-txt sv-acces">{tx('Accès nutrition terminé le {d}.', { d: dateCourte(lim) })}</p>}

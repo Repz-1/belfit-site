@@ -79,7 +79,7 @@ const X = {
   'Accès nutrition terminé le {d}.': ['Nutrition access ended on {d}.', 'Toegang tot voeding beëindigd op {d}.'],
   'Bientôt disponible': ['Available soon', 'Binnenkort beschikbaar'],
   "Ton plan est en préparation, livré dans ton espace BelFit en ligne. Livraison sous 72 h.": ["Your plan is being prepared and will be delivered in your online BelFit space. Delivery within 72 h.", "Je plan wordt opgesteld en in je online BelFit-omgeving geleverd. Levering binnen 72 u."],
-  "80 € pour un mois, sans abonnement.": ["€80 for one month, no subscription.", "€ 80 voor één maand, zonder abonnement."],
+  "80 € / mois, sans abonnement.": ["€80 / month, no subscription.", "€ 80 / maand, zonder abonnement."],
 
   // ---- S'entrainer : Mes seances
   'Mes séances': ['My workouts', 'Mijn trainingen'], '+ Créer': ['+ Create', '+ Maken'], '+ Créer une séance': ['+ Create a workout', '+ Training maken'],
