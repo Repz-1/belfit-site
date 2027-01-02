@@ -41,7 +41,7 @@ const TEXTES_MAIL = {
     titre: "Ton compte BelFit a bien été supprimé",
     corps: "Nous te confirmons que ton compte BelFit ainsi que tes données personnelles (profil, journal, entraînements, questionnaires, photos et notifications) ont été définitivement supprimés.",
     compta: "Si tu as effectué un paiement de coaching, seules les pièces liées à ce paiement (références de commande et de facturation) sont conservées le temps imposé par la loi comptable belge, uniquement pour cette obligation.",
-    local: "Pour effacer aussi les données encore enregistrées sur ton téléphone ou ton navigateur, désinstalle l'application ou efface les données du site.",
+    local: "Pour effacer aussi les données encore enregistrées sur ton téléphone ou ton navigateur, efface les données du site dans ton navigateur.",
     question: "Pour toute question : contact@belfit.be.",
   },
   en: {
@@ -49,7 +49,7 @@ const TEXTES_MAIL = {
     titre: "Your BelFit account has been deleted",
     corps: "We confirm that your BelFit account and your personal data (profile, food journal, workouts, questionnaires, photos and notifications) have been permanently deleted.",
     compta: "If you made a coaching payment, only records linked to that payment (order and invoicing references) are kept for the period required by Belgian accounting law, solely for that obligation.",
-    local: "To also erase data still stored on your phone or browser, uninstall the app or clear the site data.",
+    local: "To also erase data still stored on your phone or browser, clear the site data in your browser.",
     question: "For any question: contact@belfit.be.",
   },
   nl: {
@@ -57,7 +57,7 @@ const TEXTES_MAIL = {
     titre: "Je BelFit-account is verwijderd",
     corps: "We bevestigen dat je BelFit-account en je persoonsgegevens (profiel, voedingsdagboek, trainingen, vragenlijsten, foto's en meldingen) definitief zijn verwijderd.",
     compta: "Als je een betaling voor coaching hebt gedaan, worden enkel de stukken die met die betaling verband houden (bestel- en factuurreferenties) bewaard gedurende de wettelijke boekhoudkundige termijn in België, uitsluitend voor die verplichting.",
-    local: "Om ook de gegevens op je telefoon of browser te wissen, verwijder je de app of wis je de gegevens van de site.",
+    local: "Om ook de gegevens op je telefoon of browser te wissen, wis je de gegevens van de site in je browser.",
     question: "Voor vragen: contact@belfit.be.",
   },
 };

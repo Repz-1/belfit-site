@@ -13,7 +13,8 @@ import { CONSENTEMENTS } from '../data/questionnaire-coach.js';
 import { Entete } from './Entete.jsx';
 import { PlanEnPreparation } from './PlanEnPreparation.jsx';
 import '../styles/coach-page.css';
-import { etatCoach, demandeQuestionnaire, marquerPaye } from '../store/coach.js';
+import { etatCoach, demandeQuestionnaire, marquerPaye, finDelaiQuestionnaire } from '../store/coach.js';
+import { offreChoisie, oublierOffre } from '../services/offre-choisie.js';
 import { SuiviClient } from './SuiviClient.jsx';
 import { ongletActif } from './BottomNav.jsx';
 import { Icone } from './IconesCoach.jsx';
@@ -151,7 +152,36 @@ export function CoachPage() {
   const [consent2, setConsent2] = useState(false);
   const [remplir, setRemplir] = useState(() => { const r = retourPaiement.peek(); return r && r.etat === 'paye' ? typeNutrition(r.type) : null; });  // questionnaire ouvert
   const [vueChoisie, setVueChoisie] = useState(vueMemorisee);
-  const choisirVue = (v) => { setVueChoisie(v); try { localStorage.setItem(CLE_VUE, v); } catch (e) { /* rien */ } };
+  const [offreLien, setOffreLien] = useState(() => APP_ANDROID ? null : offreChoisie());
+  const choisirVue = (v) => { setOffreLien(null); oublierOffre(); setVueChoisie(v); try { localStorage.setItem(CLE_VUE, v); } catch (e) { /* rien */ } };
+  // Le client arrive du site : on l'emmène jusqu'à l'offre choisie, sans ouvrir de paiement.
+  useEffect(() => {
+    const choix = offreChoisie();
+    if (!choix || APP_ANDROID) return;
+    let essais = 0; let timer;
+    const chercher = () => {
+      const pret = programmeCharge.peek() && ongletActif.peek() === 'premium';
+      let cible = null;
+      if (pret) {
+        const pr0 = programme.peek();
+        const e = etatCoach(dossierCoach.peek(), pr0);
+        const ele = document.querySelector('.pg-coach [data-offre="' + choix + '"]');
+        if (ele) cible = ele;
+        else if (e.aRemplir || e.enPrep) cible = document.querySelector('.pg-coach [data-apres-paiement], .pg-coach .cp-attente, .pg-coach');
+      }
+      if (cible) {
+        const pan = cible.closest('.pan-scroll');
+        if (pan) pan.scrollTop += cible.getBoundingClientRect().top - pan.getBoundingClientRect().top - 90;
+        else cible.scrollIntoView({ block: 'center' });
+        oublierOffre();
+        return;
+      }
+      if (++essais < 60) timer = setTimeout(chercher, 150);
+      else { oublierOffre(); setOffreLien(null); }
+    };
+    timer = setTimeout(chercher, 250);
+    return () => clearTimeout(timer);
+  }, []);
   // 24/10 : le serveur dit si CE compte peut payer ; au retour de la page
   // de paiement, il dit ce qu'est devenu le paiement.
   const uidCourant = utilisateur.value ? utilisateur.value.uid : null;
@@ -207,7 +237,30 @@ export function CoachPage() {
   // App Android (Play) : aucun achat dans l'app.
   const ouvrirAchat = (quoi) => { if (APP_ANDROID) return; setAdulte(null); setTca(null); setConsent(false); setConsent2(false); setAchat(quoi); };
   const aAchat = !!pr || !!payeLeEtat;
-  const vue = aAchat ? (vueChoisie || (pr ? 'suivi' : 'programme')) : 'programme';
+  const vue = aAchat ? ((pr && offreLien === 'plan') ? 'suivi' : (vueChoisie || (pr ? 'suivi' : 'programme'))) : 'programme';
+  // Délai annoncé selon la date d'envoi du questionnaire.
+  const envoyeLe = dossierCoach.value.questionnaire && dossierCoach.value.questionnaire.envoyeLe;
+  const delaiConnu = !!(enPrep && payeLeEtat && envoyeLe);
+  const envoiTardif = delaiConnu && new Date(envoyeLe) >= finDelaiQuestionnaire(payeLeEtat);
+  const cleEtapePlan = (envoiTardif || tardif) ? 'cp_etape_plan_retard' : 'cp_etape_plan';
+  const classeOffre = (o, base) => base + (offreLien === o ? ' cp-offre-choisie' : '');
+  // 01/01/2027 : un client qui a déjà un plan nutrition peut aussi acheter l'entraînement ou le pack.
+  // Tant qu'une commande nutrition est en cours, les achats restent masqués comme avant.
+  const carteEntrainement = !occupe && (!pr || !APP_ANDROID) && (
+    <div class="cp-carte cp-recu cp-offre cp-offre-ent" data-tarifs="entrainement">
+      <div class={classeOffre('entrainement', 'cp-offre-part')} data-offre="entrainement">
+        <div class="cp-recu-l cp-offre-ligne"><span><b>{t('cp_prod_ent')}</b><small>{t('cp_prod_ent_sous')}</small></span><span class="cp-prix cp-prix--petit">{PRIX.entrainement} €</span></div>
+        {!APP_ANDROID && <p class="cp-recu-m cp-offre-mensuel">{t("cp_prix_note_mois")}</p>}
+        {commandesOuvertes() && paiementOuvert.value && <button class="cp-bt cp-bt--bleu" onClick={() => ouvrirAchat('entrainement')}>{t('cp_prod_choisir')}</button>}
+      </div>
+      <div class={classeOffre('pack', 'cp-offre-part')} data-offre="pack">
+        <div class="cp-recu-l cp-offre-ligne"><span><b>{t('cp_prod_pack')}</b><small>{pr ? t('cp_pack_existant') : t('cp_prod_pack_sous')}</small></span><span class="cp-prix cp-prix--petit">{PRIX.pack} €</span></div>
+        {!APP_ANDROID && <p class="cp-recu-m cp-offre-mensuel">{t("cp_prix_note_mois")}</p>}
+        {commandesOuvertes() && paiementOuvert.value && <button class="cp-bt cp-bt--vert" onClick={() => ouvrirAchat('pack')}>{t('cp_prod_choisir')}</button>}
+      </div>
+      {!paiementOuvert.value && <p class="cp-recu-m">{t('cp_prod_contact')}</p>}
+    </div>
+  );
   const viaInv = !!achat && achat.startsWith('invitation:');
   const viaOffert = !!achat && achat.startsWith('offert:');
   const sansPaiement = viaInv || viaOffert;
@@ -303,10 +356,10 @@ export function CoachPage() {
       {vue === 'programme' && !(APP_ANDROID && !pr && !occupe) && (<>
 
       {/* 25/10 : plus d'avatar-icone ni de photo de salle (aucun vrai portrait dans le depot).
-          Les 3 « preuves » deviennent une carte : le delai (48 h) en gros, deux garanties en lignes. */}
+          Les 3 « preuves » deviennent une carte : le delai (72 h) en gros, deux garanties en lignes. */}
       {!pr && !occupe && (
         <div class="cp-carte cp-preuve">
-          <p class="cp-preuve-t"><b>48&nbsp;h</b><span>{t('cp_preuve_h')}</span></p>
+          <p class="cp-preuve-t"><b>72&nbsp;h</b><span>{t('cp_preuve_h')}</span></p>
           <ul class="cp-preuve-l">
             <li><span class="cp-coche" aria-hidden="true">✓</span>{t('cp_preuve_1')}</li>
             <li><span class="cp-coche" aria-hidden="true">✓</span>{t('cp_preuve_2')}</li>
@@ -320,7 +373,7 @@ export function CoachPage() {
           <ol class="cp-etapes">
             <li class="fait"><span class="cp-pastille">✓</span>{t(offert ? 'cp_offert_par' : 'cp_paiement_recu')}</li>
             <li class="actif"><span class="cp-pastille">2</span>{t('cp_etape_questionnaire')}</li>
-            <li><span class="cp-pastille">3</span>{t('cp_etape_plan')}</li>
+            <li><span class="cp-pastille">3</span>{t(cleEtapePlan)}</li>
           </ol>
           {tardif && <p class="cp-txt">{t('cp_tardif')}</p>}
           <button class="cp-bt cp-bt--vert" onClick={() => ouvrirQuestionnaire(typePaye)}>{t('cp_completer')}</button>
@@ -329,11 +382,11 @@ export function CoachPage() {
       {enPrep && (
         <div class="cp-carte cp-attente">
           <p class="cp-nom">{t('cp_prep_t')}</p>
-          <p class="cp-txt">{t('cp_prep')}</p>
+          <p class="cp-txt">{t(delaiConnu ? (envoiTardif ? 'cp_prep_retard' : 'cp_prep_ok') : 'cp_prep')}</p>
           <ol class="cp-etapes">
             <li class="fait"><span class="cp-pastille">✓</span>{t('cp_paiement_recu')}</li>
             <li class="fait"><span class="cp-pastille">✓</span>{t('cp_questionnaire_ok')}</li>
-            <li class="actif"><span class="cp-pastille">3</span>{t('cp_etape_plan')}</li>
+            <li class="actif"><span class="cp-pastille">3</span>{t(cleEtapePlan)}</li>
           </ol>
         </div>
       )}
@@ -363,13 +416,12 @@ export function CoachPage() {
       {/* 21/10 Raci : plus de tarifs dans Ton programme pour un client qui a deja un plan. Le mois suivant (80 €) se propose dans Mon suivi. */}
       {!occupe && !pr && <p class="cp-sec">{t('cp_sec_tarifs')}</p>}
       {!occupe && !pr && (
-        <div class="cp-carte cp-recu cp-offre" data-tarifs="recu">
+        <div class={classeOffre('plan', 'cp-carte cp-recu cp-offre')} data-tarifs="recu" data-offre="plan">
           <p class="cp-recu-titre">{t('cp_offre_t')}</p>
           <p class="cp-recu-sous">{t('cp_offre_sous')}</p>
           <div class="cp-recu-l"><span>{t('cp_offre_l1')}</span><span>{t('cp_inclus')}</span></div>
           <div class="cp-recu-l"><span>{t('cp_offre_l2')}</span><span>{t('cp_inclus')}</span></div>
           <div class="cp-recu-l"><span>{t('cp_offre_l3')}</span><span>{t('cp_44j')}</span></div>
-          <div class="cp-recu-l"><span>{t('cp_offre_l4')}</span><span>{t('cp_offert')}</span></div>
           <div class="cp-recu-tot"><span>{t('cp_total')}</span>
             {red && paiementOuvert.value
               ? <span class="cp-prix-bloc"><s class="cp-prix-barre" aria-label={t('cp_prix_normal')}>80 €</s><span class="cp-prix cp-prix--promo">{prixCourt(red.montant)} €</span></span>
@@ -385,16 +437,15 @@ export function CoachPage() {
         </div>
       )}
       {/* 29/11 Raci : programme d'entrainement seul 80 €, pack alimentation + entrainement 130 €. */}
-      {!occupe && !pr && (
-        <div class="cp-carte cp-recu cp-offre cp-offre-ent" data-tarifs="entrainement">
-          <div class="cp-recu-l cp-offre-ligne"><span><b>{t('cp_prod_ent')}</b><small>{t('cp_prod_ent_sous')}</small></span><span class="cp-prix cp-prix--petit">{PRIX.entrainement} €</span></div>
-          {commandesOuvertes() && paiementOuvert.value && <button class="cp-bt cp-bt--bleu" onClick={() => ouvrirAchat('entrainement')}>{t('cp_prod_choisir')}</button>}
-          <div class="cp-recu-l cp-offre-ligne"><span><b>{t('cp_prod_pack')}</b><small>{t('cp_prod_pack_sous')}</small></span><span class="cp-prix cp-prix--petit">{PRIX.pack} €</span></div>
-          {commandesOuvertes() && paiementOuvert.value && <button class="cp-bt cp-bt--vert" onClick={() => ouvrirAchat('pack')}>{t('cp_prod_choisir')}</button>}
-          {!paiementOuvert.value && <p class="cp-recu-m">{t('cp_prod_contact')}</p>}
-        </div>
-      )}
+      {!pr && carteEntrainement}
       </>)}
+
+      {pr && !occupe && !APP_ANDROID && (
+        <>
+          <p class="cp-sec">{t('cp_autres_offres')}</p>
+          {carteEntrainement}
+        </>
+      )}
 
       {achat && (!APP_ANDROID || sansPaiement) && createPortal(
         <div class="pg-coach cp-portail"><div class="cp-voile" onClick={(e) => { if (e.target === e.currentTarget) setAchat(null); }}>

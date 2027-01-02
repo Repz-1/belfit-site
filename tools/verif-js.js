@@ -34,8 +34,13 @@ for (const page of pages) {
     // avec vm.SourceTextModule quand il est disponible, sinon on se
     // contente de constater qu'il est bien declare comme module.
     const estModule = /\btype\s*=\s*["']module["']/.test(m[0]);
+    // 01/2027 : un bloc JSON-LD (donnees structurees) n'est pas du
+    // JavaScript : on verifie que c'est du JSON valide.
+    const estJsonLd = /\btype\s*=\s*["']application\/ld\+json["']/.test(m[0]);
     try {
-      if (estModule) {
+      if (estJsonLd) {
+        JSON.parse(code);
+      } else if (estModule) {
         if (typeof vm.SourceTextModule === 'function') {
           new vm.SourceTextModule(code, { identifier: `${page} (bloc ${i + 1})` });
         }

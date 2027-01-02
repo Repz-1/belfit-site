@@ -419,7 +419,7 @@ export function BelfitPlus() {
   // rien plutot qu'un texte qui changerait sous les yeux.
   let sousProg = '';
   if (pret) {
-    if (!pr) sousProg = 'Ton coach prépare ton plan — livré sous 24 à 48 h.';
+    if (!pr) sousProg = 'Ton coach prépare ton plan — livré sous 72 h.';
     else if (pr.enAttente) sousProg = pr.enAttente.debut ? `Ton plan commence le ${jourLisible(pr.enAttente.debut)}` : 'Plan reçu · la date de départ arrive bientôt';
     else if (dejaApplique) sousProg = `Actif · ${pr.kcal} kcal par jour` + (pr.versionActive && pr.versionActive.total > 1 ? ` · étape ${pr.versionActive.n} sur ${pr.versionActive.total}` : '');
     else sousProg = `Reçu ${depuis(pr.livreLe) || 'récemment'} · prêt à appliquer`;

@@ -16,9 +16,8 @@ const X = {
   'ALIMENTATION': ['NUTRITION', 'VOEDING'], 'Alimentation': ['Nutrition', 'Voeding'],
   'Accès terminé le {d}': ['Access ended on {d}', 'Toegang beëindigd op {d}'], 'Accès terminé': ['Access ended', 'Toegang beëindigd'],
   'Tes anciens repas restent consultables': ['Your previous meals can still be viewed', 'Je vorige maaltijden blijven raadpleegbaar'],
-  'Entraînement offert': ['Training included free', 'Training gratis inbegrepen'],
   'Tu remplis un questionnaire personnalisé': ['You fill in a personalised questionnaire', 'Je vult een persoonlijke vragenlijst in'],
-  'Ton plan repas sur mesure, livré sous 48 h': ['Your tailor-made meal plan, delivered within 48 h', 'Je maaltijdplan op maat, geleverd binnen 48 u'],
+  "Ton plan repas sur mesure, livré sous 72 h": ["Your tailor-made meal plan, delivered within 72 h", "Je maaltijdplan op maat, geleverd binnen 72 u"],
   'Reprendre mon programme': ['Resume my programme', 'Mijn programma hervatten'], 'Débloquer mon programme': ['Unlock my programme', 'Mijn programma ontgrendelen'],
 
   // ---- cadran sans plan (store/cadran-attente.js)
@@ -45,7 +44,7 @@ const X = {
   'TON COACH': ['YOUR COACH', 'JE COACH'], 'Ton plan arrive': ['Your plan is on its way', 'Je plan komt eraan'],
   "Questionnaire bien reçu. Je m'occupe de toi.": ["Questionnaire received. I'm taking care of you.", 'Vragenlijst goed ontvangen. Ik ga voor je aan de slag.'],
   'Ta demande est dans la file': ['Your request is in the queue', 'Je aanvraag staat in de wachtrij'],
-  "Dans l'app et par e-mail": ['In the app and by e-mail', 'In de app en via e-mail'], 'Livraison au plus tard': ['Delivery at the latest', 'Uiterlijk geleverd'],
+  "Dans ton espace BelFit en ligne et par e-mail": ['In your online BelFit space and by e-mail', 'In je online BelFit-omgeving en via e-mail'], 'Livraison au plus tard': ['Delivery at the latest', 'Uiterlijk geleverd'],
   'Reçu {d}': ['Received {d}', 'Ontvangen {d}'], '≈ {n} h restantes': ['≈ {n} h left', '≈ {n} u resterend'], 'Livraison imminente': ['Delivery imminent', 'Levering op komst'],
   'Activation en attente': ['Activation pending', 'Activering in afwachting'], 'Virement en attente': ['Transfer pending', 'Overschrijving in afwachting'],
   '{m} € · communication {c}': ['{m} € · reference {c}', '{m} € · mededeling {c}'],
@@ -76,10 +75,11 @@ const X = {
   'Envie de continuer ? Le mois suivant (80 €) sera bientôt disponible.': ['Want to continue? The next month (80 €) will be available soon.', 'Wil je verder? De volgende maand (80 €) is binnenkort beschikbaar.'],
   'Un nouveau mois de coaching': ['A new coaching month', 'Een nieuwe coachingmaand'],
   "On repart d'un bilan complet, ajustements inclus pendant le mois.": ['We start again from a full review, adjustments included during the month.', 'We vertrekken opnieuw van een volledige evaluatie, bijsturingen inbegrepen tijdens de maand.'],
-  "Ton plan reste consultable dans l'app.": ['Your plan remains available in the app.', 'Je plan blijft raadpleegbaar in de app.'],
+  "Ton plan reste consultable dans ton espace BelFit en ligne.": ['Your plan remains available in your online BelFit space.', 'Je plan blijft raadpleegbaar in je online BelFit-omgeving.'],
   'Accès nutrition terminé le {d}.': ['Nutrition access ended on {d}.', 'Toegang tot voeding beëindigd op {d}.'],
   'Bientôt disponible': ['Available soon', 'Binnenkort beschikbaar'],
-  "Ton plan est en préparation, livré dans l'app sous 48 h.": ['Your plan is being prepared and will be delivered in the app within 48 h.', 'Je plan wordt opgesteld en binnen 48 u in de app geleverd.'],
+  "Ton plan est en préparation, livré dans ton espace BelFit en ligne. Livraison sous 72 h.": ["Your plan is being prepared and will be delivered in your online BelFit space. Delivery within 72 h.", "Je plan wordt opgesteld en in je online BelFit-omgeving geleverd. Levering binnen 72 u."],
+  "80 € / mois, sans abonnement.": ["€80 / month, no subscription.", "€ 80 / maand, zonder abonnement."],
 
   // ---- S'entrainer : Mes seances
   'Mes séances': ['My workouts', 'Mijn trainingen'], '+ Créer': ['+ Create', '+ Maken'], '+ Créer une séance': ['+ Create a workout', '+ Training maken'],

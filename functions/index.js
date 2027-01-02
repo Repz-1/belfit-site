@@ -1170,12 +1170,12 @@ const TEXTES_PROG = {
     objet: "Ton plan coach BELFIT est arrivé",
     titre: "Ton plan coach est arrivé",
     intro: "Ton coach a terminé ton plan alimentaire. Voici tes " +
-      "objectifs quotidiens — ton plan complet t'attend dans l'application.",
+      "objectifs quotidiens — ton plan complet t'attend dans ton espace BelFit en ligne sur belfit.be.",
     objetMaj: "Ton plan coach BELFIT a été mis à jour",
     titreMaj: "Ton plan coach a été mis à jour",
     introMaj: "Ton coach a modifié ton plan alimentaire. Voici tes " +
-      "nouveaux objectifs quotidiens — la nouvelle version t'attend dans l'application.",
-    bouton: "Voir mon plan dans l'application",
+      "nouveaux objectifs quotidiens — la nouvelle version t'attend dans ton espace BelFit en ligne sur belfit.be.",
+    bouton: "Voir mon plan dans mon espace en ligne",
     rassure: "Une question sur ton plan ?<br>Réponds simplement à ce message.",
     slogan: "Ton coach nutrition et entraînement",
     pied: "Nous écrire",
@@ -1186,12 +1186,12 @@ const TEXTES_PROG = {
     objet: "Your BELFIT coach plan has arrived",
     titre: "Your coach plan has arrived",
     intro: "Your coach has finished your nutrition plan. Here are your " +
-      "daily targets — your full plan is waiting in the app.",
+      "daily targets — your full plan is waiting in your online BelFit space at belfit.be.",
     objetMaj: "Your BELFIT coach plan has been updated",
     titreMaj: "Your coach plan has been updated",
     introMaj: "Your coach has updated your nutrition plan. Here are your " +
-      "new daily targets — the new version is waiting in the app.",
-    bouton: "See my plan in the app",
+      "new daily targets — the new version is waiting in your online BelFit space at belfit.be.",
+    bouton: "See my plan in my online space",
     rassure: "A question about your plan?<br>Just reply to this message.",
     slogan: "Your nutrition and training coach",
     pied: "Contact us",
@@ -1202,12 +1202,12 @@ const TEXTES_PROG = {
     objet: "Je BELFIT-coachplan is er",
     titre: "Je coachplan is er",
     intro: "Je coach heeft je voedingsplan afgerond. Dit zijn je " +
-      "dagelijkse doelen — je volledige plan staat klaar in de app.",
+      "dagelijkse doelen — je volledige plan staat klaar in je online BelFit-omgeving op belfit.be.",
     objetMaj: "Je BELFIT-coachplan is bijgewerkt",
     titreMaj: "Je coachplan is bijgewerkt",
     introMaj: "Je coach heeft je voedingsplan aangepast. Dit zijn je " +
-      "nieuwe dagelijkse doelen — de nieuwe versie staat klaar in de app.",
-    bouton: "Mijn plan bekijken in de app",
+      "nieuwe dagelijkse doelen — de nieuwe versie staat klaar in je online BelFit-omgeving op belfit.be.",
+    bouton: "Mijn plan bekijken in mijn online omgeving",
     rassure: "Een vraag over je plan?<br>Antwoord gewoon op dit bericht.",
     slogan: "Jouw coach voor voeding en training",
     pied: "Contacteer ons",
@@ -1220,11 +1220,11 @@ const TEXTES_PROG = {
  *  versions a dates (le courriel montre alors la premiere). */
 const PHRASE_VERSIONS = {
   fr: "Ton plan évolue par étapes : les repas ci-dessus sont la première. " +
-    "Les suivantes apparaissent toutes seules dans l'application, à leur date.",
+    "Les suivantes apparaissent toutes seules dans ton espace BelFit en ligne, à leur date.",
   en: "Your plan changes in stages: the meals above are the first one. " +
-    "The next ones appear by themselves in the app on their start date.",
+    "The next ones appear by themselves in your online BelFit space on their start date.",
   nl: "Je plan verloopt in fasen: de maaltijden hierboven zijn de eerste. " +
-    "De volgende verschijnen vanzelf in de app op hun startdatum.",
+    "De volgende verschijnen vanzelf in je online BelFit-omgeving op hun startdatum.",
 };
 
 /** Message HTML du programme. Tables + styles en ligne, comme les
